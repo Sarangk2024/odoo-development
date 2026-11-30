@@ -62,8 +62,15 @@ class WorkshopPortal(CustomerPortal):
                 methods=['GET'], website=True)
     def pworkshop_order_page(self, id, **kw):
         '''detailed work order detailes pagecontroller '''
-        work_details = request.env['workshop.job.order'].sudo().browse(id)
-        binary_img= self.convert_to_binary(work_details)
+
+        if request.env.user.has_group(
+                "workshop.group_workshop_manager"):
+            work_details = request.env['workshop.job.order'].sudo().search([('id','=',id)])
+        else:
+            work_details = request.env['workshop.job.order'].sudo().search(
+                [('id','=',id),('customer_id', '=', request.env.user.partner_id.id)])
+        if not work_details:
+            return request.not_found()
         lines = work_details.job_order_line_ids
 
         return request.render('workshop.workshop_work_order_details_page',
@@ -71,9 +78,5 @@ class WorkshopPortal(CustomerPortal):
                                   'workdetails': work_details,
                                   'page_name': 'Workshop_details',
                                   'lines': lines,
-                                  'binary_img': binary_img,
                               })
 
-    def convert_to_binary(self):
-        for attachment in self.attachment_ids:
-            return  base64.b64decode(attachment)

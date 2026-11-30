@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from email.policy import default
+
 from dateutil.relativedelta import relativedelta
 
 from odoo import models, fields, api
@@ -76,6 +78,7 @@ class WorkshopJobOrder(models.Model):
     appointment_id = fields.Many2one('calendar.event', string="Appointments",readonly=True,ondelete="restrict")
     appointment_count = fields.Integer(string="Appointment Count",
                                        compute="_compute_appointment_count")
+    check = fields.Boolean(string="Check condition",default=False)
 
     def compute_job_type_name(self):
         '''create invoice button invisibility conditions'''
@@ -154,15 +157,15 @@ class WorkshopJobOrder(models.Model):
 
     @api.onchange('customer_id')
     def _onchange_customer_id(self):
-        '''getting phone number of the selected customer and there vehicles'''
-        if self.customer_id:
-            self.phone_number = self.customer_id.phone
+        if not self.check:
+            self.vehicle_id = None
 
     @api.onchange('vehicle_id')
     def _onchange_vehicle_id(self):
         '''finding customer from vehicle'''
         if self.vehicle_id:
             self.customer_id = self.vehicle_id.owner_id
+            self.check = True
 
     @api.onchange('job_type_id')
     def _onchange_job_type_id(self):

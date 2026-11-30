@@ -65,9 +65,6 @@
                                 <td class="text-end">
                                     <span t-if="wo.state == 'draft'"
                                           class="badge rounded-pill o_badge_color_0">
-                                        <i class="oi oi-fw" data-icon="close"
-                                           aria-label="draft"
-                                           title="Draft" role="img"/>
                                         <span class="d-none d-md-inline">
                                             Draft
                                         </span>
@@ -153,115 +150,123 @@
                     orders for your account.
                 </p>
             </t>
-            <h3>
-                <t t-out="workdetails.sequence"/>
-            </h3>
-            <h5>
-                Customer:
-                <span>
-                    <t t-out="workdetails.customer_id.name"/>
-                </span>
-            </h5>
+            <div class="container">
+                <div class="row">
 
-            <h5>
-                <span t-out="workdetails.job_date"
-                      t-options='{"widget": "datetime", "hide_seconds": True}'/>
-            </h5>
-            <h5>
-                Mechanics:
-                <span>
-                    <t t-out="workdetails.mechanic_ids.display_name"/>
-                </span>
-            </h5>
-            <h5>
-                Customer Notes:
-                <span>
-                    <t t-out="workdetails.customer_notes"/>
-                </span>
-            </h5>
-            <h5>
-                Images:
-                <img t-att-src="workdetails.get('workdetails.image_id')"
-                     class="img img-fluid oe_product_image_img h-100 w-100"/>
-            </h5>
-            <h5>
-                <t t-out="workdetails.total_amount"
-                   t-options='{"widget": "monetary", "display_currency": workdetails.currency_id}'/>
-            </h5>
-            <h5>
-                <span t-if="workdetails.state == 'draft'"
-                      class="badge rounded-pill o_badge_color_0">
-                    <i class="oi oi-fw" data-icon="close"
-                       aria-label="draft"
-                       title="Draft" role="img"/>
-                    <span class="d-none d-md-inline">
-                        Draft
-                    </span>
-                </span>
-                <span t-elif="workdetails.state == 'confirmed'"
-                      class="badge rounded-pill text-bg-info">
-                    <i class="oi oi-fw" data-icon="person"
-                       aria-label="Confirmed"
-                       title="Confirmed" role="img"/>
-                    <span class="d-none d-md-inline">
-                        Confirmed
-                    </span>
-                </span>
-                <span t-elif="workdetails.state == 'in_progress'"
-                      class="badge rounded-pill text-bg-info">
-                    <i class="oi oi-fw" data-icon="work"
-                       aria-label="In_progress"
-                       title="In_progress" role="img"/>
-                    <span class="d-none d-md-inline">
-                        In Progress
-                    </span>
-                </span>
-                <span t-elif="workdetails.state == 'done'"
-                      class="badge rounded-pill text-bg-info">
-                    <i class="oi oi-fw" data-icon="check"
-                       aria-label="Done"
-                       title="Done" role="img"/>
-                    <span class="d-none d-md-inline">
-                        Done
-                    </span>
-                </span>
-                <span t-elif="workdetails.state == 'quotation'"
-                      class="badge rounded-pill text-bg-info">
-                    <i class="oi oi-fw" data-icon="circle"
-                       aria-label="Quotation"
-                       title="Quotation" role="img"/>
-                    <span class="d-none d-md-inline">
-                        Quotation
-                    </span>
-                </span>
-                <span t-elif="workdetails.state == 'invoiced'"
-                      class="badge rounded-pill text-bg-info">
-                    <i class="oi oi-fw" data-icon="business"
-                       aria-label="Invoiced"
-                       title="Invoiced" role="img"/>
-                    <span class="d-none d-md-inline">
-                        Invoiced
-                    </span>
-                </span>
-                <span t-elif="workdetails.state == 'delivered'"
-                      class="badge rounded-pill text-bg-info">
-                    <i class="oi oi-fw" data-icon="sell"
-                       aria-label="Delivered"
-                       title="Delivered" role="img"/>
-                    <span class="d-none d-md-inline">
-                        Delivered
-                    </span>
-                </span>
-                <span t-else=""
-                      class="badge rounded-pill text-bg-info">
-                    <i class="oi oi-fw" data-icon="schedule"
-                       aria-label="Unconfirmed"
-                       title="Unconfirmed" role="img"/>
-                    <span class="d-none d-md-inline">
-                        Unconfirmed
-                    </span>
-                </span>
-            </h5>
+                    <div class="col-6">
+                        <h3>
+                            <t t-out="workdetails.sequence"/>
+                        </h3>
+                        <h5>
+                            Customer:
+                            <span>
+                                <t t-out="workdetails.customer_id.name"/>
+                            </span>
+                        </h5>
+
+                        <h5>
+                            <span t-out="workdetails.job_date"
+                                  t-options='{"widget": "datetime", "hide_seconds": True}'/>
+                        </h5>
+                        <h5>
+                            Mechanics:
+                            <span>
+                                <t t-out="workdetails.mechanic_ids.display_name"/>
+                            </span>
+                        </h5>
+                        <h5>
+                            Customer Notes:
+                            <span>
+                                <t t-out="workdetails.customer_notes"/>
+                            </span>
+                        </h5>
+                        <h5>
+                            <t t-out="workdetails.total_amount"
+                               t-options='{"widget": "monetary", "display_currency": workdetails.currency_id}'/>
+                        </h5>
+                        <h5>
+                            <span t-if="workdetails.state == 'draft'"
+                                  class="badge rounded-pill o_badge_color_0">
+                                <span class="d-none d-md-inline">
+                                    Draft
+                                </span>
+                            </span>
+                            <span t-elif="workdetails.state == 'confirmed'"
+                                  class="badge rounded-pill text-bg-info">
+                                <i class="oi oi-fw" data-icon="person"
+                                   aria-label="Confirmed"
+                                   title="Confirmed" role="img"/>
+                                <span class="d-none d-md-inline">
+                                    Confirmed
+                                </span>
+                            </span>
+                            <span t-elif="workdetails.state == 'in_progress'"
+                                  class="badge rounded-pill text-bg-info">
+                                <i class="oi oi-fw" data-icon="work"
+                                   aria-label="In_progress"
+                                   title="In_progress" role="img"/>
+                                <span class="d-none d-md-inline">
+                                    In Progress
+                                </span>
+                            </span>
+                            <span t-elif="workdetails.state == 'done'"
+                                  class="badge rounded-pill text-bg-info">
+                                <i class="oi oi-fw" data-icon="check"
+                                   aria-label="Done"
+                                   title="Done" role="img"/>
+                                <span class="d-none d-md-inline">
+                                    Done
+                                </span>
+                            </span>
+                            <span t-elif="workdetails.state == 'quotation'"
+                                  class="badge rounded-pill text-bg-info">
+                                <i class="oi oi-fw" data-icon="circle"
+                                   aria-label="Quotation"
+                                   title="Quotation" role="img"/>
+                                <span class="d-none d-md-inline">
+                                    Quotation
+                                </span>
+                            </span>
+                            <span t-elif="workdetails.state == 'invoiced'"
+                                  class="badge rounded-pill text-bg-info">
+                                <i class="oi oi-fw" data-icon="business"
+                                   aria-label="Invoiced"
+                                   title="Invoiced" role="img"/>
+                                <span class="d-none d-md-inline">
+                                    Invoiced
+                                </span>
+                            </span>
+                            <span t-elif="workdetails.state == 'delivered'"
+                                  class="badge rounded-pill text-bg-info">
+                                <i class="oi oi-fw" data-icon="sell"
+                                   aria-label="Delivered"
+                                   title="Delivered" role="img"/>
+                                <span class="d-none d-md-inline">
+                                    Delivered
+                                </span>
+                            </span>
+                            <span t-else=""
+                                  class="badge rounded-pill text-bg-info">
+                                <i class="oi oi-fw" data-icon="schedule"
+                                   aria-label="Unconfirmed"
+                                   title="Unconfirmed" role="img"/>
+                                <span class="d-none d-md-inline">
+                                    Unconfirmed
+                                </span>
+                            </span>
+                        </h5>
+                    </div>
+                    <div class="col-6">
+                        <t t-foreach="workdetails.image_id" t-as="attachment">
+                            <t t-if="attachment.raw">
+                                <img t-att-src="image_data_uri(attachment.raw)" alt="Vehicle image" class="img" style="float-end"/>
+
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
 
             <br/>
             <br/>
