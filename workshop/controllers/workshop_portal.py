@@ -11,11 +11,9 @@ class WorkshopPortal(CustomerPortal):
     '''Adding workshop job order card in customer portal '''
 
     @http.route(['/my/workshop', '/my/workshop/page/<int:page>'], type='http',
-                auth='user', methods=['GET'],
-                website=True)
+                auth='user', methods=['GET'],website=True)
     def workshop_details(self, page=1,sortby='id', **kwargs):
         '''For showing the work order details in the customer portal list view controller'''
-
         if request.env.user.has_group(
                 "workshop.group_workshop_manager"):
             work_order_count = request.env[
@@ -40,15 +38,12 @@ class WorkshopPortal(CustomerPortal):
             'state': {'label': 'Status', 'order': 'state'},
         }
         sort_order = searchbar_sortings[sortby]['order']
-
-
         if request.env.user.has_group(
                 "workshop.group_workshop_manager"):
             work_orders = request.env['workshop.job.order'].sudo().search([],limit=5,offset=pager['offset'],order=sort_order)
         else:
             work_orders = request.env['workshop.job.order'].sudo().search(
                 [('customer_id', '=', request.env.user.partner_id.id)],limit=2,offset=pager['offset'],order=sort_order)
-
         return request.render('workshop.workshop_details_page',
                               {
                                   'workorders': work_orders,
