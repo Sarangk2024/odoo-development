@@ -1,2 +1,4 @@
 id,name,model_id,group_id/id,operation,domain
 access_automated_sale_order,automated_sale_order_model,automate.sales.order,base.group_user,crud
+access_automated_sale_order_customer,automated_sale_order_customer_model,automate.sales.order.customer,base.group_user,crud
+

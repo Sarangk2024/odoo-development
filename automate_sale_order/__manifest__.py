@@ -9,9 +9,12 @@
 
     'data': [
         'security/ir.access.csv',
-        'views/product_template_views.xml',
 
-        'wizard/automate_sale_order_views.xml'
+        'views/product_template_views.xml',
+        'views/res_partner_views.xml',
+
+        'wizard/automate_sale_order_views.xml',
+        'wizard/automate_sale_order_customer_views.xml'
     ],
 
     'installable': True,

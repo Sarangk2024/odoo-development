@@ -1,26 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-
-     <!--    workshop job order model form view -->
     <record id="automated_sale_order_form_view" model="ir.ui.view">
         <field name="name">automated.sale.order.form.view</field>
         <field name="model">automate.sales.order</field>
         <field name="arch" type="xml">
-            <form string="Form">
+            <form string="Confirm Sale Orders">
+                <group>
+                    <field name="product_id"/>
+                    <field name="customer_id"/>
+                    <field name="quantity"/>
+                    <field name="price"/>
+                    <field name="total"/>
+                </group>
                 <footer>
-                    <button name="action_confirm" type="object"
-                            string="Confirm" class="btn-primary"/>
-                    <button name="action_cancel" type="object"
-                            string="Cancel"/>
+                    <button string="Confirm"
+                            name="action_confirm"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            type="object"
+                            name="action_cancel"
+                            class="btn-primary"/>
                 </footer>
             </form>
         </field>
-    </record>
-
-    <record id="automated_sale_order_action" model="ir.actions.act_window">
-        <field name="name">Automated Sale Order</field>
-        <field name="res_model">automate.sales.order</field>
-        <field name="view_mode">form</field>
-        <field name="target">new</field>
     </record>
 </odoo>
