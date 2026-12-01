@@ -46,10 +46,6 @@ class AutomateSalesOrder(models.TransientModel):
             'res_id': sale_order.id
         }
 
-    def action_cancel(self):
-        '''cancel button action on wizard'''
-        pass
-
     @api.onchange('quantity')
     def onchange_price(self):
         '''calculate total for sale order'''

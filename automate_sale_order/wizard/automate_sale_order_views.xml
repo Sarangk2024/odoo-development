@@ -19,6 +19,7 @@
                             class="btn-primary"/>
                     <button string="Cancel"
                             type="object"
+                            special='cancel'
                             name="action_cancel"
                             class="btn-primary"/>
                 </footer>

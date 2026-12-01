@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from odoo import  models, fields, api
+from odoo import  models
 
 
 class ResPartner(models.Model):
+    '''wizard to create sale order'''
     _inherit = 'res.partner'
 
     def action_quotation_to_sale_order_customer(self):

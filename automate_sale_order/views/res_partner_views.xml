@@ -13,7 +13,6 @@
                             string="Quotation to Sale Order"
                             class="btn-primary"/>
                 </header>
-
             </xpath>
         </field>
     </record>
