@@ -13,12 +13,14 @@ class EmployeeTransfer(models.Model):
     name = fields.Char(string="Sequence", default="New",
                        copy=False, readonly=True, tracking=True)
     employee_id = fields.Many2one('hr.employee', string="Employee",
-                                  required=True, default=lambda self: self.env.user.employee_id.id)
+                                  required=True, default=lambda
+            self: self.env.user.employee_id.id)
     from_company_id = fields.Many2one('res.company', string="From Company",
-                                      required=True, tracking=True)
-    to_company_id = fields.Many2one('res.company', string="To Company",required=True)
-    date = fields.Date(string="Date", default=fields.Date.today, required=True,
-                       readonly=True)
+                                      required=True, tracking=True,
+                                      default=lambda self: self.env.company)
+    to_company_id = fields.Many2one('res.company', string="To Company",
+                                    required=True)
+    date = fields.Date(string="Date", default=fields.Date.today, readonly=True)
     status = fields.Selection([
         ('draft', 'Draft'),
         ('requested', 'Requested'),
@@ -27,7 +29,6 @@ class EmployeeTransfer(models.Model):
     ], default='draft', tracking=True)
     is_readonly = fields.Boolean(string="Is Readonly",
                                  compute="_compute_is_readonly")
-    employee_id = fields.Many2one('hr.employee', string="Employee")
 
     @api.onchange('employee_id')
     def _onchange_employee_id(self):
@@ -35,10 +36,11 @@ class EmployeeTransfer(models.Model):
 
     @api.onchange('to_company_id')
     def _onchange_company_id(self):
-        if self.from_company_id and  self.to_company_id and self.from_company_id == self.to_company_id:
+        if self.from_company_id and self.to_company_id and self.from_company_id == self.to_company_id:
             raise UserError("From and To Company are Cannot be same")
 
     def _compute_is_readonly(self):
+        '''to set read only to specific condition'''
         if self.env.user.has_group('hr.group_hr_manager'):
             self.is_readonly = False
             if self.status != 'draft':
@@ -75,16 +77,6 @@ class EmployeeTransfer(models.Model):
                 'company_id': self.to_company_id.id,
             })
             self.status = 'approved'
-        # return {
-        #     'type': 'ir.actions.client',
-        #     'tag': 'display_notification',
-        #     'params': {
-        #         'title': 'Success!',
-        #         'message': f'Company Changed from {self.from_company_id.name} to {self.to_company_id.name} .',
-        #         'type': 'success',
-        #         'sticky': False
-        #     }
-        # }
 
     def action_reject(self):
         '''reject button logic'''

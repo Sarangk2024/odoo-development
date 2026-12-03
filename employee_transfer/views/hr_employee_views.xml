@@ -6,16 +6,13 @@
         <field name="model">hr.employee</field>
         <field name="inherit_id" ref="hr.view_employee_form"/>
         <field name="arch" type="xml">
-
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_transfer_history" type="object"
                         class="oe_stat_button" icon="history">
                     <field name="history_count" widget="statinfo"
                            string="Transfer History"/>
                 </button>
-
             </xpath>
-
             <xpath expr="//field[@name='employee_type_id']" position="inside">
                 <field name="history_count"/>
             </xpath>

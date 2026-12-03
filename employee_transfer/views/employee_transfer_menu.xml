@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-
     <!--    Employee Transfer model incoming request action   -->
     <record id="employee_transfer_incoming_request_action" model="ir.actions.act_window">
         <field name="name">Incoming Request</field>

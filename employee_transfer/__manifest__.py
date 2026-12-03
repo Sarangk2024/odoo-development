@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 {
     'name': "employee_transfer",
     'summary': "employee transfer",
@@ -23,3 +21,5 @@
     'installable': True,
     'application': True,
 }
+# -*- coding: utf-8 -*-
+
