@@ -36,16 +36,6 @@ class EmployeeTransfer(models.Model):
     @api.onchange('to_company_id')
     def _onchange_company_id(self):
         if self.from_company_id and  self.to_company_id and self.from_company_id == self.to_company_id:
-            return {
-                'type': 'ir.actions.client',
-                'tag': 'display_notification',
-                'params': {
-                    'title': 'Success!',
-                    'message': f'Company Changed from .',
-                    'type': 'success',
-                    'sticky': False
-                }
-            }
             raise UserError("From and To Company are Cannot be same")
 
     def _compute_is_readonly(self):
