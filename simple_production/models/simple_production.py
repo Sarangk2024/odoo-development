@@ -56,7 +56,11 @@ class SimpleProduction(models.Model):
 
     def action_produce(self):
         '''done button action'''
-        self.change_product_qty()
+        product = self.env['product.product'].browse(self.product_id.id)
+        product.qty_available += self.product_quantity
+        for line in self.order_lines:
+            product = self.env['product.product'].browse(line.product_id.id)
+            product.qty_available -= line.quantity
         self.status = 'done'
 
     def action_cancel(self):

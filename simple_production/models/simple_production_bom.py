@@ -19,6 +19,7 @@ class SimpleProductionBom(models.Model):
     component_ids = fields.One2many('simple.production.order.line','bom_production_id',string='Components')
     component_count = fields.Integer(string='Component',
                                        compute='_compute_component_count')
+    bom_id = fields.Many2one('product.template',string='Bom')
 
     def _compute_component_count(self):
         '''finding customer's appointment count'''
