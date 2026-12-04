@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_simple_production,simple_production_model,simple.production,base.group_user,crud,
+access_simple_production_bom,simple_production_bom_model,simple.production.bom,base.group_user,crud,
+access_simple_production_order_line,simple_production_order_line_model,simple.production.order.line,base.group_user,crud,
