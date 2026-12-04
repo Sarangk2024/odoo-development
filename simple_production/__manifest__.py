@@ -15,7 +15,7 @@
 
         'views/simple_production_bom_views.xml',
         'views/simple_production_views.xml',
-        # 'views/product_template_views.xml',
+        'views/product_template_views.xml',
 
         'views/simple_production_menu.xml',
 

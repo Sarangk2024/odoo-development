@@ -23,7 +23,6 @@
                             <field name="quantity"/>
                         </group>
                         <group>
-                            <field name="schedule_date"/>
                             <field name="company_id"/>
                         </group>
                     </group>

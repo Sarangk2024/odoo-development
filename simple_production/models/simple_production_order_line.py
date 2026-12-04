@@ -22,4 +22,3 @@ class SimpleProductionOrderLine(models.Model):
         self.product_unit_price = self.product_id.list_price
         if self.bom_production_id.product_id == self.product_id:
             raise UserError("Components cannot be same as Product")
-
