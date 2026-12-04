@@ -41,17 +41,6 @@ class VehicleManagement(models.Model):
     appointment_ids = fields.One2many('calendar.event', 'vehicle_id',
                                       string="Appointment")
 
-    def action_view_vehicle_history(self):
-        '''To show the Appointments list view when user click the Appointment smart button'''
-        self.ensure_one()
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'History',
-            'res_model': 'workshop.job.order',
-            'view_mode': 'list,form',
-            'domain': [('vehicle_id', 'in', self.id)]
-        }
-
     @api.depends('history_count')
     def _compute_history_count(self):
         '''finding customer's appointment count'''
@@ -63,6 +52,17 @@ class VehicleManagement(models.Model):
         '''finding customer's appointment count'''
         for record in self:
             record.appointment_count = len(record.appointment_ids)
+
+    def action_view_vehicle_history(self):
+        '''To show the Appointments list view when user click the Appointment smart button'''
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'History',
+            'res_model': 'workshop.job.order',
+            'view_mode': 'list,form',
+            'domain': [('vehicle_id', 'in', self.id)]
+        }
 
     def action_view_appointments(self):
         '''To show the Appointments list view when user click the Appointment smart button'''

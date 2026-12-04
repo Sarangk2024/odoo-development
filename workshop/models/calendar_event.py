@@ -28,6 +28,12 @@ class CalendarEvent(models.Model):
         'res.company', default=lambda self: self.env.company
     )
 
+    @api.depends('work_order_count')
+    def _compute_work_order_count(self):
+        '''finding customer's appointment count'''
+        for record in self:
+            record.work_order_count = len(record.work_order_ids)
+
     def action_create(self):
         '''create the work order from appointment'''
         self.ensure_one()
@@ -107,11 +113,7 @@ class CalendarEvent(models.Model):
                     record.id,
                     force_send=True, email_values=email_values)
 
-    @api.depends('work_order_count')
-    def _compute_work_order_count(self):
-        '''finding customer's appointment count'''
-        for record in self:
-            record.work_order_count = len(record.work_order_ids)
+
 
     def action_view_work_order(self):
         '''show the appointment while clicking smart button'''

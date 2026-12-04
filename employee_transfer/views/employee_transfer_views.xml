@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    workshop job order model form view -->
+    <record id="employee_transfer_form_view" model="ir.ui.view">
+        <field name="name">employee.transfer.form.view</field>
+        <field name="model">employee.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Form">
+                <header>
+                    <button name="action_cancel" type="object"
+                            string="Cancel"
+                            invisible="status in ['draft']"/>
+                    <button name="action_request" type="object"
+                            string="Send Request" class="btn-primary"
+                            invisible="status !='draft'"/>
+
+                    <button name="action_approve" type="object"
+                            string="Approve" class="btn-primary"
+                            groups="hr.group_hr_manager"
+                            invisible="status !='requested'"/>
+                    <button name="action_reject" type="object"
+                            string="Reject"
+                            groups="hr.group_hr_manager"
+                            invisible="status !='requested'"/>
+
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                   placeholder="Sequence Number" nolabel="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Employee Details">
+                            <field name="employee_id"
+                                   readonly="is_readonly or status =='requested'"/>
+                            <field name="from_company_id"
+                                   readonly="is_readonly"/>
+                            <field name="to_company_id"/>
+                            <field name="date"/>
+                            <field name="is_readonly" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!--    Employee Transfer model list view    -->
+    <record id="employee_transfer_list_view" model="ir.ui.view">
+        <field name="name">employee.transfer.list.view</field>
+        <field name="model">employee.transfer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="from_company_id"/>
+                <field name="to_company_id"/>
+                <field name="date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!--    Employee Transfer model request action   -->
+    <record id="employee_transfer_action" model="ir.actions.act_window">
+        <field name="name">Employee Transfer</field>
+        <field name="res_model">employee.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

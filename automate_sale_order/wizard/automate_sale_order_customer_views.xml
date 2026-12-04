@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="automated_sale_order_customer_form_view" model="ir.ui.view">
+        <field name="name">automated.sale.order.customer.form.view</field>
+        <field name="model">automate.sales.order.customer</field>
+        <field name="arch" type="xml">
+            <form string="Confirm Sale Orders">
+                <group>
+                    <field name="customer_id"/>
+                </group>
+                <field name="product_ids" nolabel="1">
+                    <list editable="bottom">
+                        <field name="product_id"/>
+                        <field name="quantity"/>
+                        <field name="price"/>
+                        <field name="total"/>
+                    </list>
+                </field>
+                <group class="oe_subtotal_footer border-top-0">
+                    <field name="sub_total"/>
+                </group>
+
+                <footer>
+                    <button string="Confirm"
+                            name="action_confirm_customer"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            type="object"
+                            special='cancel'
+                            name="action_cancel_customer"
+                            class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

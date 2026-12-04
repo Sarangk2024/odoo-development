@@ -256,11 +256,14 @@
                             </span>
                         </h5>
                     </div>
-                    <div class="col-6">
-                        <t t-foreach="workdetails.image_id" t-as="attachment">
-                            <t t-if="attachment.raw">
-                                <img t-att-src="image_data_uri(attachment.raw)" alt="Vehicle image" class="img" style="float-end"/>
 
+                    <div class="col-6">
+                        <t t-foreach="workdetails.image_id"
+                           t-as="attachment">
+                            <t t-if="attachment.raw">
+                                <img t-att-src="image_data_uri(attachment.raw)"
+                                     alt="Vehicle image" class="img"
+                                     style="width='100%'"/>
                             </t>
                         </t>
                     </div>

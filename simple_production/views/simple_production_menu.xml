@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="simple_production_menu" name="Simple Production"/>
+        <menuitem id="production_order" name="Production Orders"
+                  action="simple_production_action"
+                  parent="simple_production_menu"/>
+        <menuitem id="bill_of_material" name="Bill Of Material"
+                  action="simple_production_bom_action"
+                  parent="simple_production_menu"/>
+    </data>
+</odoo>

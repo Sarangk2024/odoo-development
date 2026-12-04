@@ -14,3 +14,14 @@ class EstatePropertyTag(models.Model):
     _tag_unique = models.Constraint(
         'unique(tag_name)', 'Tag should be unique'
     )
+
+
+
+    #
+    # def _prepare_home_portal_values(self, counters):
+    #     values = super()._prepare_home_portal_values(counters)
+    #     workorders = request.env['workshop.job.order'].sudo().search([
+    #         ('customer_id', '=', request.env.user.partner_id.id)
+    #     ])
+    #     values['workorder'] = workorders
+    #     return values //controllers

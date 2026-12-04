@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    inherited res.partner view  -->
+    <record id="automated_res_partner_form_view" model="ir.ui.view">
+        <field name="name">autpmated.res.partner.model.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_quotation_to_sale_order_customer"
+                            type="object"
+                            string="Quotation to Sale Order"
+                            class="btn-primary"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

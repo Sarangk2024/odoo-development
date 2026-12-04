@@ -28,6 +28,17 @@ class ResPartner(models.Model):
         for record in self:
             record.vehicle_count = len(record.vehicle_ids)
 
+    def _compute_appointment_count(self):
+        '''finding customer's appointment count'''
+        for record in self:
+            record.appointment_count = len(record.appointment_ids)
+
+    def _compute_work_order_count(self):
+        '''finding customer's work order's count'''
+        for record in self:
+            record.work_order_count = len(record.work_orders_ids)
+
+
     def action_view_vehicles(self):
         '''To show the vehicle list view when user click the vehicle smart button'''
         self.ensure_one()
@@ -39,11 +50,6 @@ class ResPartner(models.Model):
             'domain': [('owner_id', '=', self.id)]
         }
 
-    def _compute_appointment_count(self):
-        '''finding customer's appointment count'''
-        for record in self:
-            record.appointment_count = len(record.appointment_ids)
-
     def action_view_appointments(self):
         '''To show the Appointments list view when user click the Appointment smart button'''
         self.ensure_one()
@@ -54,11 +60,6 @@ class ResPartner(models.Model):
             'view_mode': 'list,form',
             'domain': [('customer_id', '=', self.id)]
         }
-
-    def _compute_work_order_count(self):
-        '''finding customer's work order's count'''
-        for record in self:
-            record.work_order_count = len(record.work_orders_ids)
 
     def action_view_work_orders(self):
         '''To show the work order list view when user click the work order smart button'''
