@@ -4,6 +4,7 @@ from odoo.exceptions import UserError
 
 
 class SimpleProductionOrderLine(models.Model):
+    '''managing components for the bom'''
     _name = 'simple.production.order.line'
     _description = 'Simple Production Order Line'
     _rec_name = 'product_id'

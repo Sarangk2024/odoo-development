@@ -11,6 +11,8 @@
     'data': [
         'security/ir.access.csv',
 
+        'data/sequence_data.xml',
+
         'views/simple_production_bom_views.xml',
         'views/simple_production_views.xml',
 

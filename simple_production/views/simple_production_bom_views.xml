@@ -6,10 +6,6 @@
         <field name="model">simple.production.bom</field>
         <field name="arch" type="xml">
             <form string="Form">
-                <header>
-                    <button name="action_confirm" type="object"
-                            string="Confirm" class="btn-primary"/>
-                </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_components" type="object"

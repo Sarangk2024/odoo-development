@@ -4,6 +4,7 @@ from odoo.fields import Command
 
 
 class SimpleProductionBom(models.Model):
+    '''managing product bom'''
     _name = 'simple.production.bom'
     _description = 'Simple Production Bom'
     _rec_name = 'product_id'
@@ -34,8 +35,3 @@ class SimpleProductionBom(models.Model):
             'view_mode': 'list,form',
             'domain': [('bom_production_id', '=', self.id)]
         }
-
-
-
-    def action_confirm(self):
-        print("in bom_production_id")

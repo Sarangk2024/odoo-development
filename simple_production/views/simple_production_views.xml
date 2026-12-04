@@ -8,8 +8,18 @@
             <form string="Form">
                 <header>
                     <button name="action_confirm" type="object"
-                            string="Confirm" class="btn-primary"/>
-                    <field name="status" widget="statusbar"/>
+                            string="Confirm" class="btn-primary"
+                            invisible="status !='draft'"/>
+                    <button name="action_produce" type="object"
+                            string="Produce" class="btn-primary"
+                            invisible="status !='confirmed'"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel" class="btn-secondary"
+                            invisible="status != 'confirmed'"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Reset to Draft" class="btn-primary"
+                            invisible="status !='cancel'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
                 </header>
                 <sheet>
                     <!--                    <div class="oe_button_box" name="button_box">-->
