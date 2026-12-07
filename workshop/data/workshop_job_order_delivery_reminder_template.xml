@@ -36,7 +36,6 @@
                             <t t-out="object.job_type_id.job_type"/>
                             <br/>
                         </strong>
-
                     </p>
                     <p>
                         Regards,

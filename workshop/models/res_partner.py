@@ -10,7 +10,6 @@ class ResPartner(models.Model):
                                   string='Vehicles')
     vehicle_count = fields.Integer(string='Vehicles',
                                    compute='_compute_vehicle_count')
-
     appointment_ids = fields.One2many('calendar.event', 'customer_id',
                                       string="Appointment")
     appointment_count = fields.Integer(string='Appointment',
@@ -18,7 +17,6 @@ class ResPartner(models.Model):
     work_orders_ids = fields.One2many('workshop.job.order', 'customer_id')
     work_order_count = fields.Integer(string="Work Order",
                                       compute='_compute_work_order_count')
-
     company_id = fields.Many2one(
         'res.company', required=True, default=lambda self: self.env.company
     )
@@ -37,7 +35,6 @@ class ResPartner(models.Model):
         '''finding customer's work order's count'''
         for record in self:
             record.work_order_count = len(record.work_orders_ids)
-
 
     def action_view_vehicles(self):
         '''To show the vehicle list view when user click the vehicle smart button'''

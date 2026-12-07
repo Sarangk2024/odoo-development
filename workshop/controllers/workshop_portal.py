@@ -1,15 +1,11 @@
 # -*- coding: utf-8 -*-
-import base64
-
 from odoo import http
 from odoo.http import request
-from odoo.addons.portal.controllers.portal import CustomerPortal, \
-    pager as portal_pager
+from odoo.addons.portal.controllers.portal import CustomerPortal, pager as portal_pager
 
 
 class WorkshopPortal(CustomerPortal):
     '''Adding workshop job order card in customer portal '''
-
     @http.route(['/my/workshop', '/my/workshop/page/<int:page>'], type='http',
                 auth='user', methods=['GET'],website=True)
     def workshop_details(self, page=1,sortby='id', **kwargs):
@@ -22,7 +18,6 @@ class WorkshopPortal(CustomerPortal):
             work_order_count = request.env[
                 'workshop.job.order'].sudo().search_count(
                 [('customer_id', '=', request.env.user.partner_id.id)])
-
         pager = portal_pager(
             url="/my/workshop",
             page=page,
@@ -30,11 +25,9 @@ class WorkshopPortal(CustomerPortal):
             total=work_order_count,
             url_args={'sortby': sortby},
         )
-
         searchbar_sortings = {
             'id': {'label': 'ID', 'order': 'id'},
             'job_date': {'label': 'Date', 'order': 'job_date'},
-
             'state': {'label': 'Status', 'order': 'state'},
         }
         sort_order = searchbar_sortings[sortby]['order']
@@ -74,4 +67,3 @@ class WorkshopPortal(CustomerPortal):
                                   'page_name': 'Workshop_details',
                                   'lines': lines,
                               })
-

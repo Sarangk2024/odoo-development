@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 from odoo import fields, models, api
 from odoo.fields import Command
 
@@ -14,6 +13,11 @@ class AutomateSalesOrder(models.TransientModel):
     quantity = fields.Integer(string='Quantity', default=1)
     price = fields.Float(string='Unit Price')
     total = fields.Float(string='Total',readonly=True)
+
+    @api.onchange('quantity')
+    def onchange_price(self):
+        '''calculate total for sale order'''
+        self.total = self.quantity * self.price
 
     def action_confirm(self):
         '''quotation creation logic for work order. getting the order line in an array and pass them'''
@@ -45,8 +49,3 @@ class AutomateSalesOrder(models.TransientModel):
             'target': 'current',
             'res_id': sale_order.id
         }
-
-    @api.onchange('quantity')
-    def onchange_price(self):
-        '''calculate total for sale order'''
-        self.total = self.quantity * self.price

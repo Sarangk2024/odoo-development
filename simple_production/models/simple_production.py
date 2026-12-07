@@ -20,7 +20,7 @@ class SimpleProduction(models.Model):
         ('confirmed', 'Confirmed'),
         ('done', 'Done'),
         ('cancel', 'Cancelled')
-    ], default='draft', string='Status')
+    ], default='draft', string='Status',tracking=True)
     responsible_person_id = fields.Many2one('res.users',
                                             string='Responsible Person',
                                             default=lambda

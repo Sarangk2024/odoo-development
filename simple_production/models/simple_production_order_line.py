@@ -14,7 +14,7 @@ class SimpleProductionOrderLine(models.Model):
     quantity = fields.Integer(string='Quantity', required=True, default=1)
     product_unit_price = fields.Float(string='Unit Price', required=True)
     production_id = fields.Many2one('simple.production', string='Production')
-    bom_production_id = fields.Many2one('simple.production.bom',string='Bom')
+    bom_production_id = fields.Many2one('simple.production.bom', string='Bom')
 
     @api.onchange('product_id')
     def _onchange_product_id(self):
