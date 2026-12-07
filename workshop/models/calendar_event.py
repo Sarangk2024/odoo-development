@@ -1,5 +1,4 @@
 from datetime import timedelta
-
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
@@ -15,7 +14,6 @@ class CalendarEvent(models.Model):
     vehicle_id = fields.Many2one('vehicle.management', string='Vehicle',
                                  domain="[('owner_id', '=',customer_id )] if customer_id else []")
     job_type_id = fields.Many2one('job.type', string='Job Type')
-
     state = fields.Selection([
         ('draft', 'Draft'),
         ('confirmed', 'Confirmed'),
@@ -34,11 +32,20 @@ class CalendarEvent(models.Model):
         for record in self:
             record.work_order_count = len(record.work_order_ids)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        ''' custom sequence  generation logic and create appointments'''
+        for val in vals_list:
+            if val.get('sequence', 'New') == 'New':
+                val['sequence'] = self.env['ir.sequence'].next_by_code(
+                    'calendar.event') or 'New'
+            return super().create(val)
+        # return super().create(vals_list)
+
     def action_create(self):
         '''create the work order from appointment'''
         self.ensure_one()
         self.state = 'work_order'
-
         return {
             "name": "Form From Appointment",
             "type": "ir.actions.act_window",
@@ -73,22 +80,10 @@ class CalendarEvent(models.Model):
         '''Appointment cancellation'''
         self.state = 'draft'
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        ''' custom sequence  generation logic and create appointments'''
-        for val in vals_list:
-            if val.get('sequence', 'New') == 'New':
-                val['sequence'] = self.env['ir.sequence'].next_by_code(
-                    'calendar.event') or 'New'
-            return super().create(val)
-
-        return super().create(vals_list)
-
     def action_automate_work_appointment(self):
         '''setting the job as done and change the bay availability'''
         email_template = self.env.ref(
             'workshop.email_template_workshop_appointment')
-
         for record in self:
             if record.customer_id.email:
                 email_values = {'email_to': record.customer_id.email}
@@ -104,7 +99,6 @@ class CalendarEvent(models.Model):
         ])
         email_template = self.env.ref(
             'workshop.email_template_workshop_appointment_reminder')
-
         for record in records:
             if record.customer_id.email and (
                     record.start - timedelta(days=1)).date() == today_start:
@@ -112,8 +106,6 @@ class CalendarEvent(models.Model):
                 email_template.send_mail(
                     record.id,
                     force_send=True, email_values=email_values)
-
-
 
     def action_view_work_order(self):
         '''show the appointment while clicking smart button'''

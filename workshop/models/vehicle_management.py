@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 from odoo import fields, models, api
 
 
@@ -9,13 +8,6 @@ class VehicleManagement(models.Model):
     _description = 'Vehicle Management'
     _rec_name = 'license_plate'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-
-    _license_plate_unique = models.Constraint(
-        'unique(license_plate)', 'License Plate should be unique'
-    )
-    _vin_unique = models.Constraint(
-        'unique(vin)', 'Vehicle Identification Number should be unique'
-    )
 
     active = fields.Boolean(default=True)
     license_plate = fields.Char(string='License Plate', required=True,
@@ -40,6 +32,13 @@ class VehicleManagement(models.Model):
                                        compute='_compute_appointment_count')
     appointment_ids = fields.One2many('calendar.event', 'vehicle_id',
                                       string="Appointment")
+
+    _license_plate_unique = models.Constraint(
+        'unique(license_plate)', 'License Plate should be unique'
+    )
+    _vin_unique = models.Constraint(
+        'unique(vin)', 'Vehicle Identification Number should be unique'
+    )
 
     @api.depends('history_count')
     def _compute_history_count(self):

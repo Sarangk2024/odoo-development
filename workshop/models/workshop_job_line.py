@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 from odoo import fields, models, api
 
 
@@ -7,10 +6,6 @@ class WorkshopJobLine(models.Model):
     '''workshop job lines to manage workshop'''
     _name = 'workshop.job.line'
     _description = 'Workshop Job Line'
-
-    _quantity_min = models.Constraint(
-        'CHECK(self.quantity >= 1)', 'Quantity Should not be less than 1'
-    )
 
     product_id = fields.Many2one('product.product', string='Product Name',
                                  required=True)
@@ -24,6 +19,10 @@ class WorkshopJobLine(models.Model):
                                         string='Job Order')
     company_id = fields.Many2one(
         'res.company', required=True, default=lambda self: self.env.company
+    )
+
+    _quantity_min = models.Constraint(
+        'CHECK(self.quantity >= 1)', 'Quantity Should not be less than 1'
     )
 
     @api.onchange('product_id')

@@ -54,7 +54,7 @@
                             <field name="garden"/>
                             <field name="area" invisible="not garden"/>
                             <field name="orientation" invisible="not garden"/>
-                            <field name="property_type_id" options="{'`no_create':True`,'no_edit':True}"/>
+                            <field name="property_type_id"/>
                             <field name="tag_id" widget="many2many_tags"
                                    options="{'color_field':'color' ,'on_tag_click': 'edit_color'}"/>
                         </group>

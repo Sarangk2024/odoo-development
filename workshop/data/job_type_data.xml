@@ -14,5 +14,4 @@
             <field name="job_type">Painting</field>
         </record>
     </data>
-
 </odoo>

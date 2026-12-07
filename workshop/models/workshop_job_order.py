@@ -1,8 +1,5 @@
 # -*- coding: utf-8 -*-
-from email.policy import default
-
 from dateutil.relativedelta import relativedelta
-
 from odoo import models, fields, api
 from odoo.exceptions import UserError, ValidationError
 from odoo.fields import Command
@@ -78,13 +75,59 @@ class WorkshopJobOrder(models.Model):
                                        compute="_compute_appointment_count")
     check = fields.Boolean(string="Check condition",default=False)
 
-    def compute_job_type_name(self):
-        '''create invoice button invisibility conditions'''
-        if self.job_type_id.job_type == 'Washing' and self.state in ['done',
-                                                                     'quotation'] and self.invoice_count == 0:
-            self.flag = False
-        else:
-            self.flag = True
+    @api.onchange('customer_id')
+    def _onchange_customer_id(self):
+        if not self.check:
+            self.vehicle_id = None
+
+    @api.onchange('vehicle_id')
+    def _onchange_vehicle_id(self):
+        '''finding customer from vehicle'''
+        if self.vehicle_id:
+            self.customer_id = self.vehicle_id.owner_id
+            self.check = True
+
+    @api.onchange('job_date')
+    def _onchange_job_date(self):
+        """Validate date range and prevent  date from being earlier than today's date."""
+        date = fields.Datetime.now()
+        if self.job_date.date() < date.date():
+            self.job_date = date
+            return {
+                'warning': {
+                    'title': "Invalid Date",
+                    'message': "Job Date cannot be earlier than Today.",
+                }
+            }
+
+    @api.onchange('job_type_id')
+    def _onchange_job_type_id(self):
+        '''resetting bay type and job type'''
+        self.bay_id = None
+
+    @api.depends('job_order_line_ids.line_subtotal')
+    def _compute_total_amount(self):
+        '''finding total amount from order lines'''
+        self.total_amount = sum(
+            self.job_order_line_ids.mapped('line_subtotal'))
+
+    @api.depends('invoice_ids')
+    def _compute_invoice_count(self):
+        '''Finding invoice count for work order'''
+        for record in self:
+            record.invoice_count = len(record.invoice_ids)
+
+    @api.depends('sale_order_ids')
+    def _compute_quotation_count(self):
+        '''Finding quotation count for work order'''
+        for record in self:
+            record.quotation_count = len(record.sale_order_ids)
+
+    @api.depends('appointment_count')
+    def _compute_appointment_count(self):
+        '''finding customer's appointment count'''
+        for record in self:
+            record.appointment_count = len(record.appointment_id)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -94,6 +137,14 @@ class WorkshopJobOrder(models.Model):
                 val['sequence'] = self.env['ir.sequence'].next_by_code(
                     'workshop.job.order') or 'New'
             return super().create(val)
+
+    def compute_job_type_name(self):
+        '''create invoice button invisibility conditions'''
+        if self.job_type_id.job_type == 'Washing' and self.state in ['done',
+                                                                     'quotation'] and self.invoice_count == 0:
+            self.flag = False
+        else:
+            self.flag = True
 
     def action_confirm(self):
         ''' confirm work action. changing the state to confirmed  and
@@ -153,42 +204,6 @@ class WorkshopJobOrder(models.Model):
             raise UserError(
                 "Cannot Reset Record it already have sale orders or invoice, Delete the sale orders or quotation first")
 
-    @api.onchange('customer_id')
-    def _onchange_customer_id(self):
-        if not self.check:
-            self.vehicle_id = None
-
-    @api.onchange('vehicle_id')
-    def _onchange_vehicle_id(self):
-        '''finding customer from vehicle'''
-        if self.vehicle_id:
-            self.customer_id = self.vehicle_id.owner_id
-            self.check = True
-
-    @api.onchange('job_type_id')
-    def _onchange_job_type_id(self):
-        '''resetting bay type and job type'''
-        self.bay_id = None
-
-    @api.depends('job_order_line_ids.line_subtotal')
-    def _compute_total_amount(self):
-        '''finding total amount from order lines'''
-        self.total_amount = sum(
-            self.job_order_line_ids.mapped('line_subtotal'))
-
-    @api.onchange('job_date')
-    def _onchange_job_date(self):
-        """Validate date range and prevent  date from being earlier than today's date."""
-        date = fields.Datetime.now()
-        if self.job_date.date() < date.date():
-            self.job_date = date
-            return {
-                'warning': {
-                    'title': "Invalid Date",
-                    'message': "Job Date cannot be earlier than Today.",
-                }
-            }
-
     def action_quotation(self):
         '''quotation creation logic on work order model'''
         self.ensure_one()
@@ -239,18 +254,6 @@ class WorkshopJobOrder(models.Model):
             'view_mode': 'form',
             'target': 'current',
         }
-
-    @api.depends('invoice_ids')
-    def _compute_invoice_count(self):
-        '''Finding invoice count for work order'''
-        for record in self:
-            record.invoice_count = len(record.invoice_ids)
-
-    @api.depends('sale_order_ids')
-    def _compute_quotation_count(self):
-        '''Finding quotation count for work order'''
-        for record in self:
-            record.quotation_count = len(record.sale_order_ids)
 
     def action_view_invoice(self):
         '''show the invoice while clicking smart button'''
@@ -305,12 +308,6 @@ class WorkshopJobOrder(models.Model):
                 email_template.send_mail(
                     record.id,
                     force_send=True, email_values=email_values)
-
-    @api.depends('appointment_count')
-    def _compute_appointment_count(self):
-        '''finding customer's appointment count'''
-        for record in self:
-            record.appointment_count = len(record.appointment_id)
 
     def action_view_appointment(self):
         '''show the appointment while clicking smart button'''

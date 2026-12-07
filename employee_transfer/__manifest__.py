@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 {
     'name': "employee_transfer",
     'summary': "employee transfer",

@@ -1,1 +1,5 @@
-from . import estate_property ,esate_property_type, estate_property_tag, estate_property_offer
+# -*- coding: utf-8 -*-
+from . import estate_property
+from . import esate_property_type
+from . import estate_property_tag
+from . import estate_property_offer
