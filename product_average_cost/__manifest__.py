@@ -8,11 +8,13 @@
     'sequence': 1,
     'depends': [
         'base',
-        'sale',
+        'purchase',
+        'product',
     ],
 
     'data': [
         'security/ir.access.csv',
+        'views/product_product_views.xml',
     ],
     'installable': True,
     'application': True
