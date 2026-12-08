@@ -6,10 +6,15 @@
     'version': '20.0.0.0.1',
     'sequence': 1,
 
-    'depends': ['base'],
+    'depends': [
+        'base',
+        'account'
+    ],
 
     'data': [
         'security/ir.access.csv',
+
+        'views/account_move_views.xml',
     ],
     'installable': True,
     'application': True
