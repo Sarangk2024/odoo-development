@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    hr.attendance absentees menu action-->
+    <record id="absentees_action" model="ir.actions.act_window">
+        <field name="name">Absentees Attendance</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+<!--<odoo>-->
+<!--    &lt;!&ndash;    vehicle model form view  &ndash;&gt;-->
+<!--    <record id="day_wise_absentees_attendance_form_view" model="ir.ui.view">-->
+<!--        <field name="name">day.wise.absentees.attendance.form.view</field>-->
+<!--        <field name="model">hr.employee</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="Form">-->
+<!--                <sheet>-->
+<!--                   <field name="date"/>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--&lt;!&ndash;    &lt;!&ndash;    list view for absentees&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;    <record id="day_wise_absentees_attendance_list_view" model="ir.ui.view">&ndash;&gt;-->
+<!--&lt;!&ndash;        <field name="name">day.wise.absentees.attendance.list.view</field>&ndash;&gt;-->
+<!--&lt;!&ndash;        <field name="model">hr.employee</field>&ndash;&gt;-->
+<!--&lt;!&ndash;        <field name="arch" type="xml">&ndash;&gt;-->
+<!--&lt;!&ndash;            <list>&ndash;&gt;-->
+<!--&lt;!&ndash;                <field name="name"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                <field name="hr_presence_state"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                <field name="company_id"/>&ndash;&gt;-->
+<!--&lt;!&ndash;            </list>&ndash;&gt;-->
+<!--&lt;!&ndash;        </field>&ndash;&gt;-->
+<!--&lt;!&ndash;    </record>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    &lt;!&ndash;    absent employee model search   &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;    <record id="day_wise_absentees_attendance_search" model="ir.ui.view">&ndash;&gt;-->
+<!--&lt;!&ndash;        <field name="name">day.wise.absentees.attendance.search.view</field>&ndash;&gt;-->
+<!--&lt;!&ndash;        <field name="model">hr.employee</field>&ndash;&gt;-->
+<!--&lt;!&ndash;        <field name="arch" type="xml">&ndash;&gt;-->
+<!--&lt;!&ndash;            <search string="Workshop Bay">&ndash;&gt;-->
+<!--&lt;!&ndash;                <group>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <filter string="Date" name="date"&ndash;&gt;-->
+<!--&lt;!&ndash;                            context="{'group_by':'date'}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                </group>&ndash;&gt;-->
+<!--&lt;!&ndash;            </search>&ndash;&gt;-->
+<!--&lt;!&ndash;        </field>&ndash;&gt;-->
+<!--&lt;!&ndash;    </record>&ndash;&gt;-->
+
+
+<!--    &lt;!&ndash;    hr.attendance absentees menu action&ndash;&gt;-->
+<!--    <record id="absentees_action" model="ir.actions.act_window">-->
+<!--        <field name="name">Absentees Attendance</field>-->
+<!--        <field name="res_model">hr.employee</field>-->
+<!--        <field name="view_mode">list</field>-->
+<!--&lt;!&ndash;        <field name="context">{'search_default_date': True}</field>&ndash;&gt;-->
+<!--        <field name="domain">[('hr_presence_state','=','absent')]</field>-->
+<!--    </record>-->
+<!--</odoo>-->
