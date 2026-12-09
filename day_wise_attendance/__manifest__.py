@@ -10,6 +10,8 @@
     'data': [
         'security/ir.access.csv',
 
+        'data/ir_cron_data.xml',
+
         'views/hr_attendance_views.xml',
 
         'views/hr_attendance_menu.xml',

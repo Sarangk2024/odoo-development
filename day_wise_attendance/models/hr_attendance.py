@@ -3,62 +3,20 @@ from odoo import api, fields, models
 
 
 class HrAttendance(models.Model):
-    _inherit = "hr.attendance"
+    _name = 'hr.attendance.absent'
+    _inherit = 'hr.attendance'
 
-    def action_absentess(self):
-        print("dddd")
-        return {
-            'name': 'Absentees',
-            'type': 'ir.actions.act_window',
-            'view_type': 'list',
-            'view_mode': 'list',
-            # 'domain': [('categ_id', 'in', categories)],
-            'res_model': 'hr.attendance',
-            'target': 'current'
-        }
+    employee_id = fields.Many2one('hr.employee',string='Employee')
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# from odoo import fields, models, api
-#
-#
-# class HrAttendance(models.Model):
-#     _inherit = 'hr.employee'
-#
-#     date = fields.Date(string="Date of Attendance",default=fields.Date.today())
-#
-#     @api.onchange('date')
-#     def _onchange_date(self):
-#         self._cron_day_wise_absentees()
-#         self._get_calendar_attendances()
-#
-#     def _cron_day_wise_absentees(self):
-#         employees = self.env['hr.employee'].search([])
-#         for employee in employees:
-#             if employee.hr_icon_display == 'presence_absent':
-#                 print(employee)
+    def _cron_action_absentees(self):
+        today = fields.Datetime.now()
+        employees = self.env['hr.employee'].search([('active', '=', True)])
+        for employee in employees:
+            attendance = self.env['hr.attendance'].search(
+                [('employee_id', '=', employee.id), ('create_date', '!=', False)])
+            if not attendance:
+                self.create({
+                    'employee_id': employee.id,
+                    'check_in': today
+                })
