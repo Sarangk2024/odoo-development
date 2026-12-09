@@ -3,47 +3,36 @@
     <!--    hr.attendance model list view    -->
     <record id="hr_attendance_list_view" model="ir.ui.view">
         <field name="name">hr.attendance.list.view</field>
-        <field name="model">hr.attendance</field>
+        <field name="model">hr.attendance.absent</field>
         <field name="arch" type="xml">
             <list delete="0">
+                <field name="employee_id"/>
                 <field name="date"/>
             </list>
         </field>
     </record>
 
-    <!--    hr.attendance model form view    -->
-    <record id="hr_attendance_form_view" model="ir.ui.view">
-        <field name="name">hr.attendance.form.view</field>
-        <field name="model">hr.attendance</field>
-        <field name="arch" type="xml">
-            <form string="Form" delete="0">
-                <sheet>
-                    <field name="date"/>
-                </sheet>
-            </form>
-        </field>
-    </record>
-
-    <!--    hr.attendance model search   -->
     <record id="hr_attendance_search" model="ir.ui.view">
         <field name="name">hr.attendance.search</field>
-        <field name="model">hr.attendance</field>
+        <field name="model">hr.attendance.absent</field>
         <field name="arch" type="xml">
             <search string="Absent">
-
                 <group>
                     <filter string="Date" name="date"
                             context="{'group_by':'date'}"/>
+                    <filter string="Employee" name="employee_id"
+                            context="{'group_by':'employee_id'}"/>
+
                 </group>
             </search>
         </field>
     </record>
 
     <!--    hr.attendance.absent model action   -->
-    <record id="absentees_action" model="ir.actions.act_window">
+    <record id="hr_attendance_absent_action" model="ir.actions.act_window">
         <field name="name">Absent</field>
-        <field name="res_model">hr.attendance</field>
-        <field name="view_mode">list,form</field>
+        <field name="res_model">hr.attendance.absent</field>
+        <field name="view_mode">list</field>
         <field name="context">{'search_default_date': True}</field>
     </record>
 

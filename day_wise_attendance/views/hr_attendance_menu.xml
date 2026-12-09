@@ -3,7 +3,7 @@
     <data>
         <menuitem id="absentees_menu" name="Absentees"
                   parent="hr_attendance.menu_hr_attendance_root"
-                  action="absentees_action"
+                  action="hr_attendance_absent_action"
                   sequence="2"/>
     </data>
 </odoo>
