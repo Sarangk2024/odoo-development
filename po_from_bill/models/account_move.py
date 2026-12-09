@@ -17,7 +17,7 @@ class AccountMove(models.Model):
         self.ensure_one()
         if self.state != 'draft':
             raise UserError('Only draft bill is allowed')
-        if self.line_ids.filtered('purchase_line_id'):
+        if self.invoice_line_ids.filtered('purchase_line_id'):
             raise UserError("Po Already Linked")
         purchase_order = self.env['purchase.order'].create({
             'partner_id': self.partner_id.id,
@@ -30,7 +30,7 @@ class AccountMove(models.Model):
                 'name': bill_lines.name,
                 'order_id': purchase_order.id,
                 'date_planned': fields.Date.today(),
-                'product_qty': bill_lines.product_uom_qty,
+                'product_qty': bill_lines.quantity,
                 'price_unit': bill_lines.price_unit,
             })
             bill_lines.purchase_line_id = purchase_order_lines.id
