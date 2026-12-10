@@ -3,26 +3,21 @@ from odoo import api, fields, models
 
 
 class HrAttendance(models.Model):
+    '''absentees model'''
     _name = 'hr.attendance.absent'
     _inherit = 'hr.attendance'
 
-    # _unique_field_absent = models.Constraint(
-    #     'UNIQUE(employee_id, date)',
-    #     'The combination of Field Date and Partner must be unique!'
-    # )
-
     def _cron_action_absentees(self):
+        '''finding absentees logic'''
         today = fields.Datetime.now()
         employees = self.env['hr.employee'].search([('active', '=', True)])
         for employee in employees:
             attendance = self.env['hr.attendance'].search(
                 [('employee_id', '=', employee.id), ('create_date', '!=', False)])
             if not attendance:
-                absent = self.env['hr.attendance.absent'].search([])
+                absent =  self.search([('employee_id', '=', employee.id), ('create_date', '>=',today)])
                 print(absent)
-                print(absent.id)
-
-                if employee.id not in absent.id:
+                if not absent:
                     self.create({
                         'employee_id': employee.id,
                         'check_in': today
