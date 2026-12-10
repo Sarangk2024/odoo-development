@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    inherited account.move view  -->
+    <record id="po_from_bill_account_move_form_view" model="ir.ui.view">
+        <field name="name">automated.account.move.model.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_po_from_bill"
+                        type="object"
+                        string="Purchase Order"
+                        class="btn-primary"
+                        invisible="purchase_order_count > 0 or move_type !='in_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
