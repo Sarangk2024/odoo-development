@@ -15,25 +15,16 @@ class HrAttendance(models.Model):
         '''finding absentees logic'''
         today = fields.Date.today()
         employees = self.env['hr.employee'].search([])
-
         attendance = self.env['hr.attendance'].search([
-             ('check_in', '>=', fields.Datetime.to_datetime(today)),
-             ('check_in', '<',
-              fields.Datetime.to_datetime(today) + timedelta(days=1))])
-        print('firsttt',attendance)
-
+            ('check_in', '>=', fields.Datetime.to_datetime(today)),
+            ('check_in', '<',
+             fields.Datetime.to_datetime(today) + timedelta(days=1))])
         for employee in employees:
-            # attendance = attendance.filtered('employee_id')
-            # print('second',attendance)
-            attendance = self.env['hr.attendance'].search(
-                [('employee_id', '=', employee.id),
-                 ('check_in', '>=', fields.Datetime.to_datetime(today)),
-                 ('check_in', '<',
-                  fields.Datetime.to_datetime(today) + timedelta(days=1))])
-
+            employee_attendance = attendance.filtered(
+                lambda att: att.employee_id.id == employee.id)
             absent = self.search([('employee_id', '=', employee.id),
                                   ('absent_date', '=', today)], limit=1)
-            if not attendance:
+            if not employee_attendance:
                 if not absent:
                     self.create({
                         'employee_id': employee.id,
