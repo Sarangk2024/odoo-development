@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from datetime import timedelta
-from odoo import fields, models, api
+from odoo import fields, models
 
 
 class HrAttendance(models.Model):
@@ -14,29 +14,31 @@ class HrAttendance(models.Model):
     def _cron_action_absentees(self):
         '''finding absentees logic'''
         today = fields.Date.today()
+        employees = self.env['hr.employee'].search([])
 
-        attendance = self.env['hr.attendance'].search([])
-        print(attendance)
-        for employee in attendance:
-            absent = self.env['hr.attendance.absent'].search([
-                ('employee_id', '=', employee.employee_id.id),
-                ('absent_date', '>=', employee.check_in.date()),
-                ('absent_date', '<',
-                 employee.check_in.date() + timedelta(days=1))], limit=1)
-            absent.unlink()
-        employees = self.env['hr.employee'].search([('active', '=', True)])
+        attendance = self.env['hr.attendance'].search([
+             ('check_in', '>=', fields.Datetime.to_datetime(today)),
+             ('check_in', '<',
+              fields.Datetime.to_datetime(today) + timedelta(days=1))])
+        print('firsttt',attendance)
+
         for employee in employees:
+            # attendance = attendance.filtered('employee_id')
+            # print('second',attendance)
             attendance = self.env['hr.attendance'].search(
                 [('employee_id', '=', employee.id),
                  ('check_in', '>=', fields.Datetime.to_datetime(today)),
                  ('check_in', '<',
                   fields.Datetime.to_datetime(today) + timedelta(days=1))])
-        if not attendance:
+
             absent = self.search([('employee_id', '=', employee.id),
                                   ('absent_date', '=', today)], limit=1)
-        if not absent:
-            self.create({
-                'employee_id': employee.id,
-                'check_in': fields.Datetime.now(),
-                'absent_date': today
-            })
+            if not attendance:
+                if not absent:
+                    self.create({
+                        'employee_id': employee.id,
+                        'check_in': fields.Datetime.now(),
+                        'absent_date': today
+                    })
+            else:
+                absent.unlink()
