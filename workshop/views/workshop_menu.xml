@@ -11,9 +11,14 @@
             <menuitem id="workshop_appointment_menu" name="Appointment"
                       action="workshop_appointmen_action"
                       sequence="2"/>
-            <menuitem id="workshop_report_menu" name="Report"
-                      action="workshop_report_action"
-                      sequence="3"/>
+
+            <menuitem id="workshop_report_root_menu" name="Report" sequence="4">
+                <menuitem id="workshop_report_menu" name="Report"
+                          action="workshop_report_action"/>
+                <menuitem id="workshop_report_sub_menu"
+                          name="Job Order History"
+                          action="workshop_job_order_history_report_action"/>
+            </menuitem>
 
             <menuitem id="workshop_configurataion_menu" name="Configuration">
                 <menuitem id="workshop_configuration_job_type"

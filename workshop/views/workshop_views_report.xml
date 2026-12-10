@@ -45,7 +45,7 @@
                 <field name="customer_id" type="col"/>
                 <field name="job_date" interval="month" type="row"/>
                 <field name="vehicle_id" type="row"/>
-                <field name="total_amount" type="measure"/>
+<!--                <field name="total_amount" type="measure"/>-->
             </pivot>
         </field>
     </record>

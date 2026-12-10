@@ -26,7 +26,7 @@
         'views/res_partner_views.xml',
         'views/sale_order_views.xml',
         'views/account_move_views.xml',
-        'views/workshop_report.xml',
+        'views/workshop_views_report.xml',
         'views/calendar_event_views.xml',
         'views/workshop_portal_template.xml',
 
@@ -41,7 +41,11 @@
         'data/workshop_server_action.xml',
         'data/workshop_portal_data.xml',
 
+        'reports/report_job_order_history.xml',
+        'reports/report_job_order_history_template.xml',
+
         'wizard/workshop_job_cancel_view.xml',
+        'wizard/workshop_job_order_history_report_views.xml',
 
         'views/workshop_menu.xml',
     ],
