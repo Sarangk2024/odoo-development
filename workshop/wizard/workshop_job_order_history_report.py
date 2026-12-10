@@ -24,9 +24,11 @@ class WorkshopJobOrderHistory(models.TransientModel):
     def action_print(self):
         self.ensure_one()
         data = {
+
             'model_id': self.id,
-            'form': self.env.context
+            'customer_id': self.customer_id.id,
+            'vehicle_id': self.vehicle_id.id
         }
+        docids = self.env['workshop.job.order'].search([]).ids
         return self.env.ref(
-            'workshop.action_report_job_order_history'
-        ).report_action(self,data=data)
+            'module_name.action_report_vehicle_order').report_action(None, data=data)
