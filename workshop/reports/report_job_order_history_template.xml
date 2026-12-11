@@ -2,12 +2,18 @@
 <odoo>
     <template id="report_job_order_history_document">
         <t t-call="web.html_container">
-            <t t-foreach="data" t-as="o">
+            <t t-foreach="job_orders" t-as="o">
                 <t t-call="web.external_layout">
                     <div class="page">
-                        <h2>Order Report: <span t-field="o.sequence"/></h2>
-                        <p>Customer: <span t-field="o.customer_id.name"/></p>
-                        <p>Order Date: <span t-field="o.job_date"/></p>
+                        <h2>Order Report:
+                            <span t-field="o.sequence"/>
+                        </h2>
+                        <p>Customer:
+                            <span t-field="o.customer_id.name"/>
+                        </p>
+                        <p>Order Date:
+                            <span t-field="o.job_date"/>
+                        </p>
                         <h3>Order Lines</h3>
                         <table class="table table-sm">
                             <thead>
@@ -19,16 +25,28 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr t-foreach="o.job_order_line_ids" t-as="line">
-                                    <td><span t-field="line.product_id.name"/></td>
-                                    <td class="text-end"><span t-field="line.quantity"/></td>
-                                    <td class="text-end"><span t-field="line.product_unit_price"/></td>
-                                    <td class="text-end"><span t-field="line.line_subtotal"/></td>
-                                </tr>
+                                <t t-if="view_job_lines">
+                                    <tr t-foreach="o.job_order_line_ids"
+                                        t-as="line">
+                                        <td>
+                                            <span t-field="line.product_id.name"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.quantity"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.product_unit_price"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.line_subtotal"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
                             </tbody>
                         </table>
                         <p class="text-end">
-                            <strong>Total Amount: </strong>
+                            <strong>Total Amount:</strong>
                             <span t-field="o.total_amount"/>
                         </p>
                     </div>

@@ -1,34 +1,81 @@
+# -*- coding: utf-8 -*-
+
+from datetime import timedelta
 from odoo import fields, models
+from odoo.exceptions import UserError
 
 
 class WorkshopJobOrderHistory(models.TransientModel):
     _name = "workshop.job.order.history"
-    _description = "Workshop Job order history report"
-    _rec_name = "vehicle_id"
+    _description = "Workshop Job Order History"
 
     period = fields.Selection([
         ('today', 'Today'),
         ('this_week', 'This Week'),
         ('this_month', 'This Month'),
         ('custom', 'Custom'),
-    ])
-    customer_id = fields.Many2one(comodel_name='res.partner', string="Customer",
-                                  required=True)
-    vehicle_id = fields.Many2one(comodel_name='vehicle.management',
-                                 string="Vehicle", required=True,
-                                 domain="[('owner_id', '=',customer_id )] if customer_id else []")
-    view_job_lines = fields.Boolean(string="View Job Lines")
+    ], string="Period Type", default='this_month', required=True)
+    date_from = fields.Date(string="Start Date")
+    date_to = fields.Date(string="End Date")
+    customer_id = fields.Many2one('res.partner', string="Customer")
+    vehicle_id = fields.Many2one('vehicle.management',
+                                 string="Vehicle",
+                                 domain="[('owner_id', '=', customer_id)]")
+    view_job_lines = fields.Boolean(string="View Job Lines", default=True)
     company_id = fields.Many2one('res.company', string="Company",
-                                 default=lambda self: self.env.user.company_id)
+                                 default=lambda self: self.env.company,
+                                 required=True)
+
+    def date_domain(self):
+        """Find date domain based on selected period."""
+        self.ensure_one()
+        today = fields.Date.today()
+        if self.period == 'today':
+            date_from = today
+            date_to = today
+        elif self.period == 'this_week':
+            date_from = today - timedelta(days=today.weekday())
+            date_to = today
+        elif self.period == 'this_month':
+            date_from = today.replace(day=1)
+            date_to = today
+        else:
+            date_from = self.date_from
+            date_to = self.date_to
+            if date_from > date_to:
+                raise UserError(
+                    "Start Date cannot be greater than End Date."
+                )
+        return [
+            ('job_date', '>=', date_from),
+            ('job_date', '<=', date_to),
+        ]
+
+    def job_order_domain(self):
+        """find customer and vehilce job order search domain."""
+        self.ensure_one()
+        domain = self.date_domain()
+        if self.customer_id:
+            domain.append(
+                ('customer_id', '=', self.customer_id.id))
+        if self.vehicle_id:
+            domain.append(
+                ('vehicle_id', '=', self.vehicle_id.id))
+        if self.company_id:
+            domain.append(
+                ('company_id', '=', self.company_id.id))
+        return domain
 
     def action_print(self):
+        """Printing Job Order History PDF."""
         self.ensure_one()
-        data = {
-
-            'model_id': self.id,
-            'customer_id': self.customer_id.id,
-            'vehicle_id': self.vehicle_id.id
-        }
-        docids = self.env['workshop.job.order'].search([]).ids
+        domain = self.job_order_domain()
+        job_orders = self.env['workshop.job.order'].search(
+            domain, order='job_date desc, id desc')
+        if not job_orders:
+            raise UserError(
+                "No Job Orders found for the selected filters."
+            )
         return self.env.ref(
-            'module_name.action_report_vehicle_order').report_action(None, data=data)
+            'workshop.action_report_job_order_history'
+        ).report_action(self)

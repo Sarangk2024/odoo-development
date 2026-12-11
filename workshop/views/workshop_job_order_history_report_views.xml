@@ -11,10 +11,12 @@
                         <group>
                             <field name="customer_id"/>
                             <field name="vehicle_id"/>
+                            <field name="view_job_lines"/>
                         </group>
                         <group>
                             <field name="period"/>
-                            <field name="view_job_lines"/>
+                            <field name="date_from" invisible="period != 'custom'"/>
+                            <field name="date_from" invisible="period != 'custom'"/>
                             <field name="company_id"/>
                         </group>
                     </group>
