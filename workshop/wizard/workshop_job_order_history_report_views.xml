@@ -16,7 +16,7 @@
                         <group>
                             <field name="period"/>
                             <field name="date_from" invisible="period != 'custom'"/>
-                            <field name="date_from" invisible="period != 'custom'"/>
+                            <field name="date_to" invisible="period != 'custom'"/>
                             <field name="company_id"/>
                         </group>
                     </group>

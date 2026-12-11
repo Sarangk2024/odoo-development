@@ -5,7 +5,7 @@
             <t t-call="web.external_layout">
                 <t t-foreach="docs" t-as="o">
                     <div class="page">
-                        <div class="oe_strcuture">
+                        <div class="oe_structure">
                             <h2>Order Report:
                                 <span t-out="o.sequence"/>
                             </h2>
@@ -63,14 +63,11 @@
                                     </table>
                                 </t>
                             </t>
-
-
                             <p class="text-end">
                                 <strong>Total Amount:</strong>
                                 <span t-out="o.total_amount"/>
                             </p>
                         </div>
-
                     </div>
                 </t>
             </t>

@@ -28,7 +28,6 @@
         'views/workshop_views_report.xml',
         'views/calendar_event_views.xml',
         'views/workshop_portal_template.xml',
-        'views/workshop_job_order_history_report_views.xml',
 
         'data/job_type_data.xml',
         'data/workshop_bay_data.xml',
@@ -45,6 +44,7 @@
         'reports/report_job_order_history.xml',
 
         'wizard/workshop_job_cancel_view.xml',
+        'wizard/workshop_job_order_history_report_views.xml',
 
         'views/workshop_menu.xml',
     ],

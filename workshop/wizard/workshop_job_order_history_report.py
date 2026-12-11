@@ -41,8 +41,8 @@ class WorkshopJobOrderHistory(models.TransientModel):
         elif self.period == 'this_month':
             date_from = today.replace(day=1)
         else:
-            date_from = self.date_from
-            date_to = self.date_to
+            date_from = self.date_from or self.env['workshop.job.order'].search([],order='job_date asc',limit=1).filtered('job_date').date()
+            date_to = self.date_to or fields.Date.today()
             if date_from > date_to:
                 raise UserError("Start Date cannot be greater than End Date.")
         return [
@@ -71,11 +71,13 @@ class WorkshopJobOrderHistory(models.TransientModel):
         job_orders = self.env['workshop.job.order'].search(
             domain, order='job_date desc, id desc')
         data ={
-            'orders': job_orders.ids,
+            'job_orders_ids': job_orders.ids,
             'view_job_lines': self.view_job_lines,
+            'date_from': self.date_from,
+            'date_to': self.date_to,
         }
         if not job_orders:
             raise UserError("No Job Orders found for the selected filters.")
         return self.env.ref(
             'workshop.action_report_job_order_history'
-        ).report_action(None, data=data)
+        ).report_action([], data=data)
