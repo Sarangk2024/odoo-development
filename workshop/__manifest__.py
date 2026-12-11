@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Workshop',
     'version': '20.0.0.0.1',
@@ -42,8 +41,8 @@
         'data/workshop_server_action.xml',
         'data/workshop_portal_data.xml',
 
-        'reports/report_job_order_history.xml',
         'reports/report_job_order_history_template.xml',
+        'reports/report_job_order_history.xml',
 
         'wizard/workshop_job_cancel_view.xml',
 
@@ -53,3 +52,4 @@
     'installable': True,
     'application': True,
 }
+# -*- coding: utf-8 -*-
