@@ -30,22 +30,18 @@ class WorkshopJobOrderHistory(models.TransientModel):
         """Find date domain based on selected period."""
         self.ensure_one()
         today = fields.Date.today()
+        date_to = today
         if self.period == 'today':
             date_from = today
-            date_to = today
         elif self.period == 'this_week':
             date_from = today - timedelta(days=today.weekday())
-            date_to = today
         elif self.period == 'this_month':
             date_from = today.replace(day=1)
-            date_to = today
         else:
             date_from = self.date_from
             date_to = self.date_to
             if date_from > date_to:
-                raise UserError(
-                    "Start Date cannot be greater than End Date."
-                )
+                raise UserError("Start Date cannot be greater than End Date.")
         return [
             ('job_date', '>=', date_from),
             ('job_date', '<=', date_to),
@@ -56,14 +52,11 @@ class WorkshopJobOrderHistory(models.TransientModel):
         self.ensure_one()
         domain = self.date_domain()
         if self.customer_id:
-            domain.append(
-                ('customer_id', '=', self.customer_id.id))
+            domain.append(('customer_id', '=', self.customer_id.id))
         if self.vehicle_id:
-            domain.append(
-                ('vehicle_id', '=', self.vehicle_id.id))
+            domain.append(('vehicle_id', '=', self.vehicle_id.id))
         if self.company_id:
-            domain.append(
-                ('company_id', '=', self.company_id.id))
+            domain.append(('company_id', '=', self.company_id.id))
         return domain
 
     def action_print(self):
@@ -73,9 +66,8 @@ class WorkshopJobOrderHistory(models.TransientModel):
         job_orders = self.env['workshop.job.order'].search(
             domain, order='job_date desc, id desc')
         if not job_orders:
-            raise UserError(
-                "No Job Orders found for the selected filters."
-            )
+            raise UserError("No Job Orders found for the selected filters.")
+        print(self)
         return self.env.ref(
             'workshop.action_report_job_order_history'
-        ).report_action(self)
+        ).report_action(None,data=job_orders)

@@ -9,6 +9,7 @@ class WorkshopJobOrderHistory(models.AbstractModel):
     @api.model
     def _get_report_values(self, docids, data=None):
         wizard = self.env['workshop.job.order.history'].browse(docids).exists()
+        print(wizard)
         wizard.ensure_one()
         domain = wizard.job_order_domain()
         job_orders = self.env['workshop.job.order'].search(domain,
@@ -19,5 +20,4 @@ class WorkshopJobOrderHistory(models.AbstractModel):
             'docs': wizard,
             'job_orders': job_orders,
             'view_job_lines': wizard.view_job_lines,
-            'data': data
         }
