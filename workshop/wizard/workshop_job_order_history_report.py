@@ -14,6 +14,7 @@ class WorkshopJobOrderHistory(models.TransientModel):
         ('this_week', 'This Week'),
         ('this_month', 'This Month'),
         ('custom', 'Custom'),
+        ('all', 'All'),
     ], string="Period Type", default='this_month', required=True)
     date_from = fields.Date(string="Start Date")
     date_to = fields.Date(string="End Date")
@@ -31,6 +32,8 @@ class WorkshopJobOrderHistory(models.TransientModel):
         self.ensure_one()
         today = fields.Date.today()
         date_to = today
+        if self.period == 'all':
+            return 0
         if self.period == 'today':
             date_from = today
         elif self.period == 'this_week':
@@ -51,6 +54,8 @@ class WorkshopJobOrderHistory(models.TransientModel):
         """find customer and vehilce job order search domain."""
         self.ensure_one()
         domain = self.date_domain()
+        if not domain:
+            return []
         if self.customer_id:
             domain.append(('customer_id', '=', self.customer_id.id))
         if self.vehicle_id:
@@ -65,8 +70,12 @@ class WorkshopJobOrderHistory(models.TransientModel):
         domain = self.job_order_domain()
         job_orders = self.env['workshop.job.order'].search(
             domain, order='job_date desc, id desc')
+        data ={
+            'orders': job_orders.ids,
+            'view_job_lines': self.view_job_lines,
+        }
         if not job_orders:
             raise UserError("No Job Orders found for the selected filters.")
         return self.env.ref(
             'workshop.action_report_job_order_history'
-        ).report_action(job_orders.ids)
+        ).report_action(None, data=data)

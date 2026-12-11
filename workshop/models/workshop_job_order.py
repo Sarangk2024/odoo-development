@@ -108,8 +108,9 @@ class WorkshopJobOrder(models.Model):
     @api.depends('job_order_line_ids.line_subtotal')
     def _compute_total_amount(self):
         '''finding total amount from order lines'''
-        self.total_amount = sum(
-            self.job_order_line_ids.mapped('line_subtotal'))
+        for record in self:
+            record.total_amount = sum(
+                record.job_order_line_ids.mapped('line_subtotal'))
 
     @api.depends('invoice_ids')
     def _compute_invoice_count(self):
