@@ -2,12 +2,11 @@
 <odoo>
     <record id="action_report_job_order_history" model="ir.actions.report">
         <field name="name">Job Order History Report</field>
-        <field name="model">workshop.job.order</field>
+        <field name="model">workshop.job.order.history</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">workshop.report_job_order_history_document</field>
         <field name="print_report_name">(object.sequence)</field>
-        <field name="binding_model_id" ref="model_workshop_job_order"/>
+        <field name="binding_model_id" ref="model_workshop_job_order_history"/>
         <field name="binding_type">report</field>
     </record>
 </odoo>
-<!-- or '').replace('/', '')-->

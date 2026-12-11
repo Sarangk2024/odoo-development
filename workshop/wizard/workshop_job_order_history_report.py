@@ -63,11 +63,13 @@ class WorkshopJobOrderHistory(models.TransientModel):
         """Printing Job Order History PDF."""
         self.ensure_one()
         domain = self.job_order_domain()
-        job_orders = self.env['workshop.job.order'].search(
+        job_orders = self.env['workshop.job.order'].search_read(
             domain, order='job_date desc, id desc')
+        data ={
+            'job_orders': job_orders,
+        }
         if not job_orders:
             raise UserError("No Job Orders found for the selected filters.")
-        print(self)
         return self.env.ref(
             'workshop.action_report_job_order_history'
-        ).report_action(None,data=job_orders)
+        ).report_action(self,data=data)
