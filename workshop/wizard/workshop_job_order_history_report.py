@@ -108,19 +108,34 @@ class WorkshopJobOrderHistory(models.TransientModel):
 
     def action_print_sql(self):
         '''xls reporting logic'''
+        today = fields.Date.today()
+        date_to = today
+
         query = """ SELECT * FROM workshop_job_order"""
+        params =[]
         if self.period == 'all':
             pass
         if self.period == 'today':
-            query += """ WHERE job_date = CURRENT_DATE """
+            date_from = today
+            query += """ WHERE job_date = %s """
+            params.append(date_from)
         if self.period == 'this_week':
-            query += """ WHERE job_date >= date_trunc('week',CURRENT_DATE)  AND job_date < date_trunc('week',CURRENT_DATE) + INTERVAL '1 week' """
+            date_from = today - timedelta(days=today.weekday())
+            query += """ WHERE job_date >= %s  AND job_date < %s' """
+            params.append(date_from,date_to)
         if self.period == 'this_month':
-            query += """ WHERE job_date >= date_trunc('month',CURRENT_DATE)  AND job_date < date_trunc('month',CURRENT_DATE) + INTERVAL '1 month' """
+            date_from = today.replace(day=1)
+            query += """ WHERE job_date >= %s  AND job_date < %s """
+            params.append(date_from,date_to)
         if self.period == 'custom':
-            
+            query += """ WHERE job_date BETWEEN %s AND %s"""
+            params = [self.date_from, self.date_to]
+        if self.customer_id:
+            query += """ AND WHERE customer_id = %s """
+            params.append(self.customer_id)
+        if self.vehicle_id:
+            query += """ AND WHERE vehicle_id = %s """
 
-
-        self.env.cr.execute(query)
+        self.env.cr.execute(query, params)
         jobs = self.env.cr.dictfetchall()
         print(jobs)
