@@ -136,9 +136,10 @@ class WorkshopJobOrderHistory(models.TransientModel):
             query += f" AND wo.vehicle_id = '{self.vehicle_id.id}' "
         self.env.cr.execute(query)
         job_orders = self.env.cr.dictfetchall()
+
+        print(job_orders)
         if not job_orders:
             raise UserError("No Job Orders found for the selected filters")
-
         if self.view_job_lines:
             job_ids = tuple(job['id'] for job in job_orders)
             line_query = """
@@ -147,11 +148,10 @@ class WorkshopJobOrderHistory(models.TransientModel):
                             pt.name AS product,
                             line.quantity,
                             line.product_unit_price,
-                            line.line_subtotal
+                            line.line_subtotal 
                         FROM workshop_job_line line
                         JOIN product_product pp ON pp.id = line.product_id
                         JOIN product_template pt ON pt.id = pp.product_tmpl_id
-                        WHERE line.job_order_line_id IN %s
                     """
             self.env.cr.execute(line_query, (job_ids,))
             job_lines = self.env.cr.dictfetchall()
@@ -164,15 +164,15 @@ class WorkshopJobOrderHistory(models.TransientModel):
             for job in job_orders:
                 job['lines'] = []
         data = {
-            'jobs': job_orders,
+            'jobs':job_orders,
             'period': self.period,
             'date_from': self.date_from,
             'date_to': self.date_to,
+            'view_job_lines': self.view_job_lines,
             'customer': self.customer_id.name if self.customer_id else 'All Customers',
             'vehicle': self.vehicle_id.vin if self.vehicle_id else 'All Vehicles',
             'company_name': self.company_id.name,
         }
-        print(data['jobs'])
         return self.env.ref(
             'workshop.action_report_job_order_history'
         ).report_action([], data=data)
