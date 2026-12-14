@@ -108,34 +108,71 @@ class WorkshopJobOrderHistory(models.TransientModel):
 
     def action_print_sql(self):
         '''xls reporting logic'''
-        today = fields.Date.today()
-        date_to = today
-
-        query = """ SELECT * FROM workshop_job_order"""
-        params =[]
+        query = """ SELECT 
+                        wo.id,
+                        wo.sequence,
+                        wo.job_date,
+                        rp.name AS customer,
+                        vm.vin AS vehicle,
+                        jt.job_type AS job_type
+                    FROM workshop_job_order wo
+                    JOIN res_partner rp ON wo.customer_id = rp.id
+                    JOIN vehicle_management vm ON wo.vehicle_id = vm.id
+                    JOIN job_type jt ON wo.job_type_id = jt.id
+                """
         if self.period == 'all':
-            pass
-        if self.period == 'today':
-            date_from = today
-            query += """ WHERE job_date = %s """
-            params.append(date_from)
-        if self.period == 'this_week':
-            date_from = today - timedelta(days=today.weekday())
-            query += """ WHERE job_date >= %s  AND job_date < %s' """
-            params.append(date_from,date_to)
-        if self.period == 'this_month':
-            date_from = today.replace(day=1)
-            query += """ WHERE job_date >= %s  AND job_date < %s """
-            params.append(date_from,date_to)
-        if self.period == 'custom':
-            query += """ WHERE job_date BETWEEN %s AND %s"""
-            params = [self.date_from, self.date_to]
+            query += "WHERE id <> 0"
+        elif self.period == 'today':
+            query += " WHERE wo.job_date::DATE = CURRENT_DATE "
+        elif self.period == 'this_week':
+            query += " WHERE wo.job_date::DATE >= date_trunc('week',CURRENT_DATE)  AND wo.job_date::DATE < date_trunc('week',CURRENT_DATE) + INTERVAL '1 week' "
+        elif self.period == 'this_month':
+            query += " WHERE wo.job_date::DATE >= date_trunc('month',CURRENT_DATE)  AND wo.job_date::DATE < date_trunc('month',CURRENT_DATE) + INTERVAL '1 month' "
+        elif self.period == 'custom':
+            query += f" WHERE wo.job_date::DATE BETWEEN '{self.date_from}' AND '{self.date_to}'"
         if self.customer_id:
-            query += """ AND WHERE customer_id = %s """
-            params.append(self.customer_id)
+            query += f" AND wo.customer_id = '{self.customer_id.id}' "
         if self.vehicle_id:
-            query += """ AND WHERE vehicle_id = %s """
+            query += f" AND wo.vehicle_id = '{self.vehicle_id.id}' "
+        self.env.cr.execute(query)
+        job_orders = self.env.cr.dictfetchall()
+        if not job_orders:
+            raise UserError("No Job Orders found for the selected filters")
 
-        self.env.cr.execute(query, params)
-        jobs = self.env.cr.dictfetchall()
-        print(jobs)
+        if self.view_job_lines:
+            job_ids = tuple(job['id'] for job in job_orders)
+            line_query = """
+                        SELECT
+                            line.job_order_line_id AS job_order_id,
+                            pt.name AS product,
+                            line.quantity,
+                            line.product_unit_price,
+                            line.line_subtotal
+                        FROM workshop_job_line line
+                        JOIN product_product pp ON pp.id = line.product_id
+                        JOIN product_template pt ON pt.id = pp.product_tmpl_id
+                        WHERE line.job_order_line_id IN %s
+                    """
+            self.env.cr.execute(line_query, (job_ids,))
+            job_lines = self.env.cr.dictfetchall()
+            for job in job_orders:
+                job['lines'] = []
+                for line in job_lines:
+                    if line['job_order_id'] == job['id']:
+                        job['lines'].append(line)
+        else:
+            for job in job_orders:
+                job['lines'] = []
+        data = {
+            'jobs': job_orders,
+            'period': self.period,
+            'date_from': self.date_from,
+            'date_to': self.date_to,
+            'customer': self.customer_id.name if self.customer_id else 'All Customers',
+            'vehicle': self.vehicle_id.vin if self.vehicle_id else 'All Vehicles',
+            'company_name': self.company_id.name,
+        }
+        print(data['jobs'])
+        return self.env.ref(
+            'workshop.action_report_job_order_history'
+        ).report_action([], data=data)
