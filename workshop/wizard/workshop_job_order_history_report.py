@@ -41,14 +41,18 @@ class WorkshopJobOrderHistory(models.TransientModel):
         elif self.period == 'this_month':
             date_from = today.replace(day=1)
         else:
-            date_from = self.date_from or self.env['workshop.job.order'].search([],order='job_date asc',limit=1).filtered('job_date').date()
-            date_to = self.date_to or fields.Date.today()
-            if date_from > date_to:
+            date_from = self.date_from
+            date_to = self.date_to
+            if date_from and date_from > date_to:
                 raise UserError("Start Date cannot be greater than End Date.")
-        return [
-            ('job_date', '>=', date_from),
-            ('job_date', '<=', date_to),
-        ]
+            if date_from:
+                return [
+                    ('job_date', '>=', date_from),
+                    ('job_date', '<=', date_to),
+                ]
+            return [
+                ('job_date', '<=', date_to)
+            ]
 
     def job_order_domain(self):
         """find customer and vehilce job order search domain."""
@@ -75,6 +79,10 @@ class WorkshopJobOrderHistory(models.TransientModel):
             'view_job_lines': self.view_job_lines,
             'date_from': self.date_from,
             'date_to': self.date_to,
+            'customer_id': self.customer_id.id,
+            'vehicle_id': self.vehicle_id.id,
+            'company_id': self.company_id.id,
+            'period': self.period
         }
         if not job_orders:
             raise UserError("No Job Orders found for the selected filters.")

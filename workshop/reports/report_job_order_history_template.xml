@@ -3,77 +3,260 @@
     <template id="report_job_order_history_document">
         <t t-call="web.html_container">
             <t t-call="web.external_layout">
-                <t t-foreach="docs" t-as="o">
-                    <div class="page">
-                        <div class="oe_structure">
-                            <h2>Order Report:
+                <div class="page">
+                    <h2 class="text-center">
+                        Workshop Job Order History
+                    </h2>
+                    <h3>Selected Filters</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Period</th>
+                                <td>
+                                    <span t-out="data.get('period')"/>
+                                </td>
+                                <th>Customer</th>
+                                <td>
+                                    <span t-out="data.get('customer_id')"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Start Date</th>
+                                <td>
+                                    <span t-out="data.get('date_from') or 'Not Selected'"/>
+                                </td>
+                                <th>Vehicle</th>
+                                <td>
+                                    <span t-out="data.get('vehicle_id')"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>End Date</th>
+                                <td>
+                                    <span t-out="data.get('date_to') or 'Today'"/>
+                                </td>
+                                <th>Company</th>
+                                <td>
+                                    <span t-out="data.get('company_id')"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>View Job Lines</th>
+                                <td colspan="3">
+                                    <span t-out="'Yes' if view_job_lines else 'No'"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <hr/>
+                    <t t-if="view_job_lines">
+                        <t t-foreach="docs" t-as="o">
+                            <h3>
+                                Order Report:
                                 <span t-out="o.sequence"/>
-                            </h2>
-                            <p>Customer:
-                                <span t-out="o.customer_id.name"/>
-                            </p>
-                            <p>Vehicle:
-                                <span t-out="o.vehicle_id.vin"/>
-                            </p>
-                            <p>Mechanics:
-                                <t t-foreach="o.mechanic_ids" t-as="m">
-                                    <span t-out="m.name"/>
-                                    <t t-if="not m_last">,</t>
-                                </t>
-                            </p>
-                            <p>Job Type:
-                                <span t-out="o.job_type_id.job_type"/>
-                            </p>
-                            <p>Order Date:
-                                <span t-out="o.job_date"/>
-                            </p>
-                            <t t-if="view_job_lines">
-                                <t t-if="o.job_order_line_ids">
-                                    <h3>Order Lines</h3>
-                                    <table class="table table-sm">
-                                        <thead>
-                                            <tr>
-                                                <th>Product</th>
-                                                <th class="text-end">Quantity
-                                                </th>
-                                                <th class="text-end">Unit
-                                                    Price
-                                                </th>
-                                                <th class="text-end">Subtotal
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr t-foreach="o.job_order_line_ids"
-                                                t-as="line">
-                                                <td>
-                                                    <span t-out="line.product_id.name"/>
-                                                </td>
-                                                <td class="text-end">
-                                                    <span t-out="line.quantity"/>
-                                                </td>
-                                                <td class="text-end">
-                                                    <span t-out="line.product_unit_price"/>
-                                                </td>
-                                                <td class="text-end">
-                                                    <span t-out="line.line_subtotal"/>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </t>
+                            </h3>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <strong>Customer:</strong>
+                                    <span t-out="o.customer_id.name"/>
+                                    <br/>
+                                    <strong>Vehicle:</strong>
+                                    <span t-out="o.vehicle_id.vin"/>
+                                    <br/>
+                                    <strong>Job Type:</strong>
+                                    <span t-out="o.job_type_id.job_type"/>
+                                    <br/>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <strong>Order Date:</strong>
+                                    <span t-out="o.job_date"/>
+                                    <br/>
+                                    <strong>Mechanics:</strong>
+                                    <t t-foreach="o.mechanic_ids" t-as="m">
+                                        <span t-out="m.name"/>
+                                        <t t-if="not m_last">,</t>
+                                    </t>
+                                    <br/>
+                                </div>
+                            </div>
+                            <t t-if="o.job_order_line_ids">
+                                <h4>Order Lines</h4>
+                                <table class="table table-sm table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th class="text-end">Quantity</th>
+                                            <th class="text-end">Unit Price</th>
+                                            <th class="text-end">Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="o.job_order_line_ids"
+                                            t-as="line">
+                                            <td>
+                                                <span t-out="line.product_id.name"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-out="line.quantity"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-out="line.product_unit_price"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-out="line.line_subtotal"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </t>
                             <p class="text-end">
                                 <strong>Total Amount:</strong>
                                 <span t-out="o.total_amount"/>
                             </p>
-                        </div>
-                    </div>
-                </t>
+                            <hr/>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <t t-foreach="customer_groups" t-as="group">
+                            <h3 class="mt-3">
+                                Customer:
+                                <span t-out="group['customer']"/>
+                            </h3>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Order No</th>
+                                        <th>Order Date</th>
+                                        <th>Vehicle</th>
+                                        <th>Job Type</th>
+                                        <th>Mechanics</th>
+                                        <th class="text-end">Total Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="group['orders']" t-as="o">
+                                        <td>
+                                            <span t-out="o.sequence"/>
+                                        </td>
+                                        <td>
+                                            <span t-out="o.job_date"/>
+                                        </td>
+                                        <td>
+                                            <span t-out="o.vehicle_id.vin"/>
+                                        </td>
+                                        <td>
+                                            <span t-out="o.job_type_id.job_type"/>
+                                        </td>
+                                        <td>
+                                            <t t-foreach="o.mechanic_ids"
+                                               t-as="m">
+                                                <span t-out="m.name"/>
+                                                <t t-if="not m_last">,</t>
+                                            </t>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-out="o.total_amount"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-end">
+                                <strong>Customer Total:</strong>
+                                <span t-out="group['total']"/>
+                            </p>
+                            <hr/>
+                        </t>
+                        <p class="text-end">
+                            <strong>Grand Total:</strong>
+                            <span t-out="sum(customer_group['total'] for customer_group in customer_groups)"/>
+                        </p>
+                    </t>
+                </div>
             </t>
         </t>
     </template>
 </odoo>
+
+        <!--<?xml version="1.0" encoding="utf-8"?>-->
+        <!--<odoo>-->
+        <!--    <template id="report_job_order_history_document">-->
+        <!--        <t t-call="web.html_container">-->
+        <!--            <t t-call="web.external_layout">-->
+        <!--                <t t-foreach="docs" t-as="o">-->
+        <!--                    <div class="page">-->
+        <!--                        <div class="oe_structure">-->
+        <!--                            <h2>Order Report:-->
+        <!--                                <span t-out="o.sequence"/>-->
+        <!--                            </h2>-->
+        <!--                            <p>Customer:-->
+        <!--                                <span t-out="o.customer_id.name"/>-->
+        <!--                            </p>-->
+        <!--                            <p>Vehicle:-->
+        <!--                                <span t-out="o.vehicle_id.vin"/>-->
+        <!--                            </p>-->
+        <!--                            <p>Mechanics:-->
+        <!--                                <t t-foreach="o.mechanic_ids" t-as="m">-->
+        <!--                                    <span t-out="m.name"/>-->
+        <!--                                    <t t-if="not m_last">,</t>-->
+        <!--                                </t>-->
+        <!--                            </p>-->
+        <!--                            <p>Job Type:-->
+        <!--                                <span t-out="o.job_type_id.job_type"/>-->
+        <!--                            </p>-->
+        <!--                            <p>Order Date:-->
+        <!--                                <span t-out="o.job_date"/>-->
+        <!--                            </p>-->
+        <!--                            <t t-if="view_job_lines">-->
+        <!--                                <t t-if="o.job_order_line_ids">-->
+        <!--                                    <h3>Order Lines</h3>-->
+        <!--                                    <table class="table table-sm">-->
+        <!--                                        <thead>-->
+        <!--                                            <tr>-->
+        <!--                                                <th>Product</th>-->
+        <!--                                                <th class="text-end">Quantity-->
+        <!--                                                </th>-->
+        <!--                                                <th class="text-end">Unit-->
+        <!--                                                    Price-->
+        <!--                                                </th>-->
+        <!--                                                <th class="text-end">Subtotal-->
+        <!--                                                </th>-->
+        <!--                                            </tr>-->
+        <!--                                        </thead>-->
+        <!--                                        <tbody>-->
+        <!--                                            <tr t-foreach="o.job_order_line_ids"-->
+        <!--                                                t-as="line">-->
+        <!--                                                <td>-->
+        <!--                                                    <span t-out="line.product_id.name"/>-->
+        <!--                                                </td>-->
+        <!--                                                <td class="text-end">-->
+        <!--                                                    <span t-out="line.quantity"/>-->
+        <!--                                                </td>-->
+        <!--                                                <td class="text-end">-->
+        <!--                                                    <span t-out="line.product_unit_price"/>-->
+        <!--                                                </td>-->
+        <!--                                                <td class="text-end">-->
+        <!--                                                    <span t-out="line.line_subtotal"/>-->
+        <!--                                                </td>-->
+        <!--                                            </tr>-->
+        <!--                                        </tbody>-->
+        <!--                                    </table>-->
+        <!--                                </t>-->
+        <!--                            </t>-->
+        <!--                            <p class="text-end">-->
+        <!--                                <strong>Total Amount:</strong>-->
+        <!--                                <span t-out="o.total_amount"/>-->
+        <!--                            </p>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+        <!--                </t>-->
+        <!--            </t>-->
+        <!--        </t>-->
+        <!--    </template>-->
+        <!--</odoo>-->
 
 
 
