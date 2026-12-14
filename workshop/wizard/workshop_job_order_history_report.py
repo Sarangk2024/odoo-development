@@ -16,8 +16,8 @@ class WorkshopJobOrderHistory(models.TransientModel):
         ('custom', 'Custom'),
         ('all', 'All'),
     ], string="Period Type", default='this_month', required=True)
-    date_from = fields.Date(string="Start Date")
-    date_to = fields.Date(string="End Date")
+    date_from = fields.Date(string="Start Date", required=True)
+    date_to = fields.Date(string="End Date", required=True)
     customer_id = fields.Many2one('res.partner',string="Customer")
     vehicle_id = fields.Many2one('vehicle.management',string="Vehicle",
         domain="[('owner_id', '=',customer_id )] if customer_id else []")
@@ -91,11 +91,10 @@ class WorkshopJobOrderHistory(models.TransientModel):
             order='job_date desc, id desc')
         if not job_orders:
             raise UserError("No Job Orders found for the selected filters")
-        period_label = self.period
         data = {
             'job_orders_ids': job_orders.ids,
             'view_job_lines': self.view_job_lines,
-            'period': period_label,
+            'period': self.period,
             'date_from': self.date_from,
             'date_to':self.date_to,
             'customer': (self.customer_id.name if self.customer_id else 'All Customer'),
@@ -105,3 +104,12 @@ class WorkshopJobOrderHistory(models.TransientModel):
         return self.env.ref(
             'workshop.action_report_job_order_history'
         ).report_action([], data=data)
+
+
+    def action_print_sql(self):
+        '''xls reporting logic'''
+        query = """ SELECT * FROM workshop_job_order
+                    WHERE job_date < now() """
+        self.env.cr.execute(query)
+        jobs = self.env.cr.dictfetchall()
+        print(jobs)

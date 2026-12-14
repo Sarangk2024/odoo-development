@@ -24,6 +24,8 @@
                 <footer>
                     <button name="action_print" type="object" icon="gtk-print"
                             string="Print" class="btn-primary"/>
+                    <button name="action_print_sql" type="object" icon="gtk-print"
+                            string="Print SQL" class="btn-primary"/>
                 </footer>
             </form>
         </field>
