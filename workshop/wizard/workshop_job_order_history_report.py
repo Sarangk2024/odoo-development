@@ -108,8 +108,19 @@ class WorkshopJobOrderHistory(models.TransientModel):
 
     def action_print_sql(self):
         '''xls reporting logic'''
-        query = """ SELECT * FROM workshop_job_order
-                    WHERE job_date < now() """
+        query = """ SELECT * FROM workshop_job_order"""
+        if self.period == 'all':
+            pass
+        if self.period == 'today':
+            query += """ WHERE job_date = CURRENT_DATE """
+        if self.period == 'this_week':
+            query += """ WHERE job_date >= date_trunc('week',CURRENT_DATE)  AND job_date < date_trunc('week',CURRENT_DATE) + INTERVAL '1 week' """
+        if self.period == 'this_month':
+            query += """ WHERE job_date >= date_trunc('month',CURRENT_DATE)  AND job_date < date_trunc('month',CURRENT_DATE) + INTERVAL '1 month' """
+        if self.period == 'custom':
+            
+
+
         self.env.cr.execute(query)
         jobs = self.env.cr.dictfetchall()
         print(jobs)
