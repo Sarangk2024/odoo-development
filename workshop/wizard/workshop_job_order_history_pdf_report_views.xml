@@ -22,10 +22,13 @@
                     </group>
                 </sheet>
                 <footer>
-                    <button name="action_print" type="object" icon="gtk-print"
+                    <button name="action_print_pdf" type="object" icon="gtk-print"
                             string="Print" class="btn-primary"/>
                     <button name="action_print_sql" type="object" icon="gtk-print"
                             string="Print SQL" class="btn-primary"/>
+                    <button name="action_print_xlsx" type="object"
+                            string="Excel Report" class="btn-primary"/>
+
                 </footer>
             </form>
         </field>
