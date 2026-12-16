@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data >
+        <record id="project_task_stage_change_server_action"
+                model="ir.actions.server">
+            <field name="name">Stage Change</field>
+            <field name="model_id" ref="automatic_deadline.model_project_task"/>
+            <field name="binding_model_id"
+                   ref="automatic_deadline.model_project_task"/>
+            <field name="state">code</field>
+            <field name="code">
+                records.action_automate_deadline()
+            </field>
+        </record>
+
+        <record id="automated_action_set_project_task_deadline"
+                model="base.automation">
+            <field name="name">Set Project Task Deadline</field>
+            <field name="model_id" ref="automatic_deadline.model_project_task"/>
+            <field name="trigger">on_write</field>
+            <field name="action_server_ids"
+                   eval="[(4, ref('project_task_stage_change_server_action'))]"/>
+        </record>
+    </data>
+
+</odoo>

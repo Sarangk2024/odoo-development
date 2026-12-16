@@ -18,3 +18,7 @@ class ProjectTask(models.Model):
                         days=stage.default_duration)
         tasks = super().create(vals_list)
         return tasks
+
+    def action_automate_deadline(self):
+        '''stage change deadline finding'''
+        print("caled deadline")

@@ -11,6 +11,8 @@
     'data': [
         'security/ir.access.csv',
 
+        'data/project_server_action.xml',
+
         'views/project_task_type_views.xml',
     ],
     'installable': True,
