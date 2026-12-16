@@ -9,7 +9,7 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Associated products">
                     <group>
-                        <field name="associated_product_ids"/>
+                        <field name="associated_product_ids" widget="many2many_tags"/>
                     </group>
                 </page>
             </xpath>
