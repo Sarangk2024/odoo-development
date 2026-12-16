@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="Big5" ?>
+<odoo>
+    <!--    inherited res.partner view  -->
+    <record id="res_partner_asscociated_products_form_view" model="ir.ui.view">
+        <field name="name">res.partner.model.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Associated products">
+                    <group>
+                        <field name="associated_product_id"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
