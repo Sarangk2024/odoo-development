@@ -21,4 +21,5 @@ class ProjectTask(models.Model):
 
     def action_automate_deadline(self):
         '''stage change deadline finding'''
-        print("caled deadline")
+        self.date_deadline = fields.Date.today() + timedelta(
+            days=self.stage_id.default_duration)
