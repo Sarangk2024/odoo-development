@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 {
     'name': "limit_task",
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
-    'description': """Long description of module's purpose""",
+    'summary': "Limit Task based on threshold value",
+    'description': """Limit open task based on threshold value for the assignees.""",
+    'author': "",
     'version': '20.0.0.0.1',
     'sequence': 1,
     'depends': [
