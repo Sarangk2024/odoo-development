@@ -17,7 +17,7 @@
                 model="base.automation">
             <field name="name">Set Project Task Deadline</field>
             <field name="model_id" ref="automatic_deadline.model_project_task"/>
-            <field name="trigger">on_write</field>
+            <field name="trigger">on_create_or_write</field>
             <field name="action_server_ids"
                    eval="[(4, ref('project_task_stage_change_server_action'))]"/>
         </record>

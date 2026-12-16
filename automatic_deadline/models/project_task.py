@@ -4,20 +4,8 @@ from datetime import timedelta
 
 
 class ProjectTask(models.Model):
-    '''Project task  inherited model for deadline calculation'''
+    '''Project task  inherited model for deadline '''
     _inherit = 'project.task'
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        '''create method override to find the default deadline'''
-        for vals in vals_list:
-            if vals.get('stage_id'):
-                stage = self.env['project.task.type'].browse(vals['stage_id'])
-                if stage.default_duration:
-                    vals['date_deadline'] = fields.Date.today() + timedelta(
-                        days=stage.default_duration)
-        tasks = super().create(vals_list)
-        return tasks
 
     def action_automate_deadline(self):
         '''stage change deadline finding'''
