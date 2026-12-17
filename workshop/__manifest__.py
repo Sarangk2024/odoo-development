@@ -57,6 +57,9 @@
         'web.assets_backend': [
             'workshop/static/src/js/action_workshop_job_order.js',
         ],
+        'web.assets_frontend': [
+            'workshop/static/src/js/workshop_job_order_portal.js',
+        ],
     },
 
     'installable': True,

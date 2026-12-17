@@ -440,38 +440,60 @@
                                         <select name="vehicle_id" id="vehicle_id" class="form-select" required="required">
                                             <option value="">Choose a vehicle...</option>
                                             <t t-foreach="vehicles" t-as="vehicle">
-                                                <option t-att-value="vehicle.license_plate">
+                                                <option t-att-value="vehicle.id">
                                                     <t t-out="vehicle.license_plate"/>
                                                 </option>
                                             </t>
                                         </select>
                                     </div>
+                                       <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+                                       <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+                                       <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+                                       <div class="mb-3 s_website_form_field s_website_form_custom" data-type="many2many" data-name="Tag">
+                                           <label class="s_website_form_label" for="mechanic_ids">
+                                               <span class="s_website_form_label_content">Mechanics</span>
+                                           </label>
+                                           <select id="mechanic_ids" class="form-control s_website_form_input" name="mechanic_ids" multiple="multiple">
+                                               <t t-foreach="mechanics" t-as="mechanic">
+                                                   <option t-att-value="mechanic.id" t-out="mechanic.name"></option>
+                                               </t>
+                                           </select>
+                                       </div>
+                                    <script type="text/javascript">
+                                       $(document).ready(function() {
+                                           $('#mechanic_ids').select2({
+                                               placeholder: "Select tags...",
+                                               width: '100%'
+                                           });
+                                       });
+                                   </script>
                                     <div class="mb-4">
-                                       <label for="mechanic_ids" class="form-label">Mechanics</label>
-                                        <select name="mechanic_ids" id="mechanic_ids" class="form-select" multiple="multiple" required="required">
-                                            <t t-foreach="mechanics" t-as="mechanic">
-                                                <option t-att-value="mechanic.id">
-                                                    <t t-out="mechanic.name"/>
+                                        <label for="job_type_id" class="form-label">Job Type</label>
+                                        <select name="job_type_id" id="job_type_id" class="form-select" required="required">
+                                            <option value="">Choose a job type...</option>
+                                            <t t-foreach="job_types" t-as="job_type">
+                                                <option t-att-value="job_type.id">
+                                                    <t t-out="job_type.job_type"/>
                                                 </option>
                                             </t>
                                         </select>
-
                                     </div>
-<!--                                    <div class="mb-4">-->
-<!--                                        <label class="form-label">Job Type</label>-->
-<!--                                        <input type="text" name="job_type"-->
-<!--                                               class="form-control"/>-->
-<!--                                    </div>-->
-<!--                                    <div class="mb-4">-->
-<!--                                        <label class="form-label">Bay</label>-->
-<!--                                        <input type="text" name="bay"-->
-<!--                                               class="form-control"/>-->
-<!--                                    </div>-->
-<!--                                    <div class="mb-4">-->
-<!--                                        <label class="form-label">Job Date</label>-->
-<!--                                        <input type="date" name="job_date"-->
-<!--                                               class="form-control"/>-->
-<!--                                    </div>-->
+                                    <div class="mb-4">
+                                        <label for="bay_name" class="form-label">Bay</label>
+                                        <select name="bay_name" id="bay_name" class="form-select" required="required">
+                                            <option value="">Choose a job type...</option>
+                                            <t t-foreach="bay_names" t-as="bay_name">
+                                                <option t-att-value="bay_name.id">
+                                                    <t t-out="bay_name.bay_name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label">Job Date</label>
+                                        <input type="date" name="job_date"
+                                               class="form-control"/>
+                                    </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
                                     <div class="d-grid">

@@ -94,12 +94,16 @@ class WorkshopPortal(CustomerPortal):
         customer = request.env['res.partner'].sudo().search([])
         vehicle = request.env['vehicle.management'].sudo().search([])
         mechanic = request.env['hr.employee'].sudo().search([])
+        job_type = request.env['job.type'].sudo().search([])
+        bay_name = request.env['workshop.bay'].sudo().search([])
         return request.render('workshop.work_order_form_template',
                               {
                                   'page_name': 'work_order_create',
                                   'customers': customer,
                                   'vehicles': vehicle,
                                   'mechanics': mechanic,
+                                  'job_types':job_type,
+                                  'bay_names': bay_name
                               })
 
     @http.route(["/my/workshop/submit/"], type="http", auth="user",
@@ -107,16 +111,19 @@ class WorkshopPortal(CustomerPortal):
     def submit_work_order(self,customer_id=None,vehicle_id=None,mechanic_ids=None ,job_type_id=None,bay_id=None,**post):
         # customer = request.env['res.partner'].sudo().browse(
         #     int(customer_id)).exists() if customer_id else False
+        print('qqqqqqqqqqqqqq',post.get('name'))
+        print('wwwwwwwwwww',post.get('customer_id'))
+
         # if post.get('name') or post.get('vehicle') or post.get(
         #         'job_type') or post.get('job_date'):
-        request.env['workshop.job.order'].sudo().create({
-            'customer_id': post.get('customer',''),
-            # 'vehicle_id': post.get('vehicle',''),
-            # 'mechanic_ids': post.get('mechanics', ''),
-            # 'job_type_id': post.get('job_type', ''),
-            # 'bay_id': post.get('bay',''),
-            # 'job_date': post.get('job_date'),
-        })
+        #     request.env['workshop.job.order'].sudo().create({
+        #         'customer_id': post.get('customer',''),
+        #         'vehicle_id': post.get('vehicle',''),
+        #         'mechanic_ids': post.get('mechanics', ''),
+        #         'job_type_id': post.get('job_type', ''),
+        #         'bay_id': post.get('bay',''),
+        #         'job_date': post.get('job_date'),
+        #     })
         # else:
         #     return request.redirect('/my/workshop')
 
