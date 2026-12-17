@@ -93,11 +93,13 @@ class WorkshopPortal(CustomerPortal):
     def register_work_order(self, **kwargs):
         customer = request.env['res.partner'].sudo().search([])
         vehicle = request.env['vehicle.management'].sudo().search([])
+        mechanic = request.env['hr.employee'].sudo().search([])
         return request.render('workshop.work_order_form_template',
                               {
                                   'page_name': 'work_order_create',
                                   'customers': customer,
                                   'vehicles': vehicle,
+                                  'mechanics': mechanic,
                               })
 
     @http.route(["/my/workshop/submit/"], type="http", auth="user",

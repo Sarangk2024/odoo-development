@@ -446,11 +446,17 @@
                                             </t>
                                         </select>
                                     </div>
-<!--                                    <div class="mb-4">-->
-<!--                                        <label class="form-label">Mechanics</label>-->
-<!--                                        <input type="text" name="mechanics"-->
-<!--                                               class="form-control"/>-->
-<!--                                    </div>-->
+                                    <div class="mb-4">
+                                       <label for="mechanic_ids" class="form-label">Mechanics</label>
+                                        <select name="mechanic_ids" id="mechanic_ids" class="form-select" multiple="multiple" required="required">
+                                            <t t-foreach="mechanics" t-as="mechanic">
+                                                <option t-att-value="mechanic.id">
+                                                    <t t-out="mechanic.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+
+                                    </div>
 <!--                                    <div class="mb-4">-->
 <!--                                        <label class="form-label">Job Type</label>-->
 <!--                                        <input type="text" name="job_type"-->
