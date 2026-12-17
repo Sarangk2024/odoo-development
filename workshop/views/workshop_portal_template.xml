@@ -19,7 +19,7 @@
         </xpath>
     </template>
 
-    <template id="workshop_details_page" name="My Work Orders=">
+    <template id="workshop_details_page" name="My Work Orders">
         <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True"
                title.translate="Work Orders"/>
@@ -28,6 +28,12 @@
                     orders for your account.
                 </p>
             </t>
+            <div class="container">
+                <a href="/my/workshop/create/"
+                   class="oe_unremovable btn btn-primary btn_cta">New
+                </a>
+            </div>
+            <br/>
             <t t-if="workorders" t-call="portal.portal_table">
                 <thead>
                     <tr class="active ">
@@ -53,7 +59,10 @@
                                           t-options='{"widget": "datetime", "hide_seconds": True}'/>
                                 </td>
                                 <td>
-                                    <t t-out="wo.mechanic_ids.display_name"/>
+                                    <t t-foreach="wo.mechanic_ids" t-as="m">
+                                        <span t-out="m.name"/>
+                                        <t t-if="not m_last">,</t>
+                                    </t>
                                 </td>
                                 <td class="text-end">
                                     <t t-out="wo.vehicle_id.license_plate"/>
@@ -141,7 +150,7 @@
         </t>
     </template>
 
-    <template id="workshop_work_order_details_page" name="My Work Orders=">
+    <template id="workshop_work_order_details_page" name="My Work Orders">
         <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True"
                title.translate="Work Orders"/>
@@ -152,7 +161,6 @@
             </t>
             <div class="container">
                 <div class="row">
-
                     <div class="col-6">
                         <h3>
                             <t t-out="workdetails.sequence"/>
@@ -171,7 +179,11 @@
                         <h5>
                             Mechanics:
                             <span>
-                                <t t-out="workdetails.mechanic_ids.display_name"/>
+                                <t t-foreach="workdetails.mechanic_ids"
+                                   t-as="m">
+                                    <span t-out="m.name"/>
+                                    <t t-if="not m_last">,</t>
+                                </t>
                             </span>
                         </h5>
                         <h5>
@@ -256,7 +268,6 @@
                             </span>
                         </h5>
                     </div>
-
                     <div class="col-6">
                         <t t-foreach="workdetails.image_id"
                            t-as="attachment">
@@ -269,8 +280,6 @@
                     </div>
                 </div>
             </div>
-
-
             <br/>
             <br/>
             <t t-if="not lines">
@@ -308,6 +317,175 @@
                     </tr>
                 </tbody>
             </t>
+        </t>
+    </template>
+
+    <template id="workshop_appointment_page" name="My Appointment">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True"
+               title.translate="Work Orders Appointment"/>
+            <t t-if="not appointments">
+                <p class="alert alert-warning">There are currently no Work
+                    orders Appointments.
+                </p>
+            </t>
+            <div class="container">
+                <a href="/my/appointment/create"
+                   class="oe_unremovable btn btn-primary btn_cta">New
+                </a>
+            </div>
+            <br/>
+            <t t-if="appointments" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th name="sequence">Appointment #</th>
+                        <th name="start">Appointment Date</th>
+                        <th name="customer_id">Customer</th>
+                        <th name="vehicle_id" class="text-end">Vehicle</th>
+                        <th name="job_type_id" class="text-end">Job Type</th>
+                        <th name="state" class="text-end">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <t t-foreach="appointments" t-as="ap">
+                            <tr>
+                                <td>
+                                    <a t-attf-href="/my/workshop/#{ap.id}">
+                                        <t t-out="ap.sequence"/>
+                                    </a>
+                                </td>
+                                <td>
+                                    <span t-out="ap.start"
+                                          t-options='{"widget": "datetime", "hide_seconds": True}'/>
+                                </td>
+                                <td>
+                                    <span t-out="ap.customer_id"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-out="ap.vehicle_id.license_plate"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-out="ap.job_type_id.job_type"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-if="ap.state == 'draft'"
+                                          class="badge rounded-pill o_badge_color_0">
+                                        <span class="d-none d-md-inline">
+                                            Draft
+                                        </span>
+                                    </span>
+                                    <span t-elif="ap.state == 'confirmed'"
+                                          class="badge rounded-pill text-bg-info">
+                                        <i class="oi oi-fw" data-icon="person"
+                                           aria-label="Confirmed"
+                                           title="Confirmed" role="img"/>
+                                        <span class="d-none d-md-inline">
+                                            Confirmed
+                                        </span>
+                                    </span>
+                                    <span t-elif="ap.state == 'work_order'"
+                                          class="badge rounded-pill text-bg-info">
+                                        <i class="oi oi-fw" data-icon="work"
+                                           aria-label="work_order"
+                                           title="Work_order" role="img"/>
+                                        <span class="d-none d-md-inline">
+                                            Work Order
+                                        </span>
+                                    </span>
+                                    <span t-else=""
+                                          class="badge rounded-pill text-bg-info">
+                                        <i class="oi oi-fw" data-icon="schedule"
+                                           aria-label="Unconfirmed"
+                                           title="Unconfirmed" role="img"/>
+                                        <span class="d-none d-md-inline">
+                                            Unconfirmed
+                                        </span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </t>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="work_order_form_template" name="Work Order Form">
+        <t t-call="website.layout">
+            <section class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="card shadow rounded-3 border-0">
+                            <div class="card-body p-4">
+                                <h3 class="mb-4 text-center">Create New
+                                    Work Order
+                                </h3>
+                                <form action="/my/workshop/submit/"
+                                      method="post">
+                                    <div class="mb-3">
+                                        <label for="customer_id" class="form-label">Customer</label>
+                                        <select name="customer_id" id="customer_id" class="form-select" required="required">
+                                            <option value="">Choose a customer...</option>
+                                            <t t-foreach="customers" t-as="customer">
+                                                <option t-att-value="customer.id">
+                                                    <t t-out="customer.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="vehicle_id" class="form-label">Vehicle</label>
+                                        <select name="vehicle_id" id="vehicle_id" class="form-select" required="required">
+                                            <option value="">Choose a vehicle...</option>
+                                            <t t-foreach="vehicles" t-as="vehicle">
+                                                <option t-att-value="vehicle.license_plate">
+                                                    <t t-out="vehicle.license_plate"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+<!--                                    <div class="mb-4">-->
+<!--                                        <label class="form-label">Mechanics</label>-->
+<!--                                        <input type="text" name="mechanics"-->
+<!--                                               class="form-control"/>-->
+<!--                                    </div>-->
+<!--                                    <div class="mb-4">-->
+<!--                                        <label class="form-label">Job Type</label>-->
+<!--                                        <input type="text" name="job_type"-->
+<!--                                               class="form-control"/>-->
+<!--                                    </div>-->
+<!--                                    <div class="mb-4">-->
+<!--                                        <label class="form-label">Bay</label>-->
+<!--                                        <input type="text" name="bay"-->
+<!--                                               class="form-control"/>-->
+<!--                                    </div>-->
+<!--                                    <div class="mb-4">-->
+<!--                                        <label class="form-label">Job Date</label>-->
+<!--                                        <input type="date" name="job_date"-->
+<!--                                               class="form-control"/>-->
+<!--                                    </div>-->
+                                    <input type="hidden" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <div class="d-grid">
+                                        <button type="submit"
+                                                class="btn btn-primary">Submit
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+    <template id="work_order_success_template" name="Customer Created">
+        <t t-call="website.layout">
+            <div class="container">
+                <h3>Work Order Created Successfully!</h3>
+            </div>
         </t>
     </template>
 </odoo>

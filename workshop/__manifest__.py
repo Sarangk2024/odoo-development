@@ -13,6 +13,8 @@
         'account',
         'base_automation',
         'calendar',
+        'web',
+        'portal',
     ],
 
     'data': [
@@ -48,6 +50,7 @@
         'wizard/workshop_job_order_history_pdf_report_views.xml',
 
         'views/workshop_menu.xml',
+        'views/workshop_portal_menu.xml',
     ],
 
     'assets': {
