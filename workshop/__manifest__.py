@@ -3,7 +3,9 @@
     'name': 'Workshop',
     'version': '20.0.0.0.1',
     'summary': 'Workshop management ERP',
-    'description': """Workshop management is a ERP software that centralise all the operations like service, repaires, etc.""",
+    'description': """Workshop management is a ERP software that centralise all 
+                        the operations like service, repaires, etc.
+                   """,
     'sequence': 1,
     'depends': [
         'base',
@@ -59,7 +61,7 @@
             # 'workshop/static/src/js/workshop_job_order_portal.js',
         ],
         'web.assets_frontend': [
-            # 'workshop/static/src/js/workshop_job_order_portal.js',
+            'workshop/static/src/js/workshop_job_order_portal.js',
         ],
     },
 
