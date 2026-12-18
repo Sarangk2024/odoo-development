@@ -2,7 +2,7 @@
 <odoo>
     <data>
         <menuitem id="workshop_root_menu" name="Workshop"
-                  web_icon="workshop,static/description/icon.png">
+                  web_icon="workshop,static/src/img/icon.png">
             <menuitem id="vehicle_menu" name="Vehicle"
                       action="vehicle_management_action"/>
             <menuitem id="work_job_order_menu" name="Work Order"

@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 from odoo import http
 from odoo.http import request
+from odoo import fields
+from odoo.fields import Command
 from odoo.addons.portal.controllers.portal import CustomerPortal, \
     pager as portal_pager
 
@@ -10,7 +12,7 @@ class WorkshopPortal(CustomerPortal):
 
     @http.route(['/my/workshop', '/my/workshop/page/<int:page>'], type='http',
                 auth='user', methods=['GET'], website=True)
-    def workshop_details(self, page=1, sortby='id', **kwargs):
+    def workshop_page(self, page=1, sortby='id', **kwargs):
         '''For showing the work order details in the customer portal list view controller'''
         if request.env.user.has_group(
                 "workshop.group_workshop_manager"):
@@ -56,7 +58,7 @@ class WorkshopPortal(CustomerPortal):
 
     @http.route(["/my/workshop/<int:id>"], type="http", auth="user",
                 methods=['GET'], website=True)
-    def pworkshop_order_page(self, id, **kw):
+    def workshop_order_details_page(self, id, **kw):
         '''detailed work order detailes pagecontroller '''
 
         if request.env.user.has_group(
@@ -88,6 +90,70 @@ class WorkshopPortal(CustomerPortal):
                                   'page_name': 'Workshop_appointment',
                               })
 
+    @http.route(["/my/appointment/<int:id>"], type="http", auth="user",
+                methods=['GET'], website=True)
+    def appointment_details_page(self, id, **kw):
+        '''detailed work order detailes pagecontroller '''
+        if request.env.user.has_group(
+                "workshop.group_workshop_manager"):
+            appointment_details = request.env['calendar.event'].sudo().search(
+                [('id', '=', id)])
+        else:
+            appointment_details = request.env['calendar.event'].sudo().search(
+                [('id', '=', id),
+                 ('customer_id', '=', request.env.user.partner_id.id)])
+        if not appointment_details:
+            return request.not_found()
+
+        return request.render('workshop.workshop_appointment_details_page',
+                              {
+                                  'appointment': appointment_details,
+                                  'page_name': 'appointment_details',
+                              })
+
+    @http.route(["/my/appointment/create"], type="http", auth="user",
+                methods=['GET'],website=True)
+    def register_appointment(self, **kwargs):
+        customer = request.env['res.partner'].sudo().search([])
+        vehicle = request.env['vehicle.management'].sudo().search([])
+        job_type = request.env['job.type'].sudo().search([])
+
+        return request.render(
+            'workshop.workshop_appointment_registration_template',
+            {
+                'page_name': 'Workshop_appointment',
+                'customers': customer,
+                'vehicles': vehicle,
+                'job_types': job_type,
+            })
+
+    @http.route(["/my/appointment/submit/"], type="http", auth="user",
+                methods=['POST'], website=True, csrf=True)
+    def submit_appointment(self, **kwargs):
+        print('qwertyuiop', kwargs)
+        customer_id = kwargs.get('customer_name')
+        vehicle_id = kwargs.get('vehicle_name')
+        job_type_id = kwargs.get('job_type_name')
+        job_date = kwargs.get('date')
+
+        if customer_id and vehicle_id and job_type_id and job_date:
+            customer = request.env['res.partner'].sudo().browse(
+                int(customer_id))
+            vehicle = request.env['vehicle.management'].sudo().browse(
+                int(vehicle_id))
+            job_type = request.env['job.type'].sudo().browse(int(job_type_id))
+
+            request.env['calendar.event'].sudo().create({
+                'name': kwargs.get('subject'),
+                'customer_id': customer.id,
+                'vehicle_id': vehicle.id,
+                'job_type_id': job_type.id,
+                'start': fields.Date.from_string(job_date),
+            })
+            return request.redirect('/my/workshop/success?source=appointment')
+        else:
+            return request.redirect('/my/appointment')
+
     @http.route(["/my/workshop/create/"], type="http", auth="user",
                 methods=['GET'], website=True)
     def register_work_order(self, **kwargs):
@@ -102,47 +168,47 @@ class WorkshopPortal(CustomerPortal):
                                   'customers': customer,
                                   'vehicles': vehicle,
                                   'mechanics': mechanic,
-                                  'job_types':job_type,
+                                  'job_types': job_type,
                                   'bay_names': bay_name
                               })
 
     @http.route(["/my/workshop/submit/"], type="http", auth="user",
-                methods=['POST'], website=True,csrf=True)
-    def submit_work_order(self,customer_id=None,vehicle_id=None,mechanic_ids=None ,job_type_id=None,bay_id=None,**post):
-        # customer = request.env['res.partner'].sudo().browse(
-        #     int(customer_id)).exists() if customer_id else False
-        print('qqqqqqqqqqqqqq',post.get('name'))
-        print('wwwwwwwwwww',post.get('customer_id'))
+                methods=['POST'], website=True, csrf=True)
+    def submit_work_order(self, **kwargs):
+        customer_id = kwargs.get('customer_name')
+        vehicle_id = kwargs.get('vehicle_name')
+        mechanic_ids = kwargs.get('mechanic_name')
+        job_type_id = kwargs.get('job_type_name')
+        bay_id = kwargs.get('bay_name')
+        job_date = kwargs.get('date')
 
-        # if post.get('name') or post.get('vehicle') or post.get(
-        #         'job_type') or post.get('job_date'):
-        #     request.env['workshop.job.order'].sudo().create({
-        #         'customer_id': post.get('customer',''),
-        #         'vehicle_id': post.get('vehicle',''),
-        #         'mechanic_ids': post.get('mechanics', ''),
-        #         'job_type_id': post.get('job_type', ''),
-        #         'bay_id': post.get('bay',''),
-        #         'job_date': post.get('job_date'),
-        #     })
-        # else:
-        #     return request.redirect('/my/workshop')
+        if customer_id and vehicle_id and mechanic_ids and job_type_id and bay_id and job_date:
+            customer = request.env['res.partner'].sudo().browse(
+                int(customer_id))
+            vehicle = request.env['vehicle.management'].sudo().browse(
+                int(vehicle_id))
+            mechanic = request.env['hr.employee'].sudo().browse(
+                int(mechanic_ids))
+            job_type = request.env['job.type'].sudo().browse(int(job_type_id))
+            bay_name = request.env['workshop.bay'].sudo().browse(int(bay_id))
 
-    @http.route(["/my/appointment/create/"], type="http", auth="user",
-                methods=['GET'],
-                website=True)
-    def register_appointment(self, **kwargs):
-        return "new appointment"
-
-
-
-
-        @http.route('/website/customer/submit', type='http', auth='public',
-                    website=True, methods=['POST'], csrf=True)
-        def customer_select_submit(self, partner_id=None, **kwargs):
-            partner = request.env['res.partner'].sudo().browse(
-                int(partner_id)).exists() if partner_id else False
-            # Use `partner` on your target record (e.g., lead, ticket, or custom model)
-            return request.render('your_module.customer_select_thanks', {
-                'partner': partner,
+            request.env['workshop.job.order'].sudo().create({
+                'customer_id': customer.id,
+                'vehicle_id': vehicle.id,
+                'mechanic_ids': [Command.set([mechanic.id])],
+                'job_type_id': job_type.id,
+                'bay_id': bay_name.id,
+                'job_date': fields.Date.from_string(job_date),
             })
+            return request.redirect('/my/workshop/success?source=work_order')
+        else:
+            return request.redirect('/my/workshop')
 
+    @http.route(["/my/workshop/success"], type="http", auth="user",
+                methods=['GET'],website=True)
+    def success_page(self,source=None, **kwargs):
+        return request.render('workshop.work_order_success_template',
+                              {
+                                  'page_name': 'submit_success',
+                                  'source': source,
+                              })
