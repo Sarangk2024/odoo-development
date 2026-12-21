@@ -635,18 +635,18 @@
                                             </t>
                                         </select>
                                     </div>
-                                    <div class="mb-4">
-                                        <label for="appointment_date"
-                                               class="form-label">Job
-                                            Date
-                                        </label>
-                                        <input type="date"
-                                               name="appointment_date"
-                                               class="form-control"
-                                               required="required"/>
-                                        <span class="error"
-                                              id="dateError"></span>
-                                    </div>
+<!--                                    <div class="mb-4">-->
+<!--                                        <label for="appointment_date"-->
+<!--                                               class="form-label">Job-->
+<!--                                            Date-->
+<!--                                        </label>-->
+<!--                                        <input type="date"-->
+<!--                                               name="appointment_date"-->
+<!--                                               class="form-control"-->
+<!--                                               required="required"/>-->
+<!--                                        <span class="error"-->
+<!--                                              id="dateError"></span>-->
+<!--                                    </div>-->
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
                                     <div class="d-grid">
@@ -766,17 +766,28 @@
                                         </select>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="appointment_date"
-                                               class="form-label">Job
+                                        <label for="appointment_date_start"
+                                               class="form-label">Start
                                             Date
                                         </label>
                                         <input type="date"
-                                               name="appointment_date"
+                                               name="appointment_date_start"
                                                class="form-control"
                                                required="required"/>
                                         <span class="error"
                                               id="dateError"></span>
-
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="appointment_date_end"
+                                               class="form-label">End
+                                            Date
+                                        </label>
+                                        <input type="date"
+                                               name="appointment_date_end"
+                                               class="form-control"
+                                               required="required"/>
+                                        <span class="error"
+                                              id="dateError"></span>
                                     </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>

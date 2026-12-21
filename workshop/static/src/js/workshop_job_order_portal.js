@@ -1,5 +1,4 @@
 /** @odoo-module **/
-
 import {Interaction} from "@web/public/interaction";
 import {registry} from "@web/core/registry";
 
@@ -12,7 +11,10 @@ export class WorkOrderFormInteraction extends Interaction {
         "select[name='job_type_name']": {
             "t-on-change": () => this.filterBays(),
         },
-        "input[name='appointment_date']": {
+        "input[name='appointment_date_start']": {
+            "t-on-change": () => this.checkDate(),
+        },
+        "input[name='appointment_date_end']": {
             "t-on-change": () => this.checkDate(),
         },
     };
@@ -22,7 +24,8 @@ export class WorkOrderFormInteraction extends Interaction {
         this.vehicleSelect = this.el.querySelector("[name='vehicle_name']");
         this.jobTypeSelect = this.el.querySelector("[name='job_type_name']");
         this.baySelect = this.el.querySelector("[name='bay_name']");
-        this.dateSelect = this.el.querySelector("[name='appointment_date']");
+        this.dateStartSelect = this.el.querySelector("[name='appointment_date_start']");
+        this.dateEndSelect = this.el.querySelector("[name='appointment_date_end']");
         this.vehicles = this.vehicleSelect
             ? [...this.vehicleSelect.querySelectorAll("option[value]:not([value=''])")]
             : [];
@@ -38,26 +41,34 @@ export class WorkOrderFormInteraction extends Interaction {
     }
 
     checkDate() {
-        const dateValue = this.dateSelect.value;
-        if (!dateValue) return;
-        const selectedDate = new Date(dateValue);
-        selectedDate.setHours(0, 0, 0, 0);
+        const dateValueStart = this.dateStartSelect.value;
+        const dateValueEnd = this.dateEndSelect.value;
+        if (!dateValueStart) return;
+        const selectedStartDate = new Date(dateValueStart);
+        const selectedEndDate = new Date(dateValueEnd);
+        selectedStartDate.setHours(0, 0, 0, 0);
+        selectedEndDate.setHours(0, 0, 0, 0);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        if (selectedDate < today) {
-            $("#dateError").html("Please Choose Valid Date");
-            $("#dateError").css("color", "red");
-            this.dateSelect.value = "";
-            return true;
+
+        console.log(selectedEndDate,selectedStartDate)
+        const dateError = document.getElementById('dateError');
+        
+        if (selectedStartDate < today || selectedStartDate > selectedEndDate) {
+            dateError.textContent = 'Please Choose Valid Date';
+            dateError.style.color = 'red';
+            dateError.style.display = 'block';
+            this.dateStartSelect.value = formattedDate;
         } else {
-            $("#dateError").hide();
+            // this.dateEndSelect.value = today;
+            dateError.style.display = 'none';
         }
     }
 
+
     filterVehicles() {
-        if (!this.customerSelect) {
+        if (!this.customerSelect)
             return;
-        }
         const customerId = this.customerSelect.value;
         const selectedVehicle = this.vehicleSelect.value;
         this.vehicleSelect.innerHTML =
