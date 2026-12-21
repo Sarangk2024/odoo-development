@@ -130,7 +130,6 @@ class WorkshopPortal(CustomerPortal):
     @http.route(["/my/appointment/submit/"], type="http", auth="user",
                 methods=['POST'], website=True, csrf=True)
     def submit_appointment(self, **kwargs):
-        print('qwertyuiop', kwargs)
         customer_id = kwargs.get('customer_name')
         vehicle_id = kwargs.get('vehicle_name')
         job_type_id = kwargs.get('job_type_name')
@@ -212,3 +211,28 @@ class WorkshopPortal(CustomerPortal):
                                   'page_name': 'submit_success',
                                   'source': source,
                               })
+
+    @http.route(["/my/workshop/create/user/"], type="http", auth="user",
+                methods=['GET'], website=True)
+    def create_user(self, **kwargs):
+        return request.render('workshop.create_user_form_template')
+
+    @http.route(["/my/workshop/create/user/submit/"], type="http", auth="user",
+                methods=['POST'], website=True, csrf=True)
+    def submit_create_user(self, **kwargs):
+        customer_id = kwargs.get('customer')
+        vehicle_id = kwargs.get('vehicle')
+        vin = kwargs.get('vehicle_vin')
+        if customer_id and vehicle_id:
+            new_customer = request.env['res.partner'].sudo().create({
+                'name': customer_id,
+            })
+            request.env['vehicle.management'].sudo().create({
+                'license_plate': vehicle_id,
+                'vin': vin,
+                'owner_id': new_customer.id,
+            })
+            return request.redirect('/my/workshop/success?source=create_user')
+        else:
+            return request.redirect('/my/workshop')
+

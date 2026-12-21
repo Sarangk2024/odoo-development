@@ -523,7 +523,7 @@
                                 <form action="/my/workshop/submit/"
                                       method="post"
                                       class="o_workshop_work_order_form">
-                                    <div class="mb-3">
+                                    <div class="mb-4">
                                         <label for="customer_name"
                                                class="form-label">Customer
                                         </label>
@@ -543,7 +543,7 @@
                                         </select>
                                     </div>
 
-                                    <div class="mb-3">
+                                    <div class="mb-4">
                                         <label for="vehicle_name"
                                                class="form-label">Vehicle
                                         </label>
@@ -567,7 +567,8 @@
                                     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
                                           rel="stylesheet"/>
                                     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-                                    <div class="mb-3 s_website_form_field s_website_form_custom"
+
+                                    <div class="mb-4 s_website_form_field s_website_form_custom"
                                          data-type="many2many" data-name="Tag">
                                         <label class="s_website_form_label"
                                                for="mechanic_name">
@@ -632,29 +633,17 @@
                                         </select>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="bay_name"
-                                               class="form-label">Bay
-                                        </label>
-                                        <select name="bay_name" id="bay_name"
-                                                class="form-select"
-                                                required="required">
-                                            <option value="">Choose a job
-                                                type...
-                                            </option>
-                                            <t t-foreach="bay_names"
-                                               t-as="bay_name">
-                                                <option t-att-value="bay_name.id">
-                                                    <t t-out="bay_name.bay_name"/>
-                                                </option>
-                                            </t>
-                                        </select>
-                                    </div>
-                                    <div class="mb-4">
-                                        <label for="date" class="form-label">Job
+                                        <label for="appointment_date"
+                                               class="form-label">Job
                                             Date
                                         </label>
-                                        <input type="date" name="date"
-                                               class="form-control"/>
+                                        <input type="date"
+                                               name="appointment_date"
+                                               class="form-control"
+                                               required="required"/>
+                                        <span class="error"
+                                              id="dateError"></span>
+
                                     </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
@@ -662,6 +651,11 @@
                                         <button type="submit"
                                                 class="btn btn-primary">Submit
                                         </button>
+                                    </div>
+                                    <div class="text-center mt-3">
+                                        <a href="/my/workshop/create/user/">
+                                            Create New User.?
+                                        </a>
                                     </div>
                                 </form>
                             </div>
@@ -693,7 +687,27 @@
                                         <input type="text" name="subject"
                                                class="form-control"/>
                                     </div>
-                                    <div class="mb-3">
+                                    <div class="mb-4">
+                                        <label for="customer_name"
+                                               class="form-label">Customer
+                                        </label>
+                                        <select name="customer_name"
+                                                id="customer_name"
+                                                class="form-select"
+                                                required="required">
+                                            <option value="">Choose a
+                                                customer...
+                                            </option>
+                                            <t t-foreach="customers"
+                                               t-as="customer">
+                                                <option t-att-value="customer.id">
+                                                    <t t-out="customer.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-4">
                                         <label for="vehicle_name"
                                                class="form-label">Vehicle
                                         </label>
@@ -708,26 +722,6 @@
                                                 <option t-att-value="vehicle.id"
                                                         t-att-data-customer-id="vehicle.owner_id.id or ''"
                                                         required="required">
-                                                    <t t-out="vehicle.license_plate"/>
-                                                </option>
-                                            </t>
-                                        </select>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="vehicle_name"
-                                               class="form-label">Vehicle
-                                        </label>
-                                        <select name="vehicle_name"
-                                                id="vehicle_name"
-                                                class="form-select"
-                                                required="required">
-                                            <option value="">Choose a
-                                                vehicle...
-                                            </option>
-                                            <t t-foreach="vehicles"
-                                               t-as="vehicle">
-                                                <option t-att-value="vehicle.id">
                                                     <t t-out="vehicle.license_plate"/>
                                                 </option>
                                             </t>
@@ -748,6 +742,23 @@
                                                t-as="job_type">
                                                 <option t-att-value="job_type.id">
                                                     <t t-out="job_type.job_type"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4 d-none">
+                                        <label for="bay_name"
+                                               class="form-label">Bay
+                                        </label>
+                                        <select name="bay_name" id="bay_name"
+                                                class="form-select">
+                                            <option value="">Choose a bay...
+                                            </option>
+                                            <t t-foreach="bay_names"
+                                               t-as="bay_name">
+                                                <option t-att-value="bay_name.id"
+                                                        t-att-data-job-type-ids="str(bay_name.job_type_ids.ids)">
+                                                    <t t-out="bay_name.bay_name"/>
                                                 </option>
                                             </t>
                                         </select>
@@ -775,6 +786,65 @@
         </t>
     </template>
 
+    <template id="create_user_form_template" name="Create User Form">
+        <t t-call="website.layout">
+            <section class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="card shadow rounded-3 border-0">
+                            <div class="card-body p-4">
+                                <h3 class="mb-4 text-center">Create New
+                                    User
+                                </h3>
+                                <form action="/my/workshop/create/user/submit/"
+                                      method="post"
+                                      class="o_create_user_form">
+                                    <div class="mb-4">
+                                        <label for="customer_name"
+                                               class="form-label">Customer
+                                        </label>
+                                        <input type="text" name="customer"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="vehicle_name"
+                                               class="form-label">License Plate
+                                        </label>
+                                        <input type="text" name="vehicle"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                     <div class="mb-4">
+                                        <label for="vehicle_vin"
+                                               class="form-label">Vin
+                                        </label>
+                                        <input type="text" name="vehicle_vin"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                    <input type="hidden" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <div class="d-grid">
+                                        <button type="submit"
+                                                class="btn btn-primary">Submit
+                                        </button>
+                                    </div>
+                                    <div class="text-center mt-3">
+                                        <a href="/my/workshop/create/">
+                                            Already a User.?
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
     <template id="work_order_success_template" name="Success">
         <t t-call="website.layout">
             <div class="container">
@@ -792,6 +862,12 @@
                              class="img-fluid" width="8%"/>
                         <br/>
                         <h3>Appointment Created Successfully!</h3>
+                    </t>
+                    <t t-if="source == 'create_user'">
+                        <img src="/workshop/static/src/img/success_tick.svg"
+                             class="img-fluid" width="8%"/>
+                        <br/>
+                        <h3>User And Vehicle Created Successfully!</h3>
                     </t>
                 </center>
             </div>

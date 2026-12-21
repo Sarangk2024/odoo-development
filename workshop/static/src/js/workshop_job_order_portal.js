@@ -1,7 +1,7 @@
 /** @odoo-module **/
 
-import { Interaction } from "@web/public/interaction";
-import { registry } from "@web/core/registry";
+import {Interaction} from "@web/public/interaction";
+import {registry} from "@web/core/registry";
 
 export class WorkOrderFormInteraction extends Interaction {
     static selector = ".o_workshop_work_order_form";
@@ -12,12 +12,17 @@ export class WorkOrderFormInteraction extends Interaction {
         "select[name='job_type_name']": {
             "t-on-change": () => this.filterBays(),
         },
+        "input[name='appointment_date']": {
+            "t-on-change": () => this.checkDate(),
+        },
     };
+
     setup() {
         this.customerSelect = this.el.querySelector("[name='customer_name']");
         this.vehicleSelect = this.el.querySelector("[name='vehicle_name']");
         this.jobTypeSelect = this.el.querySelector("[name='job_type_name']");
         this.baySelect = this.el.querySelector("[name='bay_name']");
+        this.dateSelect = this.el.querySelector("[name='appointment_date']");
         this.vehicles = this.vehicleSelect
             ? [...this.vehicleSelect.querySelectorAll("option[value]:not([value=''])")]
             : [];
@@ -25,12 +30,32 @@ export class WorkOrderFormInteraction extends Interaction {
             ? [...this.baySelect.querySelectorAll("option[value]:not([value=''])")]
             : [];
     }
+
     start() {
         this.filterVehicles();
         this.filterBays();
+        this.checkDate()
     }
+
+    checkDate() {
+        const dateValue = this.dateSelect.value;
+        if (!dateValue) return;
+        const selectedDate = new Date(dateValue);
+        selectedDate.setHours(0, 0, 0, 0);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (selectedDate < today) {
+            $("#dateError").html("Please Choose Valid Date");
+            $("#dateError").css("color", "red");
+            this.dateSelect.value = "";
+            return true;
+        } else {
+            $("#dateError").hide();
+        }
+    }
+
     filterVehicles() {
-        if (!this.customerSelect || !this.vehicleSelect) {
+        if (!this.customerSelect) {
             return;
         }
         const customerId = this.customerSelect.value;
@@ -40,7 +65,6 @@ export class WorkOrderFormInteraction extends Interaction {
         this.vehicles.forEach(option => {
             if (!customerId ||
                 option.dataset.customerId === customerId) {
-
                 this.vehicleSelect.appendChild(
                     option.cloneNode(true)
                 );
@@ -52,8 +76,9 @@ export class WorkOrderFormInteraction extends Interaction {
         );
         this.vehicleSelect.value = vehicleExists ? selectedVehicle : "";
     }
+
     filterBays() {
-        if (!this.jobTypeSelect || !this.baySelect) {
+        if (!this.jobTypeSelect) {
             return;
         }
         const jobTypeId = this.jobTypeSelect.value;
@@ -79,7 +104,9 @@ export class WorkOrderFormInteraction extends Interaction {
         });
         this.baySelect.value = bayExists ? selectedBay : "";
     }
+
 }
+
 registry
     .category("public.interactions")
     .add("workshop.work_order_form_interaction", WorkOrderFormInteraction);
