@@ -530,7 +530,10 @@
                                         <select name="customer_name"
                                                 id="customer_name"
                                                 class="form-select"
-                                                required="required">
+                                                required="required"
+                                                onfocus="this.size=8;"
+                                                onblur="this.size=1;"
+                                                onchange="this.size=1; this.blur();">
                                             <option value="">Choose a
                                                 customer...
                                             </option>
@@ -643,7 +646,6 @@
                                                required="required"/>
                                         <span class="error"
                                               id="dateError"></span>
-
                                     </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
@@ -764,11 +766,17 @@
                                         </select>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="date" class="form-label">Job
+                                        <label for="appointment_date"
+                                               class="form-label">Job
                                             Date
                                         </label>
-                                        <input type="date" name="date"
-                                               class="form-control"/>
+                                        <input type="date"
+                                               name="appointment_date"
+                                               class="form-control"
+                                               required="required"/>
+                                        <span class="error"
+                                              id="dateError"></span>
+
                                     </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
@@ -816,7 +824,7 @@
                                                class="form-control"
                                                required="required"/>
                                     </div>
-                                     <div class="mb-4">
+                                    <div class="mb-4">
                                         <label for="vehicle_vin"
                                                class="form-label">Vin
                                         </label>
@@ -868,6 +876,32 @@
                              class="img-fluid" width="8%"/>
                         <br/>
                         <h3>User And Vehicle Created Successfully!</h3>
+                        <strong>
+                            <span id="redirect_timer">5</span>
+                        </strong>
+                        seconds...
+
+                        <script type="text/javascript">
+                            document.addEventListener("DOMContentLoaded",
+                            function () {
+                            let timeLeft = 5;
+                            const timerElement =
+                            document.getElementById("redirect_timer");
+                            const targetUrl = "/my/workshop/create/";
+                            if (timerElement) {
+                            const countdown = setInterval(function () {
+                            timeLeft -= 1;
+                            timerElement.textContent = timeLeft;
+
+                            if (timeLeft &lt;= 0) {
+                            clearInterval(countdown);
+                            window.location.href = targetUrl;
+                            }
+                            }, 1000);
+                            }
+                            });
+                        </script>
+
                     </t>
                 </center>
             </div>
