@@ -27,7 +27,7 @@ class WorkshopJobOrder(models.Model):
                                     required=True)
     bay_id = fields.Many2one(comodel_name='workshop.bay', string="Bay",
                              tracking=True, required=True,
-                             domain="[('job_type_ids','in',job_type_id)] if job_type_id else []")
+                             domain="[('job_type_ids', 'in', [job_type_id])] if job_type_id else []")
     job_date = fields.Datetime(string="Job Date", required=True,
                                default=fields.Datetime.now)
     customer_notes = fields.Text(string="Customer Notes",

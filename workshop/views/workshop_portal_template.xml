@@ -521,7 +521,8 @@
                                     Work Order
                                 </h3>
                                 <form action="/my/workshop/submit/"
-                                      method="post" class="o_workshop_work_order_form">
+                                      method="post"
+                                      class="o_workshop_work_order_form">
                                     <div class="mb-3">
                                         <label for="customer_name"
                                                class="form-label">Customer
@@ -543,36 +544,25 @@
                                     </div>
 
                                     <div class="mb-3">
-                                        <label for="vehicle_name" class="form-label">Vehicle</label>
-                                        <select name="vehicle_name" id="vehicle_name" class="form-select">
-                                            <option value="">-- Select Vehicle --</option>
-                                            <t t-foreach="vehicles" t-as="vehicle">
-                                                <option t-att-value="vehicle.id" t-att-data-customer-id="vehicle.owner_id.id or ''" required="required">
+                                        <label for="vehicle_name"
+                                               class="form-label">Vehicle
+                                        </label>
+                                        <select name="vehicle_name"
+                                                id="vehicle_name"
+                                                class="form-select">
+                                            <option value="">-- Select Vehicle
+                                                --
+                                            </option>
+                                            <t t-foreach="vehicles"
+                                               t-as="vehicle">
+                                                <option t-att-value="vehicle.id"
+                                                        t-att-data-customer-id="vehicle.owner_id.id or ''"
+                                                        required="required">
                                                     <t t-out="vehicle.license_plate"/>
                                                 </option>
                                             </t>
                                         </select>
                                     </div>
-
-<!--                                    <div class="mb-3">-->
-<!--                                        <label for="vehicle_name"-->
-<!--                                               class="form-label">Vehicle-->
-<!--                                        </label>-->
-<!--                                        <select name="vehicle_name"-->
-<!--                                                id="vehicle_name"-->
-<!--                                                class="form-select"-->
-<!--                                                required="required">-->
-<!--                                            <option value="">Choose a-->
-<!--                                                vehicle...-->
-<!--                                            </option>-->
-<!--                                            <t t-foreach="vehicles"-->
-<!--                                               t-as="vehicle">-->
-<!--                                                <option t-att-value="vehicle.id">-->
-<!--                                                    <t t-out="vehicle.license_plate"/>-->
-<!--                                                </option>-->
-<!--                                            </t>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
                                     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
                                     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
                                           rel="stylesheet"/>
@@ -630,6 +620,24 @@
                                         <select name="bay_name" id="bay_name"
                                                 class="form-select"
                                                 required="required">
+                                            <option value="">Choose a bay...
+                                            </option>
+                                            <t t-foreach="bay_names"
+                                               t-as="bay_name">
+                                                <option t-att-value="bay_name.id"
+                                                        t-att-data-job-type-ids="str(bay_name.job_type_ids.ids)">
+                                                    <t t-out="bay_name.bay_name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="bay_name"
+                                               class="form-label">Bay
+                                        </label>
+                                        <select name="bay_name" id="bay_name"
+                                                class="form-select"
+                                                required="required">
                                             <option value="">Choose a job
                                                 type...
                                             </option>
@@ -676,7 +684,8 @@
                                     Appointment
                                 </h3>
                                 <form action="/my/appointment/submit/"
-                                      method="post">
+                                      method="post"
+                                      class="o_workshop_work_order_form">
                                     <div class="mb-4">
                                         <label for="subject" class="form-label">
                                             Subject
@@ -685,20 +694,21 @@
                                                class="form-control"/>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="customer_name"
-                                               class="form-label">Customer
+                                        <label for="vehicle_name"
+                                               class="form-label">Vehicle
                                         </label>
-                                        <select name="customer_name"
-                                                id="customer_name"
-                                                class="form-select"
-                                                required="required">
-                                            <option value="">Choose a
-                                                customer...
+                                        <select name="vehicle_name"
+                                                id="vehicle_name"
+                                                class="form-select">
+                                            <option value="">-- Select Vehicle
+                                                --
                                             </option>
-                                            <t t-foreach="customers"
-                                               t-as="customer">
-                                                <option t-att-value="customer.id">
-                                                    <t t-out="customer.name"/>
+                                            <t t-foreach="vehicles"
+                                               t-as="vehicle">
+                                                <option t-att-value="vehicle.id"
+                                                        t-att-data-customer-id="vehicle.owner_id.id or ''"
+                                                        required="required">
+                                                    <t t-out="vehicle.license_plate"/>
                                                 </option>
                                             </t>
                                         </select>
