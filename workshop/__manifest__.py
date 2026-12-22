@@ -33,6 +33,7 @@
         'views/workshop_views_report.xml',
         'views/calendar_event_views.xml',
         'views/workshop_portal_template.xml',
+        'views/appointment_portal_template.xml',
 
         'data/job_type_data.xml',
         'data/workshop_bay_data.xml',
