@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+from datetime import timedelta
+
+
 from odoo import http
 from odoo.http import request
 from odoo import fields
@@ -143,7 +146,7 @@ class WorkshopPortal(CustomerPortal):
                 int(vehicle_id))
             job_type = request.env['job.type'].sudo().browse(int(job_type_id))
 
-            request.env['calendar.event'].sudo().create({
+            appointment = request.env['calendar.event'].sudo().create({
                 'name': kwargs.get('subject'),
                 'customer_id': customer.id,
                 'vehicle_id': vehicle.id,
@@ -151,7 +154,7 @@ class WorkshopPortal(CustomerPortal):
                 'start': fields.Date.from_string(job_date_start),
                 'stop_date': fields.Date.from_string(job_date_end),
             })
-            return request.redirect('/my/workshop/success?source=appointment')
+            return request.redirect(f'/my/workshop/success?source=appointment&appointment_id={appointment.id}')
         else:
             return request.redirect('/my/appointment')
 
@@ -192,24 +195,26 @@ class WorkshopPortal(CustomerPortal):
             job_type = request.env['job.type'].sudo().browse(int(job_type_id))
             bay_name = request.env['workshop.bay'].sudo().browse(int(bay_id))
 
-            request.env['workshop.job.order'].sudo().create({
+            work_order = request.env['workshop.job.order'].sudo().create({
                 'customer_id': customer.id,
                 'vehicle_id': vehicle.id,
                 'mechanic_ids': [Command.set([mechanic.id])],
                 'job_type_id': job_type.id,
                 'bay_id': bay_name.id,
             })
-            return request.redirect('/my/workshop/success?source=work_order')
+            return request.redirect(f'/my/workshop/success?source=work_order&work_id={work_order.id}')
         else:
             return request.redirect('/my/workshop')
 
     @http.route(["/my/workshop/success"], type="http", auth="user",
                 methods=['GET'],website=True)
-    def success_page(self,source=None, **kwargs):
+    def success_page(self,source=None, appointment_id=None,work_id=None,**kwargs):
         return request.render('workshop.work_order_success_template',
                               {
                                   'page_name': 'submit_success',
                                   'source': source,
+                                  'appointment_id':appointment_id,
+                                  'work_id':work_id,
                               })
 
     @http.route(["/my/workshop/create/user/"], type="http", auth="user",

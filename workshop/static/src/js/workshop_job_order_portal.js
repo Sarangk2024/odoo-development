@@ -30,7 +30,6 @@ export class WorkOrderFormInteraction extends Interaction {
         this.vehicles = this.vehicleSelect
             ? [...this.vehicleSelect.querySelectorAll("option[value]:not([value=''])")]
             : [];
-
         this.bays = this.baySelect
             ? [...this.baySelect.querySelectorAll("option[value]:not([value=''])")]
             : [];
@@ -44,8 +43,7 @@ export class WorkOrderFormInteraction extends Interaction {
         if (!this.dateStartSelect || !this.dateEndSelect) return;
         const startDate = this.dateStartSelect.value;
         const endDate = this.dateEndSelect.value;
-        const today = new Date();
-        const todayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+        const todayDate = new Date().toISOString().split('T')[0];
         const dateError = this.el.querySelector(".dateError");
         if (startDate && (startDate < todayDate || (endDate && startDate > endDate))) {
             dateError.textContent = "Please Choose Valid Date";
@@ -57,7 +55,6 @@ export class WorkOrderFormInteraction extends Interaction {
     filterVehicles() {
         if (!this.customerSelect) return;
         const customerId = this.customerSelect.value;
-        const selectedVehicle = this.vehicleSelect.value;
         this.vehicleSelect.innerHTML =
             '<option value="">Choose a vehicle...</option>';
         this.vehicles.forEach(option => {
@@ -68,16 +65,10 @@ export class WorkOrderFormInteraction extends Interaction {
                 );
             }
         });
-        const vehicleExists = this.vehicles.some(option =>
-            option.value === selectedVehicle &&
-            (!customerId || option.dataset.customerId === customerId)
-        );
-        this.vehicleSelect.value = vehicleExists ? selectedVehicle : "";
     }
     filterBays() {
         if (!this.jobTypeSelect) return;
         const jobTypeId = this.jobTypeSelect.value;
-        const selectedBay = this.baySelect.value;
         this.baySelect.innerHTML =
             '<option value="">Choose a bay...</option>';
         this.bays.forEach(option => {
@@ -89,13 +80,6 @@ export class WorkOrderFormInteraction extends Interaction {
                 );
             }
         });
-        const bayExists = this.bays.some(option => {
-            const jobTypeIds =
-                (option.dataset.jobTypeIds.match(/\d+/g) || []);
-            return option.value === selectedBay &&
-                (!jobTypeId || jobTypeIds.includes(jobTypeId));
-        });
-        this.baySelect.value = bayExists ? selectedBay : "";
     }
 }
 

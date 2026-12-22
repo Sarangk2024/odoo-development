@@ -456,7 +456,7 @@
                                 </td>
                                 <td>
                                     <span t-out="ap.start"
-                                          t-options='{"widget": "datetime", "hide_seconds": True}'/>
+                                          t-options='{"widget": "date"}'/>
                                 </td>
                                 <td>
                                     <span t-out="ap.customer_id.name"/>
@@ -592,10 +592,10 @@
                                     </div>
                                     <script type="text/javascript">
                                         $(document).ready(function() {
-                                        $('#mechanic_name').select2({
-                                        placeholder: "Select tags...",
-                                        width: '100%'
-                                        });
+                                            $('#mechanic_name').select2({
+                                                placeholder: "Select tags...",
+                                                width: '100%'
+                                            });
                                         });
                                     </script>
                                     <div class="mb-4">
@@ -635,30 +635,6 @@
                                             </t>
                                         </select>
                                     </div>
-                                    <div class="mb-4 d-none">
-                                        <label for="appointment_date_start"
-                                               class="form-label">Start
-                                            Date
-                                        </label>
-                                        <input type="date"
-                                               name="appointment_date_start"
-                                               class="form-control"
-                                               required="required"
-                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
-                                        <span class="dateError"
-                                              id="dateError"></span>
-                                    </div>
-                                    <div class="mb-4 d-none">
-                                        <label for="appointment_date_end"
-                                               class="form-label">End
-                                            Date
-                                        </label>
-                                        <input type="date"
-                                               name="appointment_date_end"
-                                               class="form-control"
-                                               required="required"
-                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
-                                    </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
                                     <div class="d-grid">
@@ -691,6 +667,8 @@
                                 <h3 class="mb-4 text-center">Create New
                                     Appointment
                                 </h3>
+                                <span class="appointmentError"
+                                      id="appError"></span>
                                 <form action="/my/appointment/submit/"
                                       method="post"
                                       class="o_workshop_work_order_form">
@@ -783,10 +761,12 @@
                                             Date
                                         </label>
                                         <input type="date"
+                                               id="appointment_date_start"
                                                name="appointment_date_start"
                                                class="form-control"
                                                required="required"
-                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
+                                               t-att-value="datetime.datetime.now().strftime('%Y-%m-%d')"/>
+
                                         <span class="dateError"
                                               id="dateError"></span>
                                     </div>
@@ -796,10 +776,11 @@
                                             Date
                                         </label>
                                         <input type="date"
+                                               id="appointment_date_start"
                                                name="appointment_date_end"
                                                class="form-control"
                                                required="required"
-                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
+                                               t-att-value="datetime.datetime.now().strftime('%Y-%m-%d')"/>
                                     </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
@@ -880,58 +861,57 @@
         <t t-call="website.layout">
             <div class="container">
                 <center>
+                    <img src="/workshop/static/src/img/success_tick.svg"
+                         class="img-fluid" width="8%"/>
                     <br/>
-                    <br/>
-                    <t t-if="source == 'work_order'">
-                        <img src="/workshop/static/src/img/success_tick.svg"
-                             class="img-fluid" width="8%"/>
-                        <br/>
-                        <h3>Work Order Created Successfully!</h3>
-                    </t>
-                    <t t-if="source == 'appointment'">
-                        <img src="/workshop/static/src/img/success_tick.svg"
-                             class="img-fluid" width="8%"/>
-                        <br/>
-                        <h3>Appointment Created Successfully!</h3>
-                    </t>
-                    <t t-if="source == 'create_user'">
-                        <img src="/workshop/static/src/img/success_tick.svg"
-                             class="img-fluid" width="8%"/>
-                        <br/>
-                        <h3>User And Vehicle Created Successfully!</h3>
-                    </t>
-                    <strong>
-                            <span id="redirect_timer">5</span>
+                    <h3 t-if="source == 'work_order'">Work Order Created
+                        Successfully
+                    </h3>
+                    <h3 t-elif="source == 'appointment'">Appointment Created
+                        Successfully
+                    </h3>
+                    <h3 t-elif="source == 'create_user'">User And Vehicle
+                        Created Successfully
+                    </h3>
+                    <t t-set="target_url" t-value="'/my/workshop'"/>
+                    <t t-if="source == 'appointment'" t-set="target_url"
+                       t-value="f'/my/appointment/{appointment_id}'"/>
+                    <t t-if="source == 'work_order'" t-set="target_url"
+                       t-value="f'/my/workshop/{work_id}'"/>
+                    <t t-elif="source == 'create_user'" t-set="target_url"
+                       t-value="'/my/workshop/create'"/>
+                    <p>
+                        Redirecting in
+                        <strong>
+                            <span id="redirect_timer"
+                                  t-att-data-url="target_url">5
+                            </span>
                         </strong>
                         seconds...
-
+                    </p>
                     <script type="text/javascript">
-                            document.addEventListener("DOMContentLoaded",
-                            function () {
-                            let timeLeft = 5;
-                            const timerElement =
-                            document.getElementById("redirect_timer");
-                            if (source === 'work_order')
-                                const targetUrl = "/my/workshop/create/";
-                            if (source === 'appointment')
-                                const targetUrl = "/my/workshop/create/";
-                            if (source === 'create_user')
-                                const targetUrl = "/my/workshop/create/";
+                        document.addEventListener("DOMContentLoaded", function()
+                        {
+                        let timeLeft = 5;
+                        const timerElement =
+                        document.getElementById("redirect_timer");
 
-                            if (timerElement) {
-                            const countdown = setInterval(function () {
-                            timeLeft -= 1;
-                            timerElement.textContent = timeLeft;
+                        if (timerElement) {
+                        const targetUrl = timerElement.getAttribute("data-url");
+                        const countdown = setInterval(function() {
+                        timeLeft -= 1;
+                        timerElement.textContent = timeLeft;
 
-                            if (timeLeft &lt;= 0) {
-                            clearInterval(countdown);
-                            window.location.href = targetUrl;
-                            }
-                            }, 1000);
-                            }
-                            });
-                        </script>
+                        if (timeLeft &lt;= 0) {
+                        clearInterval(countdown);
+                        window.location.href = targetUrl;
+                        }
+                        }, 1000);
+                        }
+                        });
+                    </script>
                 </center>
+
             </div>
         </t>
     </template>
