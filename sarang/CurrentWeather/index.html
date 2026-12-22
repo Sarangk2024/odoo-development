@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Details</title>
+
+    <!--JQuery cdn-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <div class="header-element">
+            <h2>Weather detailes <span style='font-size:50px;'>&#127780;</span></h2> 
+            <p>Please Enter Your location to get the weather Details</p>
+        </div>    
+        <hr>
+        <div class="form-field">
+            <form action="">
+                <label for="Location">Enter Your Location <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                        <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+                        </svg>:</label>
+                <input type="text" id="location" required> 
+                <br>
+                <div class="submit-btn">
+                    <button type="button"
+                        class="btn" id="btn-submit" type="submit">
+                            Get Weather
+                    </button>
+                    <button type="button"
+                        class="btn" id="btn-submitcordenate"> <!--type="submit"-->
+                            Current location
+                    </button>
+                </div>
+                <p id="locationError"></p>
+            </form>
+        </div>
+
+        <div class="weather-details form-field" id="data" ><!--style="visibility:hidden-->
+            <img id="weather-icon">
+            <br>
+            <span>City: </span><span id="city" class="details"></span><br>
+            <span>Condition: </span><span id="condition" class="details"></span><br>
+            <span>Country: </span><span id="country" class="details"></span><br>
+            <span>Latitude: </span><span id="latitude" class="details"></span><br>
+            <span>Longitude: </span><span id="longitude" class="details"></span><br>
+            <span>Temperature(℃): </span><span id="dtemperature" class="details"></span><br>
+            <span>Temperature(℉): </span><span id="ftemperature" class="details"></span><br>
+            <span>Sunrise: </span><span id="sunrise" class="details"></span><br>
+            <span>Sunset: </span><span id="sunset" class="details"></span><br>
+            
+            
+
+        </div>
+        <br>
+        <p>Get your Accurate weather information by Entering the location</p>
+        <p>Powered  by OpenWeather Api Key</p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+  <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+</svg>
+    </div>
+    
+
+
+    <script src="script.js"></script>
+</body>
+</html>

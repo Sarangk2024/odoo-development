@@ -1,0 +1,53 @@
+password:Password123123
+
+
+
+
+demo mail id1 :odoodemo123123@gmail.com
+demo mail id2 :demoodoo05@gmail.com
+
+
+
+
+odoo incoming mail server password1:xzfc cojn nzeu lyeh
+
+odoo incoming mail server password2:ivrh omim zyrf fzta
+
+zdvb cbcz espo yjcl
+
+
+
+
+chrome install
+
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+
+
+sudo apt install ./google-chrome-stable_current_amd64.deb
+
+
+google-chrome-stable
+
+
+tax computation:  tota= sales price * (rate/(1-rate))
+
+
+
+
+
+
+bill date
+
+record.write({
+    'invoice_date':datetime.date.today()   
+})
+
+
+
+meals 
+result = (worked_days['WORK100'].number_of_days)*5
+
+
+barcode:8904406141973
+
+
