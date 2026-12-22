@@ -635,18 +635,30 @@
                                             </t>
                                         </select>
                                     </div>
-<!--                                    <div class="mb-4">-->
-<!--                                        <label for="appointment_date"-->
-<!--                                               class="form-label">Job-->
-<!--                                            Date-->
-<!--                                        </label>-->
-<!--                                        <input type="date"-->
-<!--                                               name="appointment_date"-->
-<!--                                               class="form-control"-->
-<!--                                               required="required"/>-->
-<!--                                        <span class="error"-->
-<!--                                              id="dateError"></span>-->
-<!--                                    </div>-->
+                                    <div class="mb-4 d-none">
+                                        <label for="appointment_date_start"
+                                               class="form-label">Start
+                                            Date
+                                        </label>
+                                        <input type="date"
+                                               name="appointment_date_start"
+                                               class="form-control"
+                                               required="required"
+                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
+                                        <span class="dateError"
+                                              id="dateError"></span>
+                                    </div>
+                                    <div class="mb-4 d-none">
+                                        <label for="appointment_date_end"
+                                               class="form-label">End
+                                            Date
+                                        </label>
+                                        <input type="date"
+                                               name="appointment_date_end"
+                                               class="form-control"
+                                               required="required"
+                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
+                                    </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
                                     <div class="d-grid">
@@ -773,8 +785,9 @@
                                         <input type="date"
                                                name="appointment_date_start"
                                                class="form-control"
-                                               required="required"/>
-                                        <span class="error"
+                                               required="required"
+                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
+                                        <span class="dateError"
                                               id="dateError"></span>
                                     </div>
                                     <div class="mb-4">
@@ -785,9 +798,8 @@
                                         <input type="date"
                                                name="appointment_date_end"
                                                class="form-control"
-                                               required="required"/>
-                                        <span class="error"
-                                              id="dateError"></span>
+                                               required="required"
+                                               t-att-value="datetime.date.today().strftime('%Y-%m-%d')"/>
                                     </div>
                                     <input type="hidden" name="csrf_token"
                                            t-att-value="request.csrf_token()"/>
@@ -887,18 +899,25 @@
                              class="img-fluid" width="8%"/>
                         <br/>
                         <h3>User And Vehicle Created Successfully!</h3>
-                        <strong>
+                    </t>
+                    <strong>
                             <span id="redirect_timer">5</span>
                         </strong>
                         seconds...
 
-                        <script type="text/javascript">
+                    <script type="text/javascript">
                             document.addEventListener("DOMContentLoaded",
                             function () {
                             let timeLeft = 5;
                             const timerElement =
                             document.getElementById("redirect_timer");
-                            const targetUrl = "/my/workshop/create/";
+                            if (source === 'work_order')
+                                const targetUrl = "/my/workshop/create/";
+                            if (source === 'appointment')
+                                const targetUrl = "/my/workshop/create/";
+                            if (source === 'create_user')
+                                const targetUrl = "/my/workshop/create/";
+
                             if (timerElement) {
                             const countdown = setInterval(function () {
                             timeLeft -= 1;
@@ -912,8 +931,6 @@
                             }
                             });
                         </script>
-
-                    </t>
                 </center>
             </div>
         </t>

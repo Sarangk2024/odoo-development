@@ -133,9 +133,10 @@ class WorkshopPortal(CustomerPortal):
         customer_id = kwargs.get('customer_name')
         vehicle_id = kwargs.get('vehicle_name')
         job_type_id = kwargs.get('job_type_name')
-        job_date = kwargs.get('date')
+        job_date_start = kwargs.get('appointment_date_start')
+        job_date_end = kwargs.get('appointment_date_end')
 
-        if customer_id and vehicle_id and job_type_id and job_date:
+        if customer_id and vehicle_id and job_type_id and job_date_start and job_date_end:
             customer = request.env['res.partner'].sudo().browse(
                 int(customer_id))
             vehicle = request.env['vehicle.management'].sudo().browse(
@@ -147,7 +148,8 @@ class WorkshopPortal(CustomerPortal):
                 'customer_id': customer.id,
                 'vehicle_id': vehicle.id,
                 'job_type_id': job_type.id,
-                'start': fields.Date.from_string(job_date),
+                'start': fields.Date.from_string(job_date_start),
+                'stop_date': fields.Date.from_string(job_date_end),
             })
             return request.redirect('/my/workshop/success?source=appointment')
         else:
@@ -179,9 +181,8 @@ class WorkshopPortal(CustomerPortal):
         mechanic_ids = kwargs.get('mechanic_name')
         job_type_id = kwargs.get('job_type_name')
         bay_id = kwargs.get('bay_name')
-        job_date = kwargs.get('date')
 
-        if customer_id and vehicle_id and mechanic_ids and job_type_id and bay_id and job_date:
+        if customer_id and vehicle_id and mechanic_ids and job_type_id and bay_id:
             customer = request.env['res.partner'].sudo().browse(
                 int(customer_id))
             vehicle = request.env['vehicle.management'].sudo().browse(
@@ -197,7 +198,6 @@ class WorkshopPortal(CustomerPortal):
                 'mechanic_ids': [Command.set([mechanic.id])],
                 'job_type_id': job_type.id,
                 'bay_id': bay_name.id,
-                'job_date': fields.Date.from_string(job_date),
             })
             return request.redirect('/my/workshop/success?source=work_order')
         else:
