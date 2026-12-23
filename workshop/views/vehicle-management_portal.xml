@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="workshop_vehicle_details_page" name="vehicles">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True"
+               title.translate="Vehicles"/>
+            <t t-if="not vehicles">
+                <p class="alert alert-warning">There are currently no vehicles.</p>
+            </t>
+            <div class="container">
+                <div class="row">
+                    <div class="col-6">
+                        <h3>
+                            <t t-out="vehicles.license_plate"/>
+                        </h3>
+                        <h5>
+                            Owner:
+                            <span>
+                                <t t-out="vehicles.owner_id.name"/>
+                            </span>
+                        </h5>
+
+                        <h6>
+                            <b>Vehicle Details:</b><br/>
+                            <p>
+                                Vehicle identification No:
+                                <span t-out="vehicles.vin"/>
+                            </p>
+                            <p>
+                                Model:
+                                <span t-out="vehicles.model"/>
+                            </p>
+                            <p>
+                                Make:
+                                <span t-out="vehicles.make"/>
+                            </p>
+                            <p>
+                                Year:
+                                <span t-out="vehicles.year"/>
+                            </p>
+                            <p>
+                                Odometer:
+                                <span t-out="vehicles.odometer"/>
+                                km
+                            </p>
+                        </h6>
+                    </div>
+                    <div class="col-6">
+                        <t t-if="vehicles.image_id">
+                            <img t-att-src="image_data_uri(vehicles.image_id)"
+                                 alt="Vehicle image"
+                                 class="img img-fluid"
+                                 style="width: 80%;"/>
+                        </t>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

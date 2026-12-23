@@ -31,6 +31,11 @@
                 <t t-out="appointment.sequence"/>
             </li>
 
+            <li t-if="page_name == 'Vehicle_details'"
+                t-attf-class="breadcrumb-item">
+                <a t-attf-href="/"> <t t-out="vehicles.license_plate"/></a>
+
+            </li>
         </xpath>
     </template>
 

@@ -151,25 +151,3 @@ class WorkshopPortal(CustomerPortal):
             return request.redirect('/my/workshop/success?source=create_user')
         else:
             return request.redirect('/my/workshop')
-
-
-    @http.route('/get_top_vehicle', auth='public', type='jsonrpc', website=True)
-    def get_top_vehicle(self):
-        """Get the top 3 most serviced vehicles for the website snippet."""
-        grouped_data = request.env['workshop.job.order'].sudo()._read_group(
-            domain=[('vehicle_id', '!=', False)],
-            groupby=['vehicle_id'],
-            aggregates=['__count'],
-            order='__count DESC',
-            limit=3,
-        )
-        print(grouped_data)
-        vehicles = [
-            {
-                'id': vehicle.id,
-                'name': vehicle.license_plate,
-                'count': count,
-            }
-            for vehicle, count in grouped_data
-        ]
-        return {'vehicles': vehicles}
