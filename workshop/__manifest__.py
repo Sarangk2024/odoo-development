@@ -64,9 +64,9 @@
             'workshop/static/src/js/action_workshop_job_order_xlsx_report.js',
         ],
         'web.assets_frontend': [
+            'workshop/static/src/xml/s_workshop_dynamic_snippet.xml',
             'workshop/static/src/js/workshop_job_order_portal.js',
             'workshop/static/src/js/workshop_top_vehicle.js',
-            'workshop/static/src/xml/s_workshop_dynamic_snippet.xml',
         ],
     },
 

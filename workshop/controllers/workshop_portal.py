@@ -163,13 +163,13 @@ class WorkshopPortal(CustomerPortal):
             order='__count DESC',
             limit=3,
         )
+        print(grouped_data)
         vehicles = [
             {
                 'id': vehicle.id,
-                'name': vehicle.display_name,
+                'name': vehicle.license_plate,
                 'count': count,
             }
             for vehicle, count in grouped_data
         ]
-
         return {'vehicles': vehicles}

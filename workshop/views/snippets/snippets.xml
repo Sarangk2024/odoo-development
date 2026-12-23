@@ -11,7 +11,7 @@
             </t>
         </xpath>
         <xpath expr="//snippets[@id='snippet_structure']" position="inside">
-            <t t-snippet="workshop.s_workshop_top_vehilce" string="Workshop Services" group="workshop">
+            <t t-snippet="workshop.s_workshop_top_vehilce_template" string="Workshop Services" group="workshop">
                 <keywords>Top Workshop Vehicles</keywords>
             </t>
         </xpath>
