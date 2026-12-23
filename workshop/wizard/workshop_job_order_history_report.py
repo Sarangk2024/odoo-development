@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
+import io
+import json
 from datetime import timedelta
 from odoo import fields, models, api
 from odoo.exceptions import UserError
-
-import io
-import json
 import xlsxwriter
 from odoo.tools import json_default
 
@@ -13,6 +12,7 @@ class WorkshopJobOrderHistory(models.TransientModel):
     '''report management wizard model'''
     _name = "workshop.job.order.history"
     _description = "Workshop Job Order History"
+
 
     period = fields.Selection([
         ('today', 'Today'),

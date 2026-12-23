@@ -2,6 +2,7 @@ from odoo import fields, models
 
 
 class WorkshopJobCancel(models.TransientModel):
+    '''Work Order Cancel Reason Model'''
     _name = "workshop.job.cancel"
     _description = "Workshop Job Cancel"
 

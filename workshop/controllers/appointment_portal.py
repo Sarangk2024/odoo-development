@@ -2,15 +2,15 @@
 from odoo import http
 from odoo.http import request
 from odoo import fields
-from odoo.addons.portal.controllers.portal import CustomerPortal, \
-    pager as portal_pager
+from odoo.addons.portal.controllers.portal import CustomerPortal
 
 
 class AppointmentPortal(CustomerPortal):
-    '''Appointment Portal'''
+    '''Appointment Portal controller'''
     @http.route(["/my/appointment/"], type="http", auth="user", methods=['GET'],
                 website=True)
-    def appointment_page(self, **kwargs):
+    def appointment_page(self):
+        '''Appointment page build logic'''
         appointments = request.env['calendar.event'].sudo().search([])
         return request.render('workshop.workshop_appointment_page',
                               {
@@ -20,8 +20,8 @@ class AppointmentPortal(CustomerPortal):
 
     @http.route(["/my/appointment/<int:id>"], type="http", auth="user",
                 methods=['GET'], website=True)
-    def appointment_details_page(self, id, **kw):
-        '''detailed work order detailes pagecontroller '''
+    def appointment_details_page(self, id):
+        '''detailed appointment  details page controller '''
         appointment_details = request.env['calendar.event'].sudo().browse(
             int(id)).exists()
         if not request.env.user.has_group('workshop.group_workshop_manager'):
@@ -37,7 +37,8 @@ class AppointmentPortal(CustomerPortal):
 
     @http.route(["/my/appointment/create"], type="http", auth="user",
                 methods=['GET'], website=True)
-    def register_appointment(self, **kwargs):
+    def register_appointment(self):
+        '''New Appointment creation Logic'''
         customer = request.env['res.partner'].sudo().search([])
         vehicle = request.env['vehicle.management'].sudo().search([])
         job_type = request.env['job.type'].sudo().search([])
@@ -54,6 +55,7 @@ class AppointmentPortal(CustomerPortal):
     @http.route(["/my/appointment/submit/"], type="http", auth="user",
                 methods=['POST'], website=True, csrf=True)
     def submit_appointment(self, **kwargs):
+        '''Appointment Submit Logic'''
         customer_id = kwargs.get('customer_name')
         vehicle_id = kwargs.get('vehicle_name')
         job_type_id = kwargs.get('job_type_name')

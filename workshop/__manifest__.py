@@ -17,6 +17,7 @@
         'calendar',
         'web',
         'portal',
+        'website',
     ],
 
     'data': [
@@ -34,6 +35,8 @@
         'views/calendar_event_views.xml',
         'views/workshop_portal_template.xml',
         'views/appointment_portal_template.xml',
+        'views/snippets/s_workshop_snippet.xml',
+        'views/snippets/snippets.xml',
 
         'data/job_type_data.xml',
         'data/workshop_bay_data.xml',
@@ -62,6 +65,8 @@
         ],
         'web.assets_frontend': [
             'workshop/static/src/js/workshop_job_order_portal.js',
+            'workshop/static/src/js/workshop_top_vehicle.js',
+            'workshop/static/src/xml/s_workshop_dynamic_snippet.xml',
         ],
     },
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <templates xml:space="preserve">
+            <t t-name="workshop.top_vehicle">
+                <div class="row">
+                    <t t-foreach="vehicles" t-as="vehicle" t-key="vehicle.id">
+                        <div class="col-md-4">
+                            <div class="card p-3">
+                                <h5 t-out="vehicle.name"/>
+                                <p>Total Jobs: <t t-out="vehicle.count"/></p>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </templates>
+    </data>
+</odoo>
