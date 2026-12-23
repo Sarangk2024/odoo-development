@@ -1,4 +1,0 @@
-odoo_gelato_api_key='144fe5d4-d7d3-457f-8fa6-f3a559ef90a0-9b0e5b5e-d5fd-4f48-8e30-1faf530f8151:94df1499-9095-48d7-82e6-a8e62202df31'
-
-
-Header value=6oAG7qcNAfTyrnmaYzRa6Q0B8sTyxbYURuMXqmUoidWk8ecKsY
