@@ -27,7 +27,7 @@ class WorkshopJobOrder(models.Model):
                                     required=True)
     bay_id = fields.Many2one(comodel_name='workshop.bay', string="Bay",
                              tracking=True, required=True,
-                             domain="[('job_type_ids','in',job_type_id)] if job_type_id else []")
+                             domain="[('job_type_ids', 'in', [job_type_id])] if job_type_id else []")
     job_date = fields.Datetime(string="Job Date", required=True,
                                default=fields.Datetime.now)
     customer_notes = fields.Text(string="Customer Notes",
@@ -108,8 +108,9 @@ class WorkshopJobOrder(models.Model):
     @api.depends('job_order_line_ids.line_subtotal')
     def _compute_total_amount(self):
         '''finding total amount from order lines'''
-        self.total_amount = sum(
-            self.job_order_line_ids.mapped('line_subtotal'))
+        for record in self:
+            record.total_amount = sum(
+                record.job_order_line_ids.mapped('line_subtotal'))
 
     @api.depends('invoice_ids')
     def _compute_invoice_count(self):

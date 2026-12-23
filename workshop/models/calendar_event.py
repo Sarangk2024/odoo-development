@@ -25,6 +25,8 @@ class CalendarEvent(models.Model):
     company_id = fields.Many2one(
         'res.company', default=lambda self: self.env.company
     )
+    allday = fields.Boolean(default=True)
+
 
     @api.depends('work_order_count')
     def _compute_work_order_count(self):
@@ -35,6 +37,7 @@ class CalendarEvent(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         ''' custom sequence  generation logic and create appointments'''
+        self.allday = True
         for val in vals_list:
             if val.get('sequence', 'New') == 'New':
                 val['sequence'] = self.env['ir.sequence'].next_by_code(

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="portal_my_home_menu_workshop"
+    <template id="portal_my_home_menu_workshop_breadcrmbs"
               name="Portal layout : Work Order menu entries"
               inherit_id="portal.portal_breadcrumbs" priority="30">
         <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
@@ -10,16 +10,31 @@
             </li>
             <li t-if="page_name == 'Workshop_details'"
                 t-attf-class="breadcrumb-item">
-                <a t-attf-href="/my/workshop">Work Orders</a>
+                <a t-attf-href="/my/workshop">Work Order</a>
             </li>
             <li t-if="page_name == 'Workshop_details'"
                 t-attf-class="breadcrumb-item active">
                 <t t-out="workdetails.sequence"/>
             </li>
+
+            <li id="portal_breadcrumbs_workshop_appointmnet"
+                t-if="page_name == 'Workshop_appointment'"
+                t-attf-class="breadcrumb-item active">
+                Appointments
+            </li>
+            <li t-if="page_name == 'appointment_details'"
+                t-attf-class="breadcrumb-item">
+                <a t-attf-href="/my/appointment">Appointment</a>
+            </li>
+            <li t-if="page_name == 'appointment_details'"
+                t-attf-class="breadcrumb-item active">
+                <t t-out="appointment.sequence"/>
+            </li>
+
         </xpath>
     </template>
 
-    <template id="workshop_details_page" name="My Work Orders=">
+    <template id="workshop_details_page" name="My Work Orders">
         <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True"
                title.translate="Work Orders"/>
@@ -28,11 +43,18 @@
                     orders for your account.
                 </p>
             </t>
+            <div class="container">
+                <a href="/my/workshop/create/"
+                   class="oe_unremovable btn btn-primary btn_cta">New
+                </a>
+            </div>
+            <br/>
             <t t-if="workorders" t-call="portal.portal_table">
                 <thead>
                     <tr class="active ">
                         <th name="sequence">Work Order #</th>
                         <th name="job_date">Work Order Date</th>
+                        <th name="customer_id">Customer</th>
                         <th name="mechanic_ids">Mechanics</th>
                         <th name="vehicle_id" class="text-end">Vehicle</th>
                         <th name="total_amount" class="text-end">Amount</th>
@@ -53,7 +75,13 @@
                                           t-options='{"widget": "datetime", "hide_seconds": True}'/>
                                 </td>
                                 <td>
-                                    <t t-out="wo.mechanic_ids.display_name"/>
+                                    <span t-out="wo.customer_id.name"/>
+                                </td>
+                                <td>
+                                    <t t-foreach="wo.mechanic_ids" t-as="m">
+                                        <span t-out="m.name"/>
+                                        <t t-if="not m_last">,</t>
+                                    </t>
                                 </td>
                                 <td class="text-end">
                                     <t t-out="wo.vehicle_id.license_plate"/>
@@ -141,7 +169,7 @@
         </t>
     </template>
 
-    <template id="workshop_work_order_details_page" name="My Work Orders=">
+    <template id="workshop_work_order_details_page" name="My Work Orders">
         <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True"
                title.translate="Work Orders"/>
@@ -152,7 +180,6 @@
             </t>
             <div class="container">
                 <div class="row">
-
                     <div class="col-6">
                         <h3>
                             <t t-out="workdetails.sequence"/>
@@ -171,7 +198,11 @@
                         <h5>
                             Mechanics:
                             <span>
-                                <t t-out="workdetails.mechanic_ids.display_name"/>
+                                <t t-foreach="workdetails.mechanic_ids"
+                                   t-as="m">
+                                    <span t-out="m.name"/>
+                                    <t t-if="not m_last">,</t>
+                                </t>
                             </span>
                         </h5>
                         <h5>
@@ -256,7 +287,6 @@
                             </span>
                         </h5>
                     </div>
-
                     <div class="col-6">
                         <t t-foreach="workdetails.image_id"
                            t-as="attachment">
@@ -269,8 +299,6 @@
                     </div>
                 </div>
             </div>
-
-
             <br/>
             <br/>
             <t t-if="not lines">
@@ -308,6 +336,270 @@
                     </tr>
                 </tbody>
             </t>
+        </t>
+    </template>
+
+    <template id="work_order_form_template" name="Work Order Form">
+        <t t-call="website.layout">
+            <section class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="card shadow rounded-3 border-0">
+                            <div class="card-body p-4">
+                                <h3 class="mb-4 text-center">Create New
+                                    Work Order
+                                </h3>
+                                <form action="/my/workshop/submit/"
+                                      method="post"
+                                      class="o_workshop_work_order_form">
+                                    <div class="mb-4">
+                                        <label for="customer_name"
+                                               class="form-label">Customer
+                                        </label>
+                                        <select name="customer_name"
+                                                id="customer_name"
+                                                class="form-select"
+                                                required="required"
+                                                onfocus="this.size=8;"
+                                                onblur="this.size=1;"
+                                                onchange="this.size=1; this.blur();">
+                                            <option value="">Choose a
+                                                customer...
+                                            </option>
+                                            <t t-foreach="customers"
+                                               t-as="customer">
+                                                <option t-att-value="customer.id">
+                                                    <t t-out="customer.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="vehicle_name"
+                                               class="form-label">Vehicle
+                                        </label>
+                                        <select name="vehicle_name"
+                                                id="vehicle_name"
+                                                class="form-select">
+                                            <option value="">-- Select Vehicle
+                                                --
+                                            </option>
+                                            <t t-foreach="vehicles"
+                                               t-as="vehicle">
+                                                <option t-att-value="vehicle.id"
+                                                        t-att-data-customer-id="vehicle.owner_id.id or ''"
+                                                        required="required">
+                                                    <t t-out="vehicle.license_plate"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+                                    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+                                          rel="stylesheet"/>
+                                    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+                                    <div class="mb-4 s_website_form_field s_website_form_custom"
+                                         data-type="many2many" data-name="Tag">
+                                        <label class="s_website_form_label"
+                                               for="mechanic_name">
+                                            <span class="s_website_form_label_content">
+                                                Mechanics
+                                            </span>
+                                        </label>
+                                        <select name="mechanic_name"
+                                                id="mechanic_name"
+                                                class="form-control s_website_form_input"
+                                                multiple="multiple">
+                                            <t t-foreach="mechanics"
+                                               t-as="mechanic">
+                                                <option t-att-value="mechanic.id"
+                                                        t-out="mechanic.name"></option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <script type="text/javascript">
+                                        $(document).ready(function() {
+                                            $('#mechanic_name').select2({
+                                                placeholder: "Select tags...",
+                                                width: '100%'
+                                            });
+                                        });
+                                    </script>
+                                    <div class="mb-4">
+                                        <label for="job_type_name"
+                                               class="form-label">Job Type
+                                        </label>
+                                        <select name="job_type_name"
+                                                id="job_type_name"
+                                                class="form-select"
+                                                required="required">
+                                            <option value="">Choose a job
+                                                type...
+                                            </option>
+                                            <t t-foreach="job_types"
+                                               t-as="job_type">
+                                                <option t-att-value="job_type.id">
+                                                    <t t-out="job_type.job_type"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="bay_name"
+                                               class="form-label">Bay
+                                        </label>
+                                        <select name="bay_name" id="bay_name"
+                                                class="form-select"
+                                                required="required">
+                                            <option value="">Choose a bay...
+                                            </option>
+                                            <t t-foreach="bay_names"
+                                               t-as="bay_name">
+                                                <option t-att-value="bay_name.id"
+                                                        t-att-data-job-type-ids="str(bay_name.job_type_ids.ids)">
+                                                    <t t-out="bay_name.bay_name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <input type="hidden" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <div class="d-grid">
+                                        <button type="submit"
+                                                class="btn btn-primary">Submit
+                                        </button>
+                                    </div>
+                                    <div class="text-center mt-3">
+                                        <a href="/my/workshop/create/user/">
+                                            Create New User.?
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <template id="create_user_form_template" name="Create User Form">
+        <t t-call="website.layout">
+            <section class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="card shadow rounded-3 border-0">
+                            <div class="card-body p-4">
+                                <h3 class="mb-4 text-center">Create New
+                                    User
+                                </h3>
+                                <form action="/my/workshop/create/user/submit/"
+                                      method="post"
+                                      class="o_create_user_form">
+                                    <div class="mb-4">
+                                        <label for="customer_name"
+                                               class="form-label">Customer
+                                        </label>
+                                        <input type="text" name="customer"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="vehicle_name"
+                                               class="form-label">License Plate
+                                        </label>
+                                        <input type="text" name="vehicle"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="vehicle_vin"
+                                               class="form-label">Vin
+                                        </label>
+                                        <input type="text" name="vehicle_vin"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                    <input type="hidden" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <div class="d-grid">
+                                        <button type="submit"
+                                                class="btn btn-primary">Submit
+                                        </button>
+                                    </div>
+                                    <div class="text-center mt-3">
+                                        <a href="/my/workshop/create/">
+                                            Already a User.?
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <template id="work_order_success_template" name="Success">
+        <t t-call="website.layout">
+            <div class="container">
+                <center>
+                    <img src="/workshop/static/src/img/success_tick.svg"
+                         class="img-fluid" width="8%"/>
+                    <br/>
+                    <h3 t-if="source == 'work_order'">Work Order Created
+                        Successfully
+                    </h3>
+                    <h3 t-elif="source == 'appointment'">Appointment Created
+                        Successfully
+                    </h3>
+                    <h3 t-elif="source == 'create_user'">User And Vehicle
+                        Created Successfully
+                    </h3>
+                    <t t-set="target_url" t-value="'/my/workshop'"/>
+                    <t t-if="source == 'appointment'" t-set="target_url"
+                       t-value="f'/my/appointment/{appointment_id}'"/>
+                    <t t-if="source == 'work_order'" t-set="target_url"
+                       t-value="f'/my/workshop/{work_id}'"/>
+                    <t t-elif="source == 'create_user'" t-set="target_url"
+                       t-value="'/my/workshop/create'"/>
+                    <p>
+                        Redirecting in
+                        <strong>
+                            <span id="redirect_timer"
+                                  t-att-data-url="target_url">5
+                            </span>
+                        </strong>
+                        seconds...
+                    </p>
+                    <script type="text/javascript">
+                        document.addEventListener("DOMContentLoaded", function()
+                        {
+                        let timeLeft = 5;
+                        const timerElement =
+                        document.getElementById("redirect_timer");
+
+                        if (timerElement) {
+                        const targetUrl = timerElement.getAttribute("data-url");
+                        const countdown = setInterval(function() {
+                        timeLeft -= 1;
+                        timerElement.textContent = timeLeft;
+
+                        if (timeLeft &lt;= 0) {
+                        clearInterval(countdown);
+                        window.location.href = targetUrl;
+                        }
+                        }, 1000);
+                        }
+                        });
+                    </script>
+                </center>
+
+            </div>
         </t>
     </template>
 </odoo>
