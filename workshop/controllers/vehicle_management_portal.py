@@ -21,6 +21,7 @@ class vehiclePortal(CustomerPortal):
                 'id': vehicle.id,
                 'name': vehicle.license_plate,
                 'count': count,
+                'odometer': vehicle.odometer,
                 'image_url': f'/web/image/vehicle.management/{vehicle.id}/image_id' if vehicle.image_id else '',
             }
             for vehicle, count in grouped_data

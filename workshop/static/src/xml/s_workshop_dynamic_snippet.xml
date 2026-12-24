@@ -16,8 +16,9 @@
                                                  t-att-alt="vehicle.name"
                                                  class="card-img-top mb-3 rounded"
                                                  style="height: 180px; object-fit: cover;"/>
-                                            <h5 class="mb-1"><t t-out="vehicle.name"/></h5>
+                                            <h5 class="mb-1"><t t-out="vehicle.name"/> <span><i class="oi" data-icon="star"/></span></h5>
                                             <small class="text-muted">Services: <t t-out="vehicle.count"/></small>
+                                            <small class="text-muted">Odometer: <t t-out="vehicle.odometer"/> KM</small>
                                         </div>
                                     </a>
                                 </div>

@@ -1,12 +1,11 @@
-.new:hover {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-    * {
-        color: #ffffff !important;
-    }
-
+$primary:#ffffff;
+.new{
+  background-color: #FFFBE9 !important;
 }
-body{
-  background-color: #0B1612;
-  color: #ffffff;
+.new:hover {
+    background-color: #E3CAA5 !important;
+    color: $primary !important;
+    * {
+        color: $primary !important;
+    }
 }
