@@ -68,6 +68,7 @@
             'workshop/static/src/xml/s_workshop_dynamic_snippet.xml',
             'workshop/static/src/js/workshop_job_order_portal.js',
             'workshop/static/src/js/workshop_top_vehicle.js',
+            'workshop/static/src/scss/workshop_portal_template.scss',
         ],
     },
 

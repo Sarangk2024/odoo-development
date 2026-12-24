@@ -21,7 +21,7 @@
                         </h5>
 
                         <h6>
-                            <b>Vehicle Details:</b><br/>
+                            <span><b>Vehicle Details:</b></span><br/>
                             <p>
                                 Vehicle identification No:
                                 <span t-out="vehicles.vin"/>
@@ -54,6 +54,107 @@
                         </t>
                     </div>
 
+                    <div class="col-6">
+                        <b><span>Work Orders:</span></b><br/>
+                        <t t-if="vehicles.job_order_ids" t-call="portal.portal_table">
+                            <thead>
+                                <tr class="active ">
+                                    <th name="sequence">Sequence#</th>
+                                    <th name="job_date">Job Date</th>
+                                    <th name="state">Status</th>
+                                    <th name="total_amount" class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <t t-foreach="vehicles.job_order_ids" t-as="wo">
+                                        <tr>
+                                            <td>
+                                                <t t-out="wo.sequence"/>
+                                            </td>
+                                            <td>
+                                                <t t-out="wo.job_date"/>
+                                            </td>
+                                            <td>
+                                                <span t-if="wo.state == 'draft'"
+                                                      class="badge rounded-pill o_badge_color_0">
+                                                    <span class="d-none d-md-inline">
+                                                        Draft
+                                                    </span>
+                                                </span>
+                                                <span t-elif="wo.state == 'confirmed'"
+                                                      class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="person"
+                                                       aria-label="Confirmed"
+                                                       title="Confirmed" role="img"/>
+                                                    <span class="d-none d-md-inline">
+                                                        Confirmed
+                                                    </span>
+                                                </span>
+                                                <span t-elif="wo.state == 'in_progress'"
+                                                      class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="work"
+                                                       aria-label="In_progress"
+                                                       title="In_progress" role="img"/>
+                                                    <span class="d-none d-md-inline">
+                                                        In Progress
+                                                    </span>
+                                                </span>
+                                                <span t-elif="wo.state == 'done'"
+                                                      class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="check"
+                                                       aria-label="Done"
+                                                       title="Done" role="img"/>
+                                                    <span class="d-none d-md-inline">
+                                                        Done
+                                                    </span>
+                                                </span>
+                                                <span t-elif="wo.state == 'quotation'"
+                                                      class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="circle"
+                                                       aria-label="Quotation"
+                                                       title="Quotation" role="img"/>
+                                                    <span class="d-none d-md-inline">
+                                                        Quotation
+                                                    </span>
+                                                </span>
+                                                <span t-elif="wo.state == 'invoiced'"
+                                                      class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="business"
+                                                       aria-label="Invoiced"
+                                                       title="Invoiced" role="img"/>
+                                                    <span class="d-none d-md-inline">
+                                                        Invoiced
+                                                    </span>
+                                                </span>
+                                                <span t-elif="wo.state == 'delivered'"
+                                                      class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="sell"
+                                                       aria-label="Delivered"
+                                                       title="Delivered" role="img"/>
+                                                    <span class="d-none d-md-inline">
+                                                        Delivered
+                                                    </span>
+                                                </span>
+                                                <span t-else=""
+                                                      class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="schedule"
+                                                       aria-label="Unconfirmed"
+                                                       title="Unconfirmed" role="img"/>
+                                                    <span class="d-none d-md-inline">
+                                                        Unconfirmed
+                                                    </span>
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-out="wo.total_amount"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </t>
+                    </div>
                 </div>
             </div>
         </t>

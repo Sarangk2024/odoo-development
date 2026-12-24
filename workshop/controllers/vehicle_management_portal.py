@@ -16,12 +16,12 @@ class vehiclePortal(CustomerPortal):
             order='__count DESC',
             limit=3,
         )
-        print(grouped_data)
         vehicles = [
             {
                 'id': vehicle.id,
                 'name': vehicle.license_plate,
                 'count': count,
+                'image_url': f'/web/image/vehicle.management/{vehicle.id}/image_id' if vehicle.image_id else '',
             }
             for vehicle, count in grouped_data
         ]
