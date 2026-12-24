@@ -5,7 +5,6 @@ from odoo.addons.portal.controllers.portal import CustomerPortal
 
 class vehiclePortal(CustomerPortal):
     '''vehicle details portal '''
-
     @http.route('/get_top_vehicle', auth='user', type='jsonrpc', website=True)
     def get_top_vehicle(self):
         """Get the top 3 most serviced vehicles for the website snippet."""
@@ -14,7 +13,7 @@ class vehiclePortal(CustomerPortal):
             groupby=['vehicle_id'],
             aggregates=['__count'],
             order='__count DESC',
-            limit=3,
+            # limit=3,
         )
         vehicles = [
             {
@@ -28,13 +27,8 @@ class vehiclePortal(CustomerPortal):
         ]
         return {'vehicles': vehicles}
 
-    @http.route(
-        '/workshop/vehicle/<int:id>',
-        type='http',
-        auth='user',
-        methods=['GET'],
-        website=True
-    )
+    @http.route('/workshop/vehicle/<int:id>',type='http',auth='user',
+        methods=['GET'],website=True)
     def vehicle_detail(self, id):
         """Render the full details page for a specific vehicle."""
         vehicle = request.env['vehicle.management'].sudo().browse(id)

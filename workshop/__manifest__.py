@@ -36,6 +36,7 @@
         'views/workshop_portal_template.xml',
         'views/appointment_portal_template.xml',
         'views/vehicle-management_portal.xml',
+        'views/product_template_views.xml',
         'views/snippets/s_workshop_snippet.xml',
         'views/snippets/snippets.xml',
 

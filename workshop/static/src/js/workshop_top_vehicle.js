@@ -7,7 +7,6 @@ import { renderToElement } from "@web/core/utils/render";
 
 export class GetTopVehicle extends Interaction {
     static selector = ".s_workshop_top_vehilce";
-
     async willStart() {
         this.result = await rpc("/get_top_vehicle", {});
     }

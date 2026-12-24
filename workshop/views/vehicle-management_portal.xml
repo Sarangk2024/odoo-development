@@ -70,7 +70,9 @@
                                     <t t-foreach="vehicles.job_order_ids" t-as="wo">
                                         <tr>
                                             <td>
-                                                <t t-out="wo.sequence"/>
+                                                <a t-attf-href="/my/workshop//#{wo.id}">
+                                                    <t t-out="wo.sequence"/>
+                                                </a>
                                             </td>
                                             <td>
                                                 <t t-out="wo.job_date"/>

@@ -8,21 +8,78 @@
                 <div class="categories_wrapper">
                     <div class="categories">
                         <div class="row">
-                            <t t-foreach="result.vehicles" t-as="vehicle" t-key="vehicle.id">
-                                <div class="col-lg-4 mb-3">
-                                    <a t-attf-href="/workshop/vehicle/#{vehicle.id}" class="text-decoration-none text-dark">
-                                        <div class="card p-4 h-100 shadow-sm new">
-                                            <img t-att-src="vehicle.image_url"
-                                                 t-att-alt="vehicle.name"
-                                                 class="card-img-top mb-3 rounded"
-                                                 style="height: 180px; object-fit: cover;"/>
-                                            <h5 class="mb-1"><t t-out="vehicle.name"/> <span><i class="oi" data-icon="star"/></span></h5>
-                                            <small class="text-muted">Services: <t t-out="vehicle.count"/></small>
-                                            <small class="text-muted">Odometer: <t t-out="vehicle.odometer"/> KM</small>
+                            <div id="vehicleCarousel" class="carousel slide" data-bs-ride="carousel"
+                                 t-if="result.vehicles">
+                                <div class="carousel-inner py-2">
+                                    <t t-foreach="Array.from({ length: Math.ceil(result.vehicles.length / 3) }, (_, i) => i * 3)" t-as="start_idx"
+                                       t-key="start_idx">
+                                        <div t-attf-class="carousel-item #{start_idx == 0 and 'active' or ''}">
+                                            <div class="row">
+                                                <t t-foreach="result.vehicles.slice(start_idx, start_idx + 3)"
+                                                   t-as="vehicle" t-key="vehicle.id">
+                                                    <div class="col-lg-4 col-md-6 mb-3">
+                                                        <a t-attf-href="/workshop/vehicle/#{vehicle.id}"
+                                                           class="text-decoration-none text-dark">
+                                                            <div class="card p-4 h-100 shadow-sm new">
+                                                                <img t-att-src="vehicle.image_url"
+                                                                     t-att-alt="vehicle.name"
+                                                                     class="card-img-top mb-3 rounded"
+                                                                     style="height: 180px; object-fit: cover;"/>
+                                                                <h5 class="mb-1">
+                                                                    <t t-out="vehicle.name"/>
+                                                                    <span><i class="oi oi-star text-warning ms-1"/></span>
+                                                                </h5>
+                                                                <small class="text-muted">Services: <t
+                                                                        t-out="vehicle.count"/></small>
+                                                                <small class="text-muted">Odometer: <t
+                                                                        t-out="vehicle.odometer"/>
+                                                                    KM</small>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </t>
+                                            </div>
                                         </div>
-                                    </a>
+                                    </t>
                                 </div>
-                            </t>
+
+                                <t t-if="result.vehicles.length &gt; 3">
+                                    <button class="carousel-control-prev" type="button"
+                                            data-bs-target="#vehicleCarousel" data-bs-slide="prev"
+                                            style="width: 4%; left: -4%;">
+                                        <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"
+                                              aria-hidden="true"/>
+                                        <span class="visually-hidden">Previous</span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button"
+                                            data-bs-target="#vehicleCarousel" data-bs-slide="next"
+                                            style="width: 4%; right: -4%;">
+                                        <span class="carousel-control-next-icon bg-dark rounded-circle p-2"
+                                              aria-hidden="true"/>
+                                        <span class="visually-hidden">Next</span>
+                                    </button>
+                                </t>
+                            </div>
+
+
+                            <!--                            <t t-foreach="result.vehicles" t-as="vehicle" t-key="vehicle.id">-->
+                            <!--                                <div class="col-lg-4 mb-3">-->
+                            <!--                                    <a t-attf-href="/workshop/vehicle/#{vehicle.id}"-->
+                            <!--                                       class="text-decoration-none text-dark">-->
+                            <!--                                        <div class="card p-4 h-100 shadow-sm new">-->
+                            <!--                                            <img t-att-src="vehicle.image_url"-->
+                            <!--                                                 t-att-alt="vehicle.name"-->
+                            <!--                                                 class="card-img-top mb-3 rounded"-->
+                            <!--                                                 style="height: 180px; object-fit: cover;"/>-->
+                            <!--                                            <h5 class="mb-1"><t t-out="vehicle.name"/>-->
+                            <!--                                                <span><i class="oi" data-icon="star"/></span></h5>-->
+                            <!--                                            <small class="text-muted">Services: <t t-out="vehicle.count"/></small>-->
+                            <!--                                            <small class="text-muted">Odometer: <t t-out="vehicle.odometer"/>-->
+                            <!--                                                KM</small>-->
+                            <!--                                        </div>-->
+                            <!--                                    </a>-->
+                            <!--                                </div>-->
+                            <!--                            </t>-->
                         </div>
                     </div>
                 </div>
