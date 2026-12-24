@@ -60,26 +60,6 @@
                                     </button>
                                 </t>
                             </div>
-
-
-                            <!--                            <t t-foreach="result.vehicles" t-as="vehicle" t-key="vehicle.id">-->
-                            <!--                                <div class="col-lg-4 mb-3">-->
-                            <!--                                    <a t-attf-href="/workshop/vehicle/#{vehicle.id}"-->
-                            <!--                                       class="text-decoration-none text-dark">-->
-                            <!--                                        <div class="card p-4 h-100 shadow-sm new">-->
-                            <!--                                            <img t-att-src="vehicle.image_url"-->
-                            <!--                                                 t-att-alt="vehicle.name"-->
-                            <!--                                                 class="card-img-top mb-3 rounded"-->
-                            <!--                                                 style="height: 180px; object-fit: cover;"/>-->
-                            <!--                                            <h5 class="mb-1"><t t-out="vehicle.name"/>-->
-                            <!--                                                <span><i class="oi" data-icon="star"/></span></h5>-->
-                            <!--                                            <small class="text-muted">Services: <t t-out="vehicle.count"/></small>-->
-                            <!--                                            <small class="text-muted">Odometer: <t t-out="vehicle.odometer"/>-->
-                            <!--                                                KM</small>-->
-                            <!--                                        </div>-->
-                            <!--                                    </a>-->
-                            <!--                                </div>-->
-                            <!--                            </t>-->
                         </div>
                     </div>
                 </div>
