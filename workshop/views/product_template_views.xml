@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <!--    inherited prduct.template view  -->
+    <record id="workshop_product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.model.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='barcode']" position="after">
+                <field name="spare_type" invisible="not is_storable"/>
+            </xpath>
+        </field>
+    </record>
+
+    <template id="products_item_static_text" inherit_id="website_sale.product_title_and_details" name="Shop Grid Static Text">
+        <xpath expr="//*[hasclass('o_wsale_products_item_title')]" position="after">
+            <span t-if="product.spare_type"
+                  t-field="product.spare_type"
+                  class="o_ribbon o_ribbon_right bg-primary text-white"/>
+        </xpath>
+    </template>
+</odoo>

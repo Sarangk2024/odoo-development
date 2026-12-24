@@ -10,16 +10,12 @@ class WorkshopPortal(CustomerPortal):
     '''Adding workshop job order card in customer portal '''
     @http.route(['/my/workshop', '/my/workshop/page/<int:page>'], type='http',
                 auth='user', methods=['GET'], website=True)
-    def workshop_page(self, page=1, sortby='id', **kwargs):
+    def workshop_page(self, page=1, sortby='id'):
         '''For showing the work order details in the customer portal list view controller'''
-        if request.env.user.has_group(
-                "workshop.group_workshop_manager"):
-            work_order_count = request.env[
-                'workshop.job.order'].sudo().search_count([])
-        else:
-            work_order_count = request.env[
-                'workshop.job.order'].sudo().search_count(
-                [('customer_id', '=', request.env.user.partner_id.id)])
+        domain = []
+        if not request.env.user.has_group('workshop.group_workshop_manager'):
+            domain.append(('customer_id', '=', request.env.user.partner_id.id))
+        work_order_count = request.env['workshop.job.order'].sudo().search_count(domain)
         pager = portal_pager(
             url="/my/workshop",
             page=page,
@@ -33,18 +29,12 @@ class WorkshopPortal(CustomerPortal):
             'state': {'label': 'Status', 'order': 'state'},
         }
         sort_order = searchbar_sortings[sortby]['order']
-        if request.env.user.has_group(
-                "workshop.group_workshop_manager"):
-            work_orders = request.env['workshop.job.order'].sudo().search([],
-                                                                          limit=5,
-                                                                          offset=
-                                                                          pager[
-                                                                              'offset'],
-                                                                          order=sort_order)
-        else:
-            work_orders = request.env['workshop.job.order'].sudo().search(
-                [('customer_id', '=', request.env.user.partner_id.id)], limit=2,
-                offset=pager['offset'], order=sort_order)
+
+        domain = []
+        if not request.env.user.has_group('workshop.group_workshop_manager'):
+            domain.append(('customer_id', '=', request.env.user.partner_id.id))
+        work_orders = request.env['workshop.job.order'].sudo().search(
+            domain,limit=5,offset=pager['offset'],order=sort_order)
         return request.render('workshop.workshop_details_page',
                               {
                                   'workorders': work_orders,
@@ -56,7 +46,7 @@ class WorkshopPortal(CustomerPortal):
 
     @http.route(["/my/workshop/<int:id>"], type="http", auth="user",
                 methods=['GET'], website=True)
-    def workshop_order_details_page(self, id, **kw):
+    def workshop_order_details_page(self, id):
         '''detailed work order detailes pagecontroller '''
 
         work_details = request.env['workshop.job.order'].sudo().browse(
@@ -77,7 +67,8 @@ class WorkshopPortal(CustomerPortal):
 
     @http.route(["/my/workshop/create/"], type="http", auth="user",
                 methods=['GET'], website=True)
-    def register_work_order(self, **kwargs):
+    def register_work_order(self):
+        '''New Work Order create logic'''
         customer = request.env['res.partner'].sudo().search([])
         vehicle = request.env['vehicle.management'].sudo().search([])
         mechanic = request.env['hr.employee'].sudo().search([])
@@ -96,36 +87,37 @@ class WorkshopPortal(CustomerPortal):
     @http.route(["/my/workshop/submit/"], type="http", auth="user",
                 methods=['POST'], website=True, csrf=True)
     def submit_work_order(self, **kwargs):
+        '''Submit Work Order Logic'''
         customer_id = kwargs.get('customer_name')
         vehicle_id = kwargs.get('vehicle_name')
-        mechanic_ids = kwargs.get('mechanic_name')
+        mechanic_ids = [int(m) for m in
+            request.httprequest.form.getlist('mechanic_name') if m]
         job_type_id = kwargs.get('job_type_name')
         bay_id = kwargs.get('bay_name')
 
         if customer_id and vehicle_id and mechanic_ids and job_type_id and bay_id:
-            customer = request.env['res.partner'].sudo().browse(
-                int(customer_id))
-            vehicle = request.env['vehicle.management'].sudo().browse(
-                int(vehicle_id))
-            mechanic = request.env['hr.employee'].sudo().browse(
-                int(mechanic_ids))
+            customer = request.env['res.partner'].sudo().browse(int(customer_id))
+            vehicle = request.env['vehicle.management'].sudo().browse(int(vehicle_id))
             job_type = request.env['job.type'].sudo().browse(int(job_type_id))
             bay_name = request.env['workshop.bay'].sudo().browse(int(bay_id))
 
             work_order = request.env['workshop.job.order'].sudo().create({
                 'customer_id': customer.id,
                 'vehicle_id': vehicle.id,
-                'mechanic_ids': [Command.set([mechanic.id])],
+                'mechanic_ids': [Command.set(mechanic_ids)],
                 'job_type_id': job_type.id,
                 'bay_id': bay_name.id,
             })
-            return request.redirect(f'/my/workshop/success?source=work_order&work_id={work_order.id}')
+            return request.redirect(
+                f'/my/workshop/success?source=work_order&work_id={work_order.id}',
+            )
         else:
             return request.redirect('/my/workshop')
 
     @http.route(["/my/workshop/success"], type="http", auth="user",
                 methods=['GET'],website=True)
-    def success_page(self,source=None, appointment_id=None,work_id=None,**kwargs):
+    def success_page(self,source=None, appointment_id=None,work_id=None):
+        '''Success page rendering Logic'''
         return request.render('workshop.work_order_success_template',
                               {
                                   'page_name': 'submit_success',
@@ -136,12 +128,14 @@ class WorkshopPortal(CustomerPortal):
 
     @http.route(["/my/workshop/create/user/"], type="http", auth="user",
                 methods=['GET'], website=True)
-    def create_user(self, **kwargs):
+    def create_user(self):
+        '''Create NEw User and Vehicle Logic'''
         return request.render('workshop.create_user_form_template')
 
     @http.route(["/my/workshop/create/user/submit/"], type="http", auth="user",
                 methods=['POST'], website=True, csrf=True)
     def submit_create_user(self, **kwargs):
+        '''Newly Created User and Vehicle Submit Logic'''
         customer_id = kwargs.get('customer')
         vehicle_id = kwargs.get('vehicle')
         vin = kwargs.get('vehicle_vin')
@@ -157,4 +151,3 @@ class WorkshopPortal(CustomerPortal):
             return request.redirect('/my/workshop/success?source=create_user')
         else:
             return request.redirect('/my/workshop')
-

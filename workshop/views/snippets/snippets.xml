@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="workshop_snippets" inherit_id="website.snippets" name="Workshop Snippets">
+        <xpath expr="//snippets[@id='snippet_groups']/*[1]" position="before">
+            <t snippet-group="workshop" t-snippet="website.s_snippet_group" string="Workshop"
+            t-thumbnail="workshop/static/src/img/icon.png"/>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="workshop.s_workshop_services" string="Workshop Services" group="workshop">
+                <keywords>Workshop Services Vehicle Repair</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="workshop.s_workshop_top_vehilce_template" string="Workshop Services" group="workshop">
+                <keywords>Top Workshop Vehicles</keywords>
+            </t>
+        </xpath>
+    </template>
+</odoo>

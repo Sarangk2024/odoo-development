@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="workshop.top_vehicle">
+        <section class="s_workshop_top_vehilce">
+            <div class="container"><br/>
+                <h3 class="section_heading">Top Vehicles</h3>
+                <div class="categories_wrapper">
+                    <div class="categories">
+                        <div class="row">
+                            <div id="vehicleCarousel" class="carousel slide" data-bs-ride="carousel" t-if="result.vehicles">
+                                <div class="carousel-inner py-2">
+                                    <t t-foreach="result.vehicles" t-as="vehicle" t-key="vehicle.id">
+                                        <div t-attf-class="carousel-item #{vehicle_index == 0 and 'active' or ''}">
+                                            <div class="row justify-content-center">
+                                                <div class="col-lg-6 col-md-4 mb-3">
+                                                    <a t-attf-href="/workshop/vehicle/#{vehicle.id}"
+                                                       class="text-decoration-none text-dark">
+                                                        <div class="card p-4 h-100 shadow-sm new">
+                                                            <img t-att-src="vehicle.image_url" t-att-alt="vehicle.name"
+                                                                 class="card-img-top mb-3 rounded"
+                                                                 style="height: 300px; object-fit: cover;"/>
+                                                            <h5 class="mb-1">
+                                                                <t t-out="vehicle.name"/>
+                                                                <span><i class="oi oi-star text-warning ms-1"/></span>
+                                                            </h5>
+                                                            <small class="text-muted">Services: <t
+                                                                    t-out="vehicle.count"/></small>
+                                                            <small class="text-muted">Odometer: <t
+                                                                    t-out="vehicle.odometer"/>
+                                                                KM</small>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <t t-if="result.vehicles">
+                                <button class="carousel-control-prev" type="button"
+                                        data-bs-target="#vehicleCarousel" data-bs-slide="prev"
+                                        style="width: 4%; left: -4%;">
+                                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"
+                                          aria-hidden="true"/>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button"
+                                        data-bs-target="#vehicleCarousel" data-bs-slide="next"
+                                        style="width: 4%; right: -4%;">
+                                    <span class="carousel-control-next-icon bg-dark rounded-circle p-2"
+                                          aria-hidden="true"/>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </t>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

@@ -8,7 +8,7 @@ class WorkshopJobOrderHistory(models.AbstractModel):
     _description = "Workshop Job Order History"
 
     @api.model
-    def _get_report_values(self, docids, data=None):
+    def _get_report_values(self, data=None):
         '''making the data for reporting '''
         job_orders_ids = data.get('job_orders_ids', [])
         jobs = self.env['workshop.job.order'].browse(job_orders_ids).exists()

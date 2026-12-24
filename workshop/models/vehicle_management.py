@@ -21,6 +21,7 @@ class VehicleManagement(models.Model):
     odometer = fields.Integer(string='Odometer', help='Total Km')
     owner_id = fields.Many2one('res.partner', string='Owner', required=True,
                                tracking=True)
+    image_id = fields.Image(string='Vehicle Image')
     job_order_ids = fields.One2many('workshop.job.order', 'vehicle_id',
                                     string='Vehicle', required=True)
     company_id = fields.Many2one(

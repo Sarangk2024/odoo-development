@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="s_workshop_services" name="Workshop Services">
+            <section class="s_workshop_services pt-5 pb-5">
+                <div class="container">
+                    <h2 class="text-center mb-4">
+                        Our Workshop Services
+                    </h2>
+
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="card p-4">
+                                <h4>General Service</h4>
+                                <p>Complete vehicle maintenance.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card p-4">
+                                <h4>Engine Repair</h4>
+                                <p>Professional engine repair services.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card p-4">
+                                <h4>Vehicle Inspection</h4>
+                                <p>Complete vehicle inspection.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <div>
+                        <p class="text-center mb-4">
+                            Happy Motors, Please visit Us Again.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </template>
+
+        <template id="s_workshop_top_vehilce_template" name="Category Highlight">
+        <section class="s_workshop_top_vehilce">
+            <div class="container">
+                <div class="alert alert-info">
+                    <h4>Your Category Highlight Tab snippet will be displayed here...
+                        Please save to view the snippet
+                    </h4>
+                </div>
+            </div>
+        </section>
+    </template>
+    </data>
+</odoo>

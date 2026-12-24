@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <form string="Form">
                 <sheet>
+                    <field name="image_id" widget="image" class="oe_avatar"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_vehicle_history" type="object"
                                 class="oe_stat_button" icon="history"
@@ -37,7 +38,6 @@
                             <field name="model"/>
                             <field name="year"/>
                         </group>
-
                         <group>
                             <field name="colour"/>
                             <field name="odometer"/>

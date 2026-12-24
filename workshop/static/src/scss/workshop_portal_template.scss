@@ -1,0 +1,11 @@
+$primary:#ffffff;
+.new{
+  background-color: #FFFBE9 !important;
+}
+.new:hover {
+    background-color: #E3CAA5 !important;
+    color: $primary !important;
+    * {
+        color: $primary !important;
+    }
+}
