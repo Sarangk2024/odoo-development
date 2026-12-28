@@ -3,8 +3,10 @@ from odoo import http
 from odoo.http import request
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
-class vehiclePortal(CustomerPortal):
+
+class VehiclePortal(CustomerPortal):
     '''vehicle details portal '''
+
     @http.route('/get_top_vehicle', auth='user', type='jsonrpc', website=True)
     def get_top_vehicle(self):
         """Get the top 3 most serviced vehicles for the website snippet."""
@@ -21,14 +23,18 @@ class vehiclePortal(CustomerPortal):
                 'name': vehicle.license_plate,
                 'count': count,
                 'odometer': vehicle.odometer,
-                'image_url': f'/web/image/vehicle.management/{vehicle.id}/image_id' if vehicle.image_id else '',
+                'image_url': f'/web/image/vehicle.management/'
+                             f'{vehicle.id}/image_id' if vehicle.image_id
+                else '',
             }
             for vehicle, count in grouped_data
         ]
         return {'vehicles': vehicles}
 
-    @http.route('/workshop/vehicle/<int:id>',type='http',auth='user',
-        methods=['GET'],website=True)
+    @http.route(
+        '/workshop/vehicle/<int:id>', type='http', auth='user',
+        methods=['GET'], website=True,
+    )
     def vehicle_detail(self, id):
         """Render the full details page for a specific vehicle."""
         vehicle = request.env['vehicle.management'].sudo().browse(id)
@@ -37,5 +43,5 @@ class vehiclePortal(CustomerPortal):
             {
                 'vehicles': vehicle,
                 'page_name': 'Vehicle_details',
-            }
+            },
         )

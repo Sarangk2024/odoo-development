@@ -11,12 +11,13 @@
             </xpath>
         </field>
     </record>
-
+    <!--    spare type ribbon   -->
     <template id="products_item_static_text" inherit_id="website_sale.product_title_and_details" name="Shop Grid Static Text">
         <xpath expr="//*[hasclass('o_wsale_products_item_title')]" position="after">
-            <span t-if="product.spare_type"
-                  t-field="product.spare_type"
-                  class="o_ribbon o_ribbon_right bg-primary text-white"/>
+<!--            <span t-if="product.spare_type"-->
+<!--                  t-field="product.spare_type"-->
+<!--                  class="o_ribbon o_ribbon_left bg-primary text-white"/>-->
+            <span class="badge rounded-pill text-bg-primary" t-field="product.spare_type"/>
         </xpath>
     </template>
 </odoo>
