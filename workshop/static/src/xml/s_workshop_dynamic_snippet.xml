@@ -6,8 +6,8 @@
                 <h3 class="section_heading">Top Vehicles</h3>
                 <div class="categories_wrapper">
                     <div class="categories">
-                        <div class="row">
-                            <div id="vehicleCarousel" class="carousel slide" data-bs-ride="carousel" t-if="result.vehicles">
+                        <div class="row position-relative">
+                            <div t-att-id="carouselId" class="carousel slide" data-bs-ride="carousel" t-if="result.vehicles">
                                 <div class="carousel-inner py-2">
                                     <t t-foreach="result.vehicles" t-as="vehicle" t-key="vehicle.id">
                                         <div t-attf-class="carousel-item #{vehicle_index == 0 and 'active' or ''}">
@@ -38,22 +38,22 @@
                             </div>
                             <t t-if="result.vehicles">
                                 <button class="carousel-control-prev" type="button"
-                                        data-bs-target="#vehicleCarousel" data-bs-slide="prev"
+                                        t-attf-data-bs-target="##{carouselId}" data-bs-slide="prev"
                                         style="width: 4%; left: -4%;">
                                     <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"
                                           aria-hidden="true"/>
                                     <span class="visually-hidden">Previous</span>
                                 </button>
                                 <button class="carousel-control-next" type="button"
-                                        data-bs-target="#vehicleCarousel" data-bs-slide="next"
+                                        t-attf-data-bs-target="##{carouselId}" data-bs-slide="next"
                                         style="width: 4%; right: -4%;">
                                     <span class="carousel-control-next-icon bg-dark rounded-circle p-2"
                                           aria-hidden="true"/>
                                     <span class="visually-hidden">Next</span>
                                 </button>
                             </t>
-                            </div>
                         </div>
+                    </div>
                 </div>
             </div>
         </section>

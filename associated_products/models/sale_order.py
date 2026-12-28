@@ -4,6 +4,7 @@ from odoo.fields import Command
 
 
 class SaleOrder(models.Model):
+    '''inherited sale order'''
     _inherit = 'sale.order'
 
     associated_product = fields.Boolean(string='Associated Product',default=False)

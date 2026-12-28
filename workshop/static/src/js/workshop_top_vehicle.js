@@ -1,5 +1,4 @@
 /** @odoo-module **/
-
 import { Interaction } from "@web/public/interaction";
 import { registry } from "@web/core/registry";
 import { rpc } from "@web/core/network/rpc";
@@ -12,13 +11,15 @@ export class GetTopVehicle extends Interaction {
     }
     start() {
         if (this.result) {
+            const carouselId = `vehicleCarousel_${Math.random()}`;
+            console.log(carouselId)
             this.el.replaceChildren(
                 renderToElement("workshop.top_vehicle", {
                     result: this.result,
+                    carouselId: carouselId,
                 })
             );
         }
     }
 }
-
 registry.category("public.interactions").add("get_top_vehicle", GetTopVehicle);
