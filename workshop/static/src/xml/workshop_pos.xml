@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-name')]" position="after">
+            <div class="pos-ribbon" t-if="this.props.product.spare_type">
+                <t t-out="this.props.product.spare_type"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
