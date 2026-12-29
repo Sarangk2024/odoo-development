@@ -17,5 +17,4 @@ class ProductTemplate(models.Model):
         '''loads the field to the pos'''
         fields = super()._load_pos_data_fields(config)
         fields.append('spare_type')
-        print(fields)
         return fields
