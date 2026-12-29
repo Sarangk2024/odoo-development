@@ -1,10 +1,8 @@
-<?xml version = "1.0" encoding = "UTF-8"?>
-<odoo>
-<!--    <template id = "workshop_pos_orderline_receipt" inherit_id = "point_of_sale.pos_orderline_receipt_information">-->
-<!--        <xpath expr = "//div[@name='product-name']" position = "after" >-->
-<!--            <div t-if = "line.get('spare_type_label')" class ="text-small" >-->
-<!--                <t t-out = "line['spare_type_label']"/>-->
-<!--            </div>-->
-<!--        </xpath>-->
-<!--    </template>-->
-</odoo>
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//ul[hasclass('info-list')]" position="inside">
+            <li t-if="props.line.spare_type" t-esc="props.line.spare_type"/>
+        </xpath>
+    </t>
+</templates>

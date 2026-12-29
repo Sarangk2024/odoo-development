@@ -20,24 +20,5 @@
             </small>
         </xpath>
     </t>
-
-<!--    <t t-name="workshop_pos.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">-->
-<!--        <xpath expr="//div[hasclass('product-name')]" position="after">-->
-<!--&lt;!&ndash;            <small t-if="line.spare_type" class="d-block">&ndash;&gt;-->
-<!--&lt;!&ndash;                <t t-if="line.spare_type == 'genuine'">Genuine</t>&ndash;&gt;-->
-<!--&lt;!&ndash;                <t t-elif="line.spare_type == 'oem_oes'">OEM/OES</t>&ndash;&gt;-->
-<!--&lt;!&ndash;                <t t-elif="line.spare_type == 'after_market'">After Market</t>&ndash;&gt;-->
-<!--&lt;!&ndash;            </small>&ndash;&gt;-->
-<!--        </xpath>-->
-<!--    </t>-->
-
-    <t t-name="workshop.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
-        <xpath expr="//ul[hasclass('info-list')]" position="inside">
-            <li t-if="line.spare_type" class="custom-product-field">
-                <t t-out="line.spare_type"/>
-            </li>
-        </xpath>
-    </t>
-
 </templates>
 
