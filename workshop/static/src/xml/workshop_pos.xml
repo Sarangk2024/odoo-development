@@ -1,10 +1,35 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<templates xml:space="preserve">
+<templates id="workshop_template" xml:space="preserve">
     <t t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('product-name')]" position="after">
+            <t t-log="this.props.product.spare_type"/>
             <div class="pos-ribbon" t-if="this.props.product.spare_type">
-                <t t-out="this.props.product.spare_type"/>
+                <t t-if="this.props.product.spare_type=='genuine'">Genuine</t>
+                <t t-if="this.props.product.spare_type=='oem_oes'">OEM/OES</t>
+                <t t-if="this.props.product.spare_type=='after_market'">After Market</t>
             </div>
         </xpath>
     </t>
+
+    <t t-inherit = "point_of_sale.Orderline" t-inherit-mode = "extension" >
+        <xpath expr="//span[hasclass('text-wrap')]" position="inside">
+            <small t-if = "this.line.product_id.spare_type">
+                <t t-if="this.line.product_id.spare_type=='genuine'">Genuine</t>
+                <t t-if="this.line.product_id.spare_type=='oem_oes'">OEM/OES</t>
+                <t t-if="this.line.product_id.spare_type=='after_market'">After Market</t>
+            </small>
+        </xpath>
+    </t>
+
+<!--    <t t-name="your_module_name.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">-->
+<!--        <xpath expr="//div[hasclass('product-name')]" position="after">-->
+<!--            <small t-if="props.line.spare_type" class="d-block">-->
+<!--                <t t-if="props.line.spare_type == 'genuine'">Genuine</t>-->
+<!--                <t t-elif="props.line.spare_type == 'oem_oes'">OEM/OES</t>-->
+<!--                <t t-elif="props.line.spare_type == 'after_market'">After Market</t>-->
+<!--            </small>-->
+<!--        </xpath>-->
+<!--    </t>-->
+
 </templates>
+
