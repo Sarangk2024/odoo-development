@@ -52,7 +52,7 @@
         'data/workshop_server_action.xml',
         'data/workshop_portal_data.xml',
 
-        # 'pos/workshop_receipt_pos.xml',
+        'pos/workshop_receipt_pos.xml',
 
         'reports/report_job_order_history_pdf_template.xml',
         'reports/report_job_order_history.xml',
@@ -78,7 +78,8 @@
         ],
         'point_of_sale._assets_pos': [
             'workshop/static/src/xml/workshop_pos.xml',
-            'workshop/static/src/js/workshop_pos_recept.js',
+            # 'workshop/static/src/xml/new.xml',
+            # 'workshop/static/src/js/workshop_pos_recept.js',
 
             'workshop/static/src/scss/workshop_pos.scss',
 

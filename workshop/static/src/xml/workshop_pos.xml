@@ -12,6 +12,7 @@
 
     <t t-inherit = "point_of_sale.Orderline" t-inherit-mode = "extension" >
         <xpath expr="//span[hasclass('text-wrap')]" position="inside">
+
             <small t-if = "this.line.product_id.spare_type">
                 <t t-if="this.line.product_id.spare_type=='genuine'">Genuine</t>
                 <t t-if="this.line.product_id.spare_type=='oem_oes'">OEM/OES</t>
