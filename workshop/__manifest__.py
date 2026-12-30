@@ -78,8 +78,7 @@
         ],
         'point_of_sale._assets_pos': [
             'workshop/static/src/xml/workshop_pos.xml',
-            # 'workshop/static/src/xml/new.xml',
-            # 'workshop/static/src/js/workshop_pos_recept.js',
+
 
             'workshop/static/src/scss/workshop_pos.scss',
 
