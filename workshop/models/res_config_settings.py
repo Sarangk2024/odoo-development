@@ -2,28 +2,27 @@
 from odoo import fields, models, api
 
 
+class PosConfig(models.Model):
+    """pos.config model inherited"""
+    _inherit = 'pos.config'
+
+    workshop_category_wise_discount = fields.Boolean(
+        string="Category wise discount",default=True)
+
+    @api.model
+    def _load_pos_data_fields(self, config_id):
+        fields = super()._load_pos_data_fields(config_id)
+        if fields:
+            fields.append('workshop_category_wise_discount')
+        return fields
+
+
 class ResConfigSettings(models.TransientModel):
-    '''Inheriting res.config.settings to add a new field for category wise discount '''
+    """Inheriting res.config.settings to add a new field for category wise
+    discount"""
     _inherit = "res.config.settings"
 
-    category_wise_discount = fields.Boolean(
-        string="Category wise discount",
+    pos_category_wise_discount = fields.Boolean(
+        string="Pos Category wise discount",
         help="To set the category wise discount limit.",
-        config_parameter='workshop.category_wise_discount',default=True)
-
-
-class PosSession(models.Model):
-    _inherit = 'pos.session'
-
-    def _pos_ui_models_to_load(self):
-        result = super()._pos_ui_models_to_load()
-        return result
-
-    def _loader_params_pos_config(self):
-        result = super()._loader_params_pos_config()
-        return result
-
-    def _pos_data_process(self, loaded_data):
-        super()._pos_data_process(loaded_data)
-        param_value = self.env['ir.config_parameter'].sudo().get_param('workshop.category_wise_discount')
-        loaded_data['pos.config']['category_wise_discount'] = param_value
+        related="pos_config_id.workshop_category_wise_discount", readonly=False)

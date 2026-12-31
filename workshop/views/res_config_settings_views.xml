@@ -10,7 +10,7 @@
             <xpath expr="//block[@id='product_and_category_block']" position="inside">
                 <setting string="Category Wise Discount"
                          help="Pos Category Wise Discount">
-                    <field name="category_wise_discount"/>
+                    <field name="pos_category_wise_discount"/>
                 </setting>
             </xpath>
         </field>
