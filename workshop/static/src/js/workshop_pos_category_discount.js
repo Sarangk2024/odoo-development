@@ -1,18 +1,19 @@
-/** @odoo-module **/
+/** @odoo-module */
+import { patch } from "@web/core/utils/patch";
+import { PosStore } from "@point_of_sale/app/services/pos_store";
 
-import { Component, onWillStart } from "@odoo/owl";
-import { useService } from "@web/core/utils/hooks";
+patch(PosStore.prototype, {
+    async processServerData() {
+        await super.processServerData(...arguments);
 
-export class MyCustomComponent extends Component {
-    setup() {
-        this.orm = useService("orm");
-        onWillStart(async () => {
-            const records = await this.orm.searchRead(
-                "pos.category",
-                [],
-                ["discount"]
-            );
-            this.partnerName = records[0].name;
-        });
-    }
-}
+        const isCategoryDiscountEnabled = this.config.category_wise_discount;
+        console.log("Category Wise Discount Enabled:", isCategoryDiscountEnabled);
+
+        if (isCategoryDiscountEnabled) {
+            const categories = this.models["pos.category"].getAll();
+            for (const category of categories) {
+                console.log(`Category: ${category.name} | Discount: ${category.discount}`);
+            }
+        }
+    },
+});
