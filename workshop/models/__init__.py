@@ -9,3 +9,5 @@ from . import sale_order
 from . import account_move
 from . import calendar_event
 from . import product_template
+from . import res_config_settings
+from . import pos_category

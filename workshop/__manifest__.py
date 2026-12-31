@@ -40,6 +40,8 @@
         'views/product_template_views.xml',
         'views/snippets/s_workshop_snippet.xml',
         'views/snippets/snippets.xml',
+        'views/res_config_settings_views.xml',
+        'views/pos_category_views.xml',
 
         'data/job_type_data.xml',
         'data/workshop_bay_data.xml',
@@ -78,7 +80,7 @@
         ],
         'point_of_sale._assets_pos': [
             'workshop/static/src/xml/workshop_pos.xml',
-
+            'workshop/static/src/js/workshop_pos_category_discount.js',
 
             'workshop/static/src/scss/workshop_pos.scss',
 

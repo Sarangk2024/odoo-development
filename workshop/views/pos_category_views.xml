@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="pos_category_wise_discount_form" model="ir.ui.view">
+        <field name="name">pos.category.wise.discount.pos.category.view.form.inherit.pos</field>
+        <field name="model">pos.category</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="point_of_sale.product_pos_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="discount"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
